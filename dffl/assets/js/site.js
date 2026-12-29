@@ -112,4 +112,37 @@
     const label = feed.querySelector('[data-count]');
     label.textContent = label.dataset.count + ' · ' + count;
   }));
+  // The last line of an article spells DFFL in a new way. The letters come first, then the words open.
+  const end = document.querySelector('.dffl-prose > .dffl-signoff');
+  const last = end?.lastChild;
+  if (last?.nodeType === 3) {
+    const wanted = [...'DFFL'];
+    const line = document.createElement('span');
+    last.textContent.trim().split(/\s+/).forEach((word, n) => {
+      if (n) line.append(' ');
+      if (word[0]?.toUpperCase() !== wanted[0]) { line.append(word); return; }
+      wanted.shift();
+      const box = document.createElement('span'), letter = document.createElement('b'), rest = document.createElement('i');
+      box.className = 'word';
+      letter.textContent = word[0];
+      rest.textContent = word.slice(1);
+      rest.style.setProperty('--late', n * .16 + 's');
+      box.append(letter, rest);
+      line.append(box);
+    });
+    if (!wanted.length) {
+      last.replaceWith(line);
+      const quiet = () => still() || document.documentElement.dataset.motion !== 'full';
+      const open = () => {
+        if (quiet()) return;
+        end.classList.add('is-shut');
+        setTimeout(() => { end.classList.remove('is-shut'); window.dffl?.steve?.play?.('loop'); }, 750);
+      };
+      if (!quiet()) {
+        end.classList.add('is-shut');
+        new IntersectionObserver((list, eye) => list.forEach(e => { if (e.isIntersecting) { eye.disconnect(); setTimeout(open, 1); } }), { threshold: .9 }).observe(end);
+      }
+      end.addEventListener('click', open);
+    }
+  }
 })();

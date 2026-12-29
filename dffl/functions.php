@@ -106,6 +106,37 @@ function dffl_icon( $name ) {
 	return $icons[ $name ];
 }
 
+/** The dive flag, waving. Ten slices of one flag, moved by CSS. Decoration only. */
+function dffl_flag( $class = '' ) {
+	$out = '';
+	for ( $i = 0; $i < 10; $i++ ) {
+		$out .= '<i style="--n:' . $i . '"></i>';
+	}
+	return '<span class="dive-flag ' . esc_attr( $class ) . '" aria-hidden="true"><span>' . $out . '</span></span>';
+}
+
+/** True when the footer widgets hold more than the lists WordPress puts there by itself. */
+function dffl_has_footer_widgets() {
+	if ( ! is_active_sidebar( 'footer' ) ) {
+		return false;
+	}
+	$used   = wp_get_sidebars_widgets()['footer'] ?? array();
+	$blocks = get_option( 'widget_block', array() );
+	foreach ( $used as $id ) {
+		if ( preg_match( '/^(archives|categories|recent-posts|meta|search)-/', $id ) ) {
+			continue;
+		}
+		if ( preg_match( '/^block-(\\d+)$/', $id, $m ) ) {
+			$rest = preg_replace( '~<!--.*?-->|<h2[^>]*>(Archives|Categories|Recent Posts)</h2>|</?div[^>]*>~s', '', $blocks[ $m[1] ]['content'] ?? '' );
+			if ( '' === trim( $rest ) ) {
+				continue;
+			}
+		}
+		return true;
+	}
+	return false;
+}
+
 function dffl_brand() {
 	$style = dffl_setting( 'brand_style' );
 	if ( 'lockup' === $style && has_custom_logo() ) {

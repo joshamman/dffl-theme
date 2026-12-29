@@ -34,7 +34,8 @@ im=Image.open(next(orig.glob('_MG_8066.jpg'))).convert('RGB');w,h=im.size;save(i
 def pick(n,box,size,name):
     im=ImageOps.exif_transpose(Image.open(more/n)).convert('RGB');w,h=im.size
     save(im.crop((int(box[0]*w),int(box[1]*h),int(box[2]*w),int(box[3]*h))).resize(size,Image.LANCZOS),name)
-pick('snorkeller.jpg',(.27,0,.8325,.97),(900,873),'snorkel');pick('fb_openwater.jpg',(0,.05,1,.7775),(900,873),'certified')
-pick('rt_luna.jpg',(0,0,1,1),(1200,900),'luna');pick('rt_puppies.jpg',(0,0,1,1),(750,1000),'puppies');pick('rt_amypup.jpg',(0,0,1,1),(1000,750),'amy-puppy');pick('rt_thenerd.jpg',(0,0,1,1),(750,1000),'nerd');pick('rt_puppile.jpg',(0,0,1,1),(1000,750),'sandals')
+pick('snorkeller.jpg',(.27,0,.8325,.97),(900,873),'snorkel');
+im=Image.open(next(orig.glob('_MG_7872.jpg'))).convert('RGB');w,h=im.size;save(im.crop((w-int(h*1.031),0,w,h)).resize((900,873),Image.LANCZOS),'diving')
+pick('luna.jpg',(.06,0,1,1),(1200,1108),'luna');pick('rt_puppies.jpg',(0,0,1,1),(750,1000),'puppies');pick('rt_amypup.jpg',(0,0,1,1),(1000,750),'amy-puppy');pick('rt_thenerd.jpg',(0,0,1,1),(750,1000),'nerd');pick('rt_puppile.jpg',(0,0,1,1),(1000,750),'sandals')
 pick('hw_lineup.jpg',(0,0,1,1),(1500,1125),'pumpkins');pick('hw_costumes.jpg',(0,0,1,1),(720,960),'costumes')
 print(sum(f.stat().st_size for f in out.iterdir())//1024,'KB')

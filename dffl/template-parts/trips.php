@@ -8,7 +8,7 @@ $routes = apply_filters( 'dffl_trips', array(
 <section class="tide-log" aria-labelledby="log-title">
 <div class="wrap">
 	<div class="tide-row">
-		<h2 id="log-title" class="headline"><?php echo esc_html( dffl_setting( 'trips_title' ) ?: __( 'From the dive log', 'dffl' ) ); ?></h2>
+		<h2 id="log-title" class="headline has-flag"><?php echo dffl_icon( 'dive-flag' ); ?><?php echo esc_html( dffl_setting( 'trips_title' ) ?: __( 'From the dive log', 'dffl' ) ); ?></h2>
 		<a class="text-link" href="<?php echo esc_url( dffl_dives_url( '#log' ) ); ?>"><?php esc_html_e( 'Amy + Josh go diving', 'dffl' ); ?> <?php echo dffl_icon( 'external-link' ); ?></a>
 	</div>
 	<?php if ( dffl_setting( 'show_trips' ) ) : ?>

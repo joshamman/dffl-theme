@@ -1,15 +1,52 @@
 <?php get_template_part( 'template-parts/reef' ); ?>
 <footer class="tide-footer">
 	<div class="wrap">
-		<?php if ( is_active_sidebar( 'footer' ) ) : ?>
+		<section class="tide-shop" aria-labelledby="shop-title">
+			<?php echo dffl_flag( 'is-big' ); // phpcs:ignore ?>
+			<div>
+				<h2 id="shop-title"><?php esc_html_e( 'Support your local dive shop.', 'dffl' ); ?></h2>
+				<p><?php esc_html_e( 'This is ours. We love them. American Dive Zone is in Grand Rapids, Michigan. Say hi to Michael, Rachael and Brooklyn, the shop dog.', 'dffl' ); ?></p>
+			</div>
+			<a class="dive-link" href="https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop" target="_blank" rel="noopener"><?php esc_html_e( 'Visit American Dive Zone', 'dffl' ); echo dffl_icon( 'external-link' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'dffl' ); ?></span></a>
+		</section>
+		<div class="tide-map">
+			<nav aria-labelledby="foot-read">
+				<h2 id="foot-read"><?php esc_html_e( 'Read', 'dffl' ); ?></h2>
+				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'tide-menu', 'depth' => 1, 'fallback_cb' => 'dffl_default_menu' ) ); ?>
+				<?php
+				$about = get_page_by_path( 'about' );
+				if ( $about && 'publish' === $about->post_status ) :
+					?>
+					<ul><li><a href="<?php echo esc_url( get_permalink( $about ) ); ?>"><?php esc_html_e( 'About us', 'dffl' ); ?></a></li></ul>
+				<?php endif; ?>
+			</nav>
+			<nav aria-labelledby="foot-dive">
+				<h2 id="foot-dive"><?php esc_html_e( 'Dive with us', 'dffl' ); ?></h2>
+				<ul>
+					<?php
+					foreach ( array( '#story/roatan' => 'Roatán', '#story/bayahibe' => 'Bayahibe', '#story/dominica' => 'Dominica', '#log' => __( 'The whole logbook', 'dffl' ) ) as $route => $label ) :
+						?>
+						<li><a href="<?php echo esc_url( dffl_dives_url( $route ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			</nav>
+			<?php $latest = get_posts( array( 'numberposts' => 3, 'post_status' => 'publish', 'has_password' => false ) ); ?>
+			<?php if ( $latest ) : ?>
+				<nav class="is-wide" aria-labelledby="foot-new">
+					<h2 id="foot-new"><?php esc_html_e( 'Fresh out of the water', 'dffl' ); ?></h2>
+					<ul>
+						<?php foreach ( $latest as $item ) : ?>
+							<li><a href="<?php echo esc_url( get_permalink( $item ) ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
+		</div>
+		<?php if ( dffl_has_footer_widgets() ) : ?>
 			<div class="tide-widgets"><?php dynamic_sidebar( 'footer' ); ?></div>
 		<?php endif; ?>
 		<div class="tide-bottom">
 			<a class="colophon" href="<?php echo esc_url( home_url( '/' ) ); ?>"><img width="96" height="96" alt="DFFL" src="<?php echo esc_url( get_theme_file_uri( 'assets/logos/primary.svg' ) ); ?>"><?php echo esc_html( dffl_setting( 'footer_line' ) ); ?></a>
-			<nav aria-label="<?php esc_attr_e( 'Footer', 'dffl' ); ?>">
-				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'tide-menu', 'depth' => 1, 'fallback_cb' => 'dffl_default_menu' ) ); ?>
-			</nav>
-		</div>
 		<?php if ( 'off' !== dffl_setting( 'motion' ) ) : ?>
 		<div class="reef-controls js-only">
 			<?php if ( dffl_has_steve() ) : ?>
@@ -20,6 +57,7 @@
 			</button>
 		</div>
 		<?php endif; ?>
+		</div>
 		<div class="tide-row tide-credit">
 			<span>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( dffl_setting( 'footer_credit' ) ?: get_bloginfo( 'name' ) ) ); ?></span>
 			<?php the_privacy_policy_link(); ?>

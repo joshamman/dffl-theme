@@ -24,7 +24,7 @@
   const mouse = {x:-999,y:-999,at:-1e5,type:'',free:false};
 
   /* ---- Finding room ---- */
-  const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,dl,table,pre,blockquote,figcaption,summary,form,label,time,iframe,video,.eyebrow,.tide-meta,.tide-tail,.tide-row>a,.dffl-byline,.dffl-reading-tools,.tide-filters,.dive-strip,.colophon,.tide-credit,.wp-block-button,.trip-name,.torch-panel,.dffl-rail,.water-controls,.steve-keep,.about-link,.about-grip,.about-temp,.about-in,.reef-controls';
+  const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,dl,table,pre,blockquote,figcaption,summary,form,label,time,iframe,video,.eyebrow,.tide-meta,.tide-tail,.tide-row>a,.dffl-byline,.dffl-reading-tools,.tide-filters,.dive-strip,.colophon,.tide-credit,.wp-block-button,.trip-name,.torch-panel,.dffl-rail,.water-controls,.steve-keep,.about-link,.about-grip,.about-temp,.about-in,.about-log-say,.about-log-time,.about-parts,.dive-link,.reef-controls';
   let words=[], pictures=[], scanY=0, scanned=-9;
   function scan() {
     words=[]; pictures=[]; scanY=scrollY; scanned=clock;

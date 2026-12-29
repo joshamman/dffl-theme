@@ -6,7 +6,7 @@
   'use strict';
   const page=document.querySelector('.about'); if (!page) return;
   const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)'), pace=root.dataset.motion==='gentle'?.5:1;
-  const {sin,cos,PI,min,max,abs,hypot,round,exp,random}=Math, TAU=PI*2;
+  const {sin,cos,PI,min,max,abs,hypot,round,exp,floor,random}=Math, TAU=PI*2;
   const clamp=(v,a=0,b=1)=>min(b,max(a,v)), step=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);}, mix=(a,b,t)=>a+(b-a)*t;
   const $=(s,b=page)=>b.querySelector(s), $$=(s,b=page)=>[...b.querySelectorAll(s)];
   const still=()=>reduce.matches || root.dataset.paused==='true' || root.dataset.motion==='off';
@@ -20,7 +20,7 @@
 in vec2 a; out vec2 v; void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
   const FRAG=`#version 300 es
 precision highp float; in vec2 v; out vec4 o;
-uniform sampler2D photo,map,word; uniform vec4 box; uniform vec2 look,sun; uniform float t,who,named,asp; uniform vec4 rip[6]; uniform vec4 face[2];
+uniform sampler2D photo,map,word; uniform vec4 box; uniform vec2 look,sun; uniform float t,who,named,asp,fade; uniform vec4 rip[6]; uniform vec4 face[2];
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float web(vec2 p){float a=0.;for(int i=0;i<3;i++){float k=float(i);p+=vec2(sin(p.y*1.3+t*.6+k),cos(p.x*1.2-t*.5+k*2.))*.55;a+=pow(1.-abs(sin(p.x+cos(p.y+t*.4))),5.);p*=1.45;}return a/3.;}
@@ -45,9 +45,28 @@ void main(){
   vec2 g=p*vec2(asp,1.)*46.+vec2(t*.10,-t*.16); vec2 id=floor(g); float r=h(id); vec2 q=fract(g)-.5-vec2(h(id+7.)-.5,h(id+3.)-.5)*.6;
   c+=vec3(.7,.95,1.)*step(.93,r)*smoothstep(.055,.0,length(q))*.24*(.5+.5*sin(t*1.3+r*80.))*(1.-body);
   c+=vec3(.7,.95,1.)*crest*.10*(1.-calm);
-  o=vec4(c,1.);
+  o=vec4(c,fade);
 }`;
-  let gl=null, at={}, glass=null, broken=false, level=1, slow=0;
+  // The same photo as 150,000 loose dots with real depth. q = 0 is a cloud, q = 1 is the photo.
+  const DOTS=`#version 300 es
+precision highp float; uniform sampler2D photo,map; uniform vec4 box; uniform vec2 look,size,grid; uniform float q,t,asp; out vec3 c; out float a;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+void main(){
+  vec2 id=vec2(mod(float(gl_VertexID),grid.x),floor(float(gl_VertexID)/grid.x)), uv=(id+.5)/grid; float d=texture(map,uv).r, r=h(id), r2=h(id+31.);
+  c=texture(photo,uv).rgb; vec2 flat2=((uv-box.xy)/box.zw*2.-1.)*vec2(1,-1);
+  float wait=uv.x*.35+r*.25, e=smoothstep(0.,1.,clamp((q*1.6-wait)/1.,0.,1.)), o=1.-e;
+  vec3 p=vec3((uv.x-.5)*1.5,.5-uv.y,(d-.45)*1.15);
+  float s=r*6.283+t*.35; p+=vec3(sin(s+uv.y*9.),cos(s*1.3+uv.x*7.),sin(s*.7+r2*6.))*(.02+.34*o*o*r2);
+  p.y+=.03*sin(uv.x*6.+t*.8)*o; float yaw=o*(-.75+look.x*.7)+sin(t*.2)*.12*o, tilt=o*(.28-look.y*.4);
+  p.xz=mat2(cos(yaw),-sin(yaw),sin(yaw),cos(yaw))*p.xz; p.yz=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*p.yz;
+  float z=1.75-p.z; vec2 cloud=p.xy*2.9/z*vec2(1./max(asp,.62),1.);
+  gl_Position=vec4(mix(cloud,flat2,e*e),mix(clamp(z*.3-.1,-.9,.9),0.,e),1.);
+  float full=size.x/grid.x/box.z*1.7; gl_PointSize=max(1.,mix(full*.62/z*(.6+r2),full,e)); a=.35+.65*e; c*=1.+.35*o;
+}`;
+  const DOT=`#version 300 es
+precision highp float; in vec3 c; in float a; out vec4 o; uniform float q;
+void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.);}`;
+  let gl=null, dots=null, dat={}, main=null, at={}, glass=null, broken=false, level=1, slow=0;
   function boot() {
     if (gl || broken) return !!gl;
     try {
@@ -55,10 +74,12 @@ void main(){
       glass=document.createElement('canvas');
       const g=glass.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true}); if (!g) throw 0;
       const make=(kind,text)=>{const s=g.createShader(kind);g.shaderSource(s,text);g.compileShader(s);if (!g.getShaderParameter(s,g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s));return s;};
-      const p=g.createProgram(); g.attachShader(p,make(g.VERTEX_SHADER,VERT)); g.attachShader(p,make(g.FRAGMENT_SHADER,FRAG)); g.linkProgram(p); g.useProgram(p);
+      const link=(v,f)=>{const p=g.createProgram();g.attachShader(p,make(g.VERTEX_SHADER,v));g.attachShader(p,make(g.FRAGMENT_SHADER,f));g.linkProgram(p);if (!g.getProgramParameter(p,g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));g.useProgram(p);return p;};
+      dots=link(DOTS,DOT); for (const n of ['photo','map','box','look','size','grid','q','t','asp']) dat[n]=g.getUniformLocation(dots,n); g.uniform1i(dat.photo,0); g.uniform1i(dat.map,1);
+      const p=main=link(VERT,FRAG); g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);
       g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer()); g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
       const a=g.getAttribLocation(p,'a'); g.enableVertexAttribArray(a); g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
-      for (const n of ['photo','map','word','box','look','sun','t','who','named','asp','rip','face']) at[n]=g.getUniformLocation(p,n);
+      for (const n of ['photo','map','word','box','look','sun','t','who','named','asp','fade','rip','face']) at[n]=g.getUniformLocation(p,n);
       g.uniform1i(at.photo,0); g.uniform1i(at.map,1); g.uniform1i(at.word,2);
       glass.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;broken=true;scenes.forEach(s=>s.off());});
       gl=g; return true;
@@ -75,7 +96,7 @@ void main(){
   function scene(el) {
     const view=$('.deep-view',el), img=$('.deep-photo',view), big=$('.about-big',view), id=el.dataset.photo, room=!!el.dataset.room;
     const faces=nums(el.dataset.faces), mouths=nums(el.dataset.breath), sun=nums(el.dataset.sun)[0];
-    const s={el,seen:false,t:random()*40,x:0,y:0,p:.5,pan:null,box:[0,0,1,1],off(){el.classList.remove('is-live');}};
+    const s={el,seen:false,t:random()*40,x:0,y:0,p:.5,q:1,pan:null,box:[0,0,1,1],off(){el.classList.remove('is-live');}};
     let cv=null, k=null, tex=null, loading=false, W=0, H=0, word=null, bubbles=[], breath=mouths.map((_,i)=>1+i*1.7), rings=[], held=null;
     const focus=getComputedStyle(el).getPropertyValue('--focus').split(' ').map(v=>parseFloat(v)/100);
     const BASE=.15; if (room) s.t=0, s.pan={x:focus[0],y:BASE,tx:focus[0],ty:BASE,used:-1e5};
@@ -125,7 +146,7 @@ void main(){
       // The movement starts from the plain photo, so the change is never seen.
       s.rise=el.classList.contains('is-live')?min(1,(s.rise||0)+dt/1.8):0; const up=step(.3,1,s.rise);
       const va=W/H, zoom=mix(1,room?1.06+.20*step(0,1,s.p):1.035,up), bw=min(1,va/1.5)/zoom, bh=min(1,1.5/va)/zoom; let fx=focus[0], fy=focus[1];
-      if (room) {
+      if (room && s.q>=1) {
         const p=s.pan; if (!held && performance.now()-p.used>5000) {p.tx=clamp(focus[0]+(fine?mouse.x*.42:sin(t*.16)*.28));p.ty=clamp(BASE+(fine?mouse.y*.25:sin(t*.13)*.15));}
         const f=1-exp(-dt*(held?14:2)); p.x+=(p.tx-p.x)*f; p.y+=(p.ty-p.y)*f; fx=p.x; fy=p.y;
       }
@@ -135,13 +156,21 @@ void main(){
       glass.width!==cv.width&&(glass.width=cv.width); glass.height!==cv.height&&(glass.height=cv.height);
       gl.viewport(0,0,cv.width,cv.height);
       [[tex.photo,0],[tex.map,1],[word,2]].forEach(([x,i])=>{if (x) {gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);}});
+      const q=room?s.q:1;
+      if (q<1) {
+        const g=innerWidth<700?[300,200]:[480,320];
+        gl.useProgram(dots); gl.enable(gl.DEPTH_TEST); gl.clearColor(.016,.09,.14,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        gl.uniform4fv(dat.box,s.box); gl.uniform2f(dat.look,s.x,s.y); gl.uniform2f(dat.size,cv.width,cv.height); gl.uniform2fv(dat.grid,g); gl.uniform1f(dat.q,min(1,q/.9)); gl.uniform1f(dat.t,t); gl.uniform1f(dat.asp,va);
+        gl.drawArrays(gl.POINTS,0,g[0]*g[1]); gl.disable(gl.DEPTH_TEST); gl.useProgram(main); gl.enable(gl.BLEND);
+      }
+      gl.uniform1f(at.fade,step(.86,1,q));
       gl.uniform4fv(at.box,s.box); const lx=s.x*a, ly=(s.y*.6+scroll*1.1)*a; gl.uniform2f(at.look,lx,ly); gl.uniform2fv(at.sun,sun);
       gl.uniform1f(at.t,t); gl.uniform1f(at.who,WHO[id]); gl.uniform1f(at.named,word?1:0); gl.uniform1f(at.asp,1.5);
       const rip=new Float32Array(24); rings=rings.filter(g=>(g.t+=dt)<2.4); rings.forEach((g,i)=>rip.set([g.x,g.y,g.t,exp(-g.t*1.7)],i*4)); gl.uniform4fv(at.rip,rip);
       const fc=new Float32Array(8).fill(9); faces.slice(0,2).forEach((f,i)=>fc.set(f,i*4)); gl.uniform4fv(at.face,fc);
-      gl.drawArrays(gl.TRIANGLES,0,3); k.drawImage(glass,0,0);
+      if (q>.86) gl.drawArrays(gl.TRIANGLES,0,3); gl.disable(gl.BLEND); k.drawImage(glass,0,0);
       // Breathing out: a burst from each mouthpiece every few seconds.
-      mouths.forEach((m,i)=>{breath[i]-=dt*pace;if (breath[i]<0) {const c=-breath[i];if (c<1.5) {if (random()<dt*26) puff(m[0],m[1],1);} else breath[i]=3.4+random()*2;}});
+      if (q>.95) mouths.forEach((m,i)=>{breath[i]-=dt*pace;if (breath[i]<0) {const c=-breath[i];if (c<1.5) {if (random()<dt*26) puff(m[0],m[1],1);} else breath[i]=3.4+random()*2;}});
       const px=v=>(v-s.box[0])/bw*cv.width, py=v=>(v-s.box[1])/bh*cv.height, u=cv.height/bh;
       bubbles=bubbles.filter(b=>{b.life+=dt;return b.y>-.05&&b.life<14;});
       for (const b of bubbles) {
@@ -172,7 +201,7 @@ void main(){
     run();
   }
   const run=()=>{if (!frame && !document.hidden && !still()) frame=requestAnimationFrame(tick);};
-  const wake=()=>{prev=performance.now();if (still()) {scenes.forEach(s=>s.off());settle();} page.classList.toggle('is-diving',!still());measure();scroll();run();};
+  const wake=()=>{prev=performance.now(); apart();if (still()) {scenes.forEach(s=>s.off());settle();} page.classList.toggle('is-diving',!still());measure();scroll();run();};
   const near=new IntersectionObserver(l=>l.forEach(e=>{if (e.isIntersecting && !still()) scenes.find(s=>s.el===e.target).near();}),{rootMargin:'90% 0px'});
   const seen=new IntersectionObserver(l=>l.forEach(e=>{scenes.find(s=>s.el===e.target).seen=e.isIntersecting;}));
   scenes.forEach(s=>{near.observe(s.el);seen.observe(s.el);});
@@ -196,7 +225,7 @@ void main(){
     const tx=clamp(gx-X*W*s,vw-W*s,0), ty=clamp(gy-Y*H*s,vh-H*s,0);
     fins.style.setProperty('--zoom',`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${s.toFixed(4)})`);
     fins.style.setProperty('--close',step(1.2,1.8,s).toFixed(3)); fins.style.setProperty('--ring',step(.58,.76,p).toFixed(3)); fins.style.setProperty('--say',step(.52,.70,p).toFixed(3));
-    const f=scenes.find(x=>x.el===fake); f.p=through(fake);
+    const f=scenes.find(x=>x.el===fake); p=through(fake); f.q=calm||broken?1:clamp(p/.50); f.p=clamp((p-.55)/.45); fake.style.setProperty('--real',(calm||broken?1:step(.84,1,f.q)).toFixed(3));
     if (calm) dark.style.setProperty('--night',0);
   }
   addEventListener('scroll',scroll,{passive:true});
@@ -212,7 +241,7 @@ void main(){
   }),{threshold:.6});
   counts.forEach(c=>counter.observe(c));
 
-  /* ==== January and September ==== */
+  /* ==== January 2023 and February 2024 ==== */
   const shift=$('.about-shift'), knob=$('input',shift);
   const slide=v=>{shift.style.setProperty('--at',v+'%');shift.style.setProperty('--cut',`inset(0 ${100-v}% 0 0)`);};
   let touched=false; knob.addEventListener('input',()=>{touched=true;slide(+knob.value);});
@@ -254,6 +283,107 @@ void main(){
     if (!e.isIntersecting || still() || !window.dffl?.steve?.visit) return; o.disconnect(); const r=fish.getBoundingClientRect();
     window.dffl.steve.visit(r.left+min(r.width*.4,130),min(innerHeight-90,r.bottom+80));
   }),{threshold:1,rootMargin:'0px 0px -18% 0px'}).observe(fish);
+
+  /* ==== The photo, taken apart ==== */
+  const made=$('.about-made'), stack=$('.about-stack'), pile=stack.firstElementChild, parts=$$('.about-parts li'); let layers=[], lit=-1, sheen=null, ax=0, ay=0;
+  async function split() {
+    if (layers.length) return; const photo=$('img',pile), map=new Image(); layers=[photo]; map.src=page.dataset.maps+'7881-map.webp?ver='+page.dataset.ver;
+    try {await Promise.all([photo.decode(),map.decode()]);} catch {layers=[];return;}
+    const w=600, h=400, c=document.createElement('canvas'), g=c.getContext('2d',{willReadFrequently:true}); c.width=w; c.height=h; g.drawImage(map,0,0,w,h); const m=g.getImageData(0,0,w,h).data; g.drawImage(photo,0,0,w,h); const f=g.getImageData(0,0,w,h).data;
+    const draw=fn=>{const o=document.createElement('canvas'), b=o.getContext('2d'), d=b.createImageData(w,h);o.width=w;o.height=h;for (let i=0;i<m.length;i+=4) {const v=fn(i);d.data[i]=v[0];d.data[i+1]=v[1];d.data[i+2]=v[2];d.data[i+3]=v[3];}b.putImageData(d,0,0);pile.append(o);layers.push(o);return o;};
+    const near=[[7,42,72],[8,126,170],[130,217,164],[255,240,194],[255,140,73]];
+    draw(i=>{const v=clamp(m[i]/255*1.05)*3.999, k=v|0, q=v-k, a=near[k], b=near[k+1], band=(m[i]>>3)%4===0?.8:1;return [0,1,2].map(j=>mix(a[j],b[j],q)*band).concat(235);});
+    draw(i=>m[i+1]>110?[f[i],f[i+1],f[i+2],255]:m[i+1]>50?[255,240,194,255]:[7,31,48,i%(4*w)<8||i<w*32||i>w*(h-8)*4||i%(4*w)>w*4-9?150:70]);
+    sheen={cv:draw(i=>[0,0,0,0]),m,w,h}; layers.forEach((l,i)=>l.style.setProperty('--i',i)); stack.classList.add('is-ready'); shine(0); apart();
+  }
+  function shine(t) {
+    const {cv,m}=sheen, w=150, h=100; if (cv.width!==w) {cv.width=w;cv.height=h;} const g=cv.getContext('2d'), d=g.createImageData(w,h);
+    for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
+      const j=(y*4*sheen.w+x*4)*4, n=m[j]/255, k=mix(.32,.17,n); let X=x*k, Y=y*k, v=0;
+      for (let i=0;i<3;i++) {X+=sin(Y*1.3+t*.6+i)*.55;Y+=cos(X*1.2-t*.5+i*2)*.55;v+=(1-abs(sin(X+cos(Y+t*.4))))**5;X*=1.45;Y*=1.45;}
+      const i=(y*w+x)*4; d.data[i]=215;d.data[i+1]=250;d.data[i+2]=235;d.data[i+3]=min(255,20+v/3*(120+m[j+2])*1.7);
+    }
+    g.putImageData(d,0,0);
+  }
+  function apart() {
+    const r=made.getBoundingClientRect(), calm=still(), p=calm?1:step(.02,.55,r.height>innerHeight*1.3?through(made):clamp((innerHeight*.75-stack.getBoundingClientRect().top)/innerHeight));
+    stack.style.setProperty('--apart',p.toFixed(3)); if (lit<0) parts.forEach((l,i)=>l.classList.toggle('is-on',p>.12+i*.22));
+  }
+  parts.forEach((l,i)=>{const on=()=>{lit=i;stack.classList.add('has-pick');parts.forEach((x,j)=>x.classList.toggle('is-on',i===j));layers.forEach((x,j)=>x.classList.toggle('is-pick',i===j));}, off=()=>{lit=-1;stack.classList.remove('has-pick');layers.forEach(x=>x.classList.remove('is-pick'));apart();};
+    l.addEventListener('pointerenter',e=>{if (e.pointerType==='mouse') on();}); l.addEventListener('pointerleave',e=>{if (e.pointerType==='mouse') off();}); l.addEventListener('click',e=>{if (e.pointerType!=='mouse') lit===i?off():on();});});
+  new IntersectionObserver((l,o)=>l.forEach(e=>{if (e.isIntersecting) {o.disconnect();split();}}),{rootMargin:'80% 0px'}).observe(made);
+  addEventListener('scroll',apart,{passive:true}); let beat=0;
+  actors.push(dt=>{
+    const r=made.getBoundingClientRect(); if (r.bottom<0 || r.top>innerHeight || !sheen) return; beat+=dt; const fine=mouse.type==='mouse'&&performance.now()-mouse.at<4000, e=1-exp(-dt*3);
+    ax+=((fine?mouse.x:sin(beat*.4)*.5)-ax)*e; ay+=((fine?mouse.y:cos(beat*.3)*.4)-ay)*e; stack.style.setProperty('--tx',ax.toFixed(3)); stack.style.setProperty('--ty',ay.toFixed(3));
+    if ((sheen.wait=(sheen.wait||0)+dt)>.05) {sheen.wait=0;shine(beat);}
+  });
+
+  /* ==== Every dive, one after the other. The scroll swims through them. ==== */
+  (() => {
+    const el=$('.about-log'), cv=$('canvas',el), k=cv.getContext('2d',{alpha:false}), say=$('.about-log-say'), bar=$('.about-log-time input'), years=$('.about-log-time div'), T=['when','line','stats'].map(n=>$('.about-log-'+n)), h3=$('h3',say), a=$('a',say);
+    const D=JSON.parse($('script',el).textContent).map(r=>({id:r[0],title:r[1],place:r[2],when:r[3],ft:r[4],min:r[5],f:r[6],reg:r[7],real:r[8],shot:r[9],p:r[10],line:r[11]})), N=D.length;
+    const INK={lakes:[130,217,164],roatan:[255,140,73],bayahibe:[255,240,194],dominica:[96,205,240]}, FT=.44, GAP=30, AHEAD=72;
+    const shots=new Image(); let W=0, H=0, q=1, on=false, z=0, cx=0, cy=14, now=-1, t=0, trace=0, over=null, bub=[], live=false;
+    for (const d of D) {d.pts=[];for (let i=0;i<d.p.length;i+=2) d.pts.push([d.p[i],d.p[i+1]]);d.end=d.pts[d.pts.length-1][0];d.low=d.pts.reduce((m,p)=>p[1]>m[1]?p:m);}
+    const at=(d,m)=>{let i=1;while (i<d.pts.length-1&&d.pts[i][0]<m) i++;const [a,b]=d.pts[i-1],[c,e]=d.pts[i];return mix(b,e,clamp((m-a)/((c-a)||1)));};
+    bar.max=N-1; let y0=''; D.forEach((d,i)=>{const y=d.when.slice(0,4);if (y!==y0) {y0=y;const s=document.createElement('span');s.textContent=y;s.style.left=i/(N-1)*100+'%';years.append(s);}});
+    const day=new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+    function tell(i) {
+      if (i===now) return; now=i; const d=D[i]; T[0].textContent=day.format(new Date(d.when+'T12:00Z')); h3.textContent=d.title; T[1].textContent=d.line;
+      T[2].textContent=''; for (const v of [d.place,[d.ft+' ft',d.min+' min',d.f&&d.f+'°F'].filter(Boolean).join(' · '),!d.real&&'The line is a sketch. The numbers are real.']) if (v) {const s=document.createElement('span');s.textContent=v;T[2].append(s);}
+      a.href=el.dataset.dive+d.id; bar.value=i; bar.setAttribute('aria-valuetext',`${d.title}, ${day.format(new Date(d.when+'T12:00Z'))}, ${d.ft} feet`); trace=0;
+    }
+    function size() {const r=cv.getBoundingClientRect();q=min(devicePixelRatio||1,1.75)*(level<.6?.7:1);W=r.width;H=r.height;cv.width=round(W*q);cv.height=round(H*q);if (still()) paint(0);}
+    // The swim rests at each dive, then moves on to the next.
+    const spot=()=>{const v=clamp(through(el)*1.04-.02)*(N-1), n=floor(v);return n+step(.28,.72,v-n);};
+    function flag(x,y,s) {
+      k.lineCap='round'; k.strokeStyle='#fff0c2'; k.lineWidth=max(1.5,s*.07); k.beginPath(); k.moveTo(x,y); k.lineTo(x,y-s*1.75); k.stroke();
+      const w=s*1.25, h=s*.95, n=14; for (let i=0;i<n;i++) {
+        const u=i/n, wob=v=>sin(v*5-t*4)*s*.07*v, X=x+u*w, Y=y-s*1.72+wob(u), c=w/n+1; k.fillStyle='#d3222a'; k.fillRect(X,Y,c,h);
+        const m=(u+.5/n)*h, b=h*.15; k.fillStyle='#fff'; k.beginPath(); const l=u*h, r=(u+1/n)*h; k.moveTo(X,Y+clamp(l-b,0,h)); k.lineTo(X+c,Y+clamp(r-b,0,h)); k.lineTo(X+c,Y+clamp(r+b,0,h)); k.lineTo(X,Y+clamp(l+b,0,h)); k.fill();
+      }
+      k.fillStyle='#e85d18'; k.beginPath(); k.ellipse(x,y,s*.34,s*.2,0,0,TAU); k.fill();
+    }
+    function paint(dt) {
+      if (!W) return; t+=dt*pace; const calm=still(), wide=W>820, goal=calm?+bar.value:spot(); z+=(goal-z)*(calm?1:1-exp(-dt*7)); const i=clamp(round(z),0,N-1); tell(i);
+      const d=D[i], F=min(H*.92,W*(wide?.62:1.12)), hor=H*(wide?.46:.355), e=calm?1:1-exp(-dt*2.2), fine=!calm&&mouse.type==='mouse'&&performance.now()-mouse.at<4000;
+      cx+=((d.low[0]-d.end/2)*(wide?.25:.6)+(fine?mouse.x*7:sin(t*.3)*2)-cx)*e; cy+=((d.ft*FT+(wide?19:15))*.5+(fine?mouse.y*4:0)-cy)*e;
+      k.setTransform(q,0,0,q,0,0); const bg=k.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0a5f7c'); bg.addColorStop(.45,'#083f58'); bg.addColorStop(1,'#051825'); k.fillStyle=bg; k.fillRect(0,0,W,H);
+      const cam=z*GAP-AHEAD, last=min(N-1,i+(wide?13:9)), PX=(x,s)=>W*(wide?.66:.5)+(x-cx)*s, PY=(y,s)=>hor+(y-cy)*s; over=null;
+      for (let j=last;j>=0;j--) {
+        const dz=j*GAP-cam; if (dz<AHEAD-29) break; const b=D[j], s=F/dz, ink=INK[b.reg], far=clamp(dz/(GAP*13)), show=clamp((dz-AHEAD+29)/14)*(1-far*far), here=j===i, x0=-b.end/2, c=ink.join();
+        const X=m=>PX(x0+m,s), Y=f=>PY(f*FT,s), top=Y(0);
+        k.globalAlpha=show; k.strokeStyle=`rgba(${c},.28)`; k.lineWidth=max(.6,s*.05); k.beginPath(); for (let g=0;g<=24;g++) {const wx=-90+g*7.5;k.lineTo(PX(wx,s),top+sin(wx*.35+j+t*1.4)*s*.22);} k.stroke();
+        const line=()=>{b.pts.forEach(([m,f],n)=>n?k.lineTo(X(m),Y(f)):k.moveTo(X(m),Y(f)));};
+        const deep=Y(b.ft), fill=k.createLinearGradient(0,top,0,max(deep,top+2)); fill.addColorStop(0,`rgba(${c},.05)`); fill.addColorStop(1,`rgba(${c},${here?.34:.2})`);
+        k.beginPath(); line(); k.closePath(); k.fillStyle='rgba(5,38,55,.55)'; k.fill(); k.fillStyle=fill; k.fill();
+        k.lineJoin='round'; if (!b.real) k.setLineDash([s*.9,s*.8]);
+        k.beginPath(); line(); k.strokeStyle=`rgba(${c},.18)`; k.lineWidth=max(2,s*1.3); if (here||dz<GAP*5) k.stroke(); k.strokeStyle=`rgba(${c},${here?1:.75})`; k.lineWidth=max(1,s*(here?.34:.22)); k.stroke(); k.setLineDash([]);
+        // Each dive carries a photo, hung from its deepest point.
+        if (b.shot>=0 && shots.naturalWidth) {
+          const pw=(wide?26:24)*s, ph=pw*.75, px=X(b.low[0]), py=Y(b.low[1])+s*3, sw=calm?0:sin(t*.8+j)*.035; k.save(); k.translate(px,py-s*3); k.rotate(sw); k.strokeStyle=`rgba(${c},.8)`; k.lineWidth=max(.5,s*.1); k.beginPath(); k.moveTo(0,0); k.lineTo(0,s*3); k.stroke();
+          const m=max(1.5,s*.5); k.fillStyle='#f7f7ed'; k.fillRect(-pw/2-m,s*3-m,pw+m*2,ph+m*2); k.drawImage(shots,b.shot%8*256,(b.shot>>3)*192,256,192,-pw/2,s*3,pw,ph); if (!here) {k.fillStyle=`rgba(5,38,55,${.25+far*.4})`;k.fillRect(-pw/2-m,s*3-m,pw+m*2,ph+m*2);} k.restore();
+        }
+        if (here) {
+          k.globalAlpha=1; const r=cv.getBoundingClientRect(), mx=mouse.cx-r.left, my=mouse.cy-r.top, m0=(mx-X(0))/s, hot=fine&&m0>=0&&m0<=b.end&&my>top-20&&my<max(deep+30,top+80);
+          trace=hot?m0/b.end:calm?b.low[0]/b.end:(trace+dt*pace/9)%1; const m=trace*b.end, f=at(b,m), x=X(m), y=Y(f);
+          flag(X(0)-s*3,top,s*3.6);
+          const glow=k.createRadialGradient(x,y,0,x,y,s*4); glow.addColorStop(0,'rgba(255,255,255,.85)'); glow.addColorStop(.25,`rgba(${c},.55)`); glow.addColorStop(1,`rgba(${c},0)`); k.fillStyle=glow; k.beginPath(); k.arc(x,y,s*4,0,TAU); k.fill(); k.fillStyle='#fff'; k.beginPath(); k.arc(x,y,max(3,s*.55),0,TAU); k.fill();
+          const fs=wide?15:13, txt=`${round(f)} ft`; k.font=`600 ${fs}px "IBM Plex Mono",monospace`; const tw=k.measureText(txt).width+16, tx=clamp(x+14,8,W-tw-8), ty=y-34; k.fillStyle='#071f30'; k.beginPath(); k.roundRect(tx,ty,tw,fs+12,4); k.fill(); k.fillStyle='#fff0c2'; k.textBaseline='middle'; k.fillText(txt,tx+8,ty+(fs+12)/2+1);
+          if (!calm && f>2 && random()<dt*7) bub.push({x,y,r:1+random()*3.4,q:random()*TAU,top});
+        }
+      }
+      k.globalAlpha=.8; k.strokeStyle='#e1f8ff'; k.lineWidth=1.2; bub=bub.filter(b=>b.y>b.top); for (const b of bub) {b.y-=dt*(55+b.r*16);b.x+=sin(t*5+b.q)*.4;k.beginPath();k.arc(b.x,b.y,b.r,0,TAU);k.stroke();} k.globalAlpha=1;
+      if (!live) {live=true;el.classList.add('is-live');}
+    }
+    bar.addEventListener('input',()=>{
+      if (still()) {paint(0);return;} const r=el.getBoundingClientRect(), d=r.height-innerHeight; scrollTo({top:scrollY+r.top+d*clamp((+bar.value/(N-1)+.02)/1.04),behavior:'instant'});
+    });
+    new IntersectionObserver((l,o)=>l.forEach(e=>{if (e.isIntersecting) {o.disconnect();shots.onload=()=>{if (still()) paint(0);};shots.src=el.dataset.shots;}}),{rootMargin:'150% 0px'}).observe(el);
+    new IntersectionObserver(l=>l.forEach(e=>{on=e.isIntersecting;if (on && !W) size();})).observe(cv);
+    actors.push(dt=>{if (on) paint(dt);}); addEventListener('resize',()=>setTimeout(size,140)); addEventListener('dffl:motion',()=>setTimeout(size,60)); reduce.addEventListener('change',()=>setTimeout(size,60)); tell(0); size();
+  })();
 
   addEventListener('dffl:motion',wake); reduce.addEventListener('change',wake); document.addEventListener('visibilitychange',()=>{prev=performance.now();run();});
   (document.fonts?.ready||Promise.resolve()).then(()=>{scenes.forEach(s=>s.size());wake();}); wake();

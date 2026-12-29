@@ -5,6 +5,7 @@ if ( ! dffl_setting( 'show_reef' ) ) {
 }
 $motion = 'off' !== dffl_setting( 'motion' );
 ?>
+<div class="reef-buoy" aria-hidden="true"><div><?php echo dffl_flag(); // phpcs:ignore ?><b></b></div></div>
 <div class="reef">
 	<img class="reef-still" loading="lazy" width="2400" height="540" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/reef.webp' ) ); ?>" alt="">
 	<?php if ( $motion ) : ?><canvas aria-hidden="true"></canvas><?php endif; ?>

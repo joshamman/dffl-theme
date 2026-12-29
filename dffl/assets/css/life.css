@@ -36,9 +36,8 @@
 .reef canvas{opacity:0;transition:opacity .4s}
 .reef.is-live canvas{opacity:1}
 .reef-edge{position:absolute;top:-1px;left:0;width:200%;height:clamp(18px,2.6vw,40px);fill:var(--dffl-bg)}
-main:has(> .tide-log:last-child) + .reef .reef-edge{fill:var(--dffl-midnight)}
 .reef + .tide-footer{border-top:0}
-.reef-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:-1rem 0 1.75rem}
+.reef-controls{display:flex;gap:.6rem;flex-wrap:wrap}
 .tide-footer .reef-controls button{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.5rem 1rem;border:1px solid #92abb489;border-radius:var(--dffl-radius);background:#071f30e8;color:var(--dffl-paper);font:var(--dffl-type-button);font-size:.875rem}
 .tide-footer .reef-controls button:hover{border-color:var(--dffl-parchment);background:var(--dffl-midnight)}
 .reef-controls [data-steve-call] .icon{color:var(--dffl-sunrise)}
@@ -100,3 +99,50 @@ main:has(> .tide-log:last-child) + .reef .reef-edge{fill:var(--dffl-midnight)}
 /* No lonely words at the end of short texts. */
 :is(.tide-card,.tide-feed,.dive-strip,.tide-trips,.torch-panel,.tide-log) p,.dive-strip small,.dive-strip span{text-wrap:balance}
 .dffl-prose :is(p,li,figcaption){text-wrap:pretty}
+
+/* The dive flag: a diver is below. Always red with a white stripe, never recolored. */
+.dive-flag{display:inline-block;position:relative;width:var(--flag,2.5rem);aspect-ratio:5/3.7;padding-left:7%;vertical-align:middle}
+.dive-flag::before{content:"";position:absolute;left:0;top:-6%;width:max(2px,5%);height:190%;background:var(--pole,var(--dffl-parchment));border-radius:9px}
+.dive-flag>span{display:flex;height:100%}
+.dive-flag i{flex:1;margin-right:-.6px;background:linear-gradient(to top right,#d3222a 40.5%,#fff 41% 59%,#d3222a 59.5%) calc(var(--n)/9*100%) 0/1000% 100%}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]):not([data-paused=true]) .dive-flag i{animation:flag 1.9s ease-in-out calc(var(--n)*-.13s) infinite alternate;--lift:calc(var(--n)*.75%)}
+ html:not([data-motion=off]):not([data-paused=true]) .reef-buoy>div{animation:buoy 4.4s ease-in-out infinite alternate}
+}
+@keyframes flag{from{transform:translateY(calc(var(--lift)*-1))}to{transform:translateY(var(--lift))}}
+@keyframes buoy{from{transform:translateY(3px) rotate(-4deg)}to{transform:translateY(-4px) rotate(5deg)}}
+.reef-buoy{position:relative;z-index:3;height:0;pointer-events:none}
+.reef-buoy>div{position:absolute;right:max(7vw,calc(50% - 36rem));bottom:clamp(-30px,-1.7vw,-10px);width:4.2rem;height:6.4rem;transform-origin:20% 100%;--flag:3.6rem;--pole:var(--dffl-text)}
+main:has(> :is(.tide-log,.about-out):last-child)+.reef-buoy>div{--pole:var(--dffl-parchment)}
+.reef-buoy .dive-flag{display:block}
+.reef-buoy b{position:absolute;left:-1.05rem;bottom:0;width:2.2rem;height:1.35rem;border-radius:50% 50% 46% 46%;background:linear-gradient(var(--dffl-signal) 52%,#fff 52% 68%,var(--dffl-signal) 68%);border:2px solid var(--dffl-abyss)}
+main:has(> .tide-log:last-child) + .reef-buoy + .reef .reef-edge{fill:var(--dffl-midnight)}
+.has-flag .icon{width:1em;height:1em;margin-right:.35em;vertical-align:-.12em;flex:none}
+
+/* Footer */
+.tide-shop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.25rem clamp(1.5rem,3.5vw,3.5rem);align-items:center;padding-block:clamp(2.5rem,5vw,4rem)}
+.tide-shop .dive-flag{--flag:clamp(5rem,8vw,7.5rem);margin-bottom:clamp(2.5rem,4vw,4rem)}
+.tide-shop h2{margin:0;font:var(--dffl-type-h2);letter-spacing:var(--dffl-track-h2);text-transform:uppercase;color:var(--dffl-parchment);text-wrap:balance}
+.tide-shop p{margin:.7rem 0 0;max-width:40rem;font:var(--dffl-type-body);text-wrap:balance}
+.tide-shop .dive-link{margin:0;padding:.95rem 1.4rem;background:var(--dffl-signal);color:var(--dffl-abyss)}
+.tide-shop .dive-link:hover{background:var(--dffl-sunrise)}
+.tide-map{display:grid;grid-template-columns:1fr 1fr 1.8fr;gap:2rem clamp(1.5rem,4vw,4rem);padding-block:2.25rem 1.5rem;border-top:1px solid #82d9a450}
+.tide-map h2{margin:0 0 .5rem;font:var(--dffl-type-label);letter-spacing:.075em;text-transform:uppercase;color:var(--dffl-shallow-water)}
+.tide-map :is(ul,.tide-menu){display:block;list-style:none;margin:0;padding:0}
+.tide-map li{margin:0}
+.tide-map li a{display:inline-flex;align-items:center;min-height:44px;color:var(--dffl-paper);font:var(--dffl-type-body);font-weight:600;text-decoration:none;text-wrap:balance}
+.tide-map li a:hover{text-decoration:underline;text-decoration-color:var(--dffl-signal);text-decoration-thickness:2px;text-underline-offset:.3em}
+.tide-footer .tide-bottom{padding:1.75rem 0;border-top:1px solid #82d9a450}
+.tide-footer .reef-controls{margin:0}
+@media(max-width:820px){.tide-shop{grid-template-columns:auto minmax(0,1fr)}.tide-shop .dive-link{grid-column:1/-1;justify-self:start}.tide-shop .dive-flag{align-self:start;margin-top:.4rem}.tide-map{grid-template-columns:1fr 1fr}.tide-map .is-wide{grid-column:1/-1}}
+
+/* The last line of an article. */
+.dffl-prose>p.dffl-signoff{margin-top:3.5rem;padding:2.4rem 0 .4rem;border-top:3px dashed var(--dffl-signal);font:900 clamp(2rem,4.2vw,3.5rem)/1.02 var(--dffl-display);letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance;color:var(--dffl-text);cursor:default}
+.dffl-signoff strong{display:block;margin-bottom:.45rem;font:var(--dffl-type-label);letter-spacing:.075em;color:var(--dffl-muted)}
+.dffl-signoff .word{display:inline-block;white-space:nowrap}
+.dffl-signoff .word b{display:inline-block;font-weight:inherit;color:var(--dffl-action)}
+.dffl-signoff .word i{display:inline-block;font-style:normal;max-width:var(--w,9em);overflow:hidden;vertical-align:bottom;transition:max-width .7s cubic-bezier(.3,.8,.3,1) var(--late,0s),opacity .4s var(--late,0s)}
+.dffl-signoff.is-shut .word i{max-width:0;opacity:0}
+.dffl-signoff .word b{transition:transform .3s}
+.dffl-signoff .word:hover b{transform:translateY(-.12em) rotate(-8deg)}
+@media print{.reef-buoy,.tide-shop .dive-flag{display:none}}

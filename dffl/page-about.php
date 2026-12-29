@@ -34,7 +34,7 @@ get_header();
 		<div class="deep-view"><?php $photo( '8066', __( 'Amy and Josh holding hands underwater off Roatán, with sunlight on the surface above them.', 'dffl' ), true ); ?></div>
 		<div class="about-words">
 			<h1><?php esc_html_e( 'Hi. We’re Amy and Josh.', 'dffl' ); ?></h1>
-			<p><?php esc_html_e( 'That’s us, holding hands underwater. One of us is wearing tiny pink snorkel fins. We’ll get to that.', 'dffl' ); ?></p>
+			<p><?php esc_html_e( 'One of us is wearing tiny pink snorkel fins. We’ll get to that.', 'dffl' ); ?></p>
 		</div>
 	</section>
 
@@ -51,12 +51,12 @@ get_header();
 		<div class="wrap about-pair">
 			<div class="about-words">
 				<h2><?php esc_html_e( 'It started with snorkels.', 'dffl' ); ?></h2>
-				<p><?php esc_html_e( 'In January 2023 we floated around Cat Island, in the Bahamas, looking down. By September, Amy was a certified diver. Josh’s logbook starts a month later. It wasn’t a race, but Amy won.', 'dffl' ); ?></p>
+				<p><?php esc_html_e( 'In January 2023 we floated around Cat Island, in the Bahamas, looking down. A year later we were down there.', 'dffl' ); ?></p>
 			</div>
 			<div class="about-shift">
-				<figure><img loading="lazy" width="900" height="873" src="<?php echo $img( 'certified' ); // phpcs:ignore ?>" alt="<?php esc_attr_e( 'Amy on a lake beach in full scuba gear, newly certified.', 'dffl' ); ?>"><figcaption><?php esc_html_e( 'September 2023', 'dffl' ); ?></figcaption></figure>
+				<figure><img loading="lazy" width="900" height="873" src="<?php echo $img( 'diving' ); // phpcs:ignore ?>" alt="<?php esc_attr_e( 'Amy diving over a reef off Roatán, with a school of small fish behind her.', 'dffl' ); ?>"><figcaption><?php esc_html_e( 'February 2024', 'dffl' ); ?></figcaption></figure>
 				<figure class="is-before"><img loading="lazy" width="900" height="873" src="<?php echo $img( 'snorkel' ); // phpcs:ignore ?>" alt="<?php esc_attr_e( 'Snorkeling face down over clear, sunlit shallows at Cat Island.', 'dffl' ); ?>"><figcaption><?php esc_html_e( 'January 2023', 'dffl' ); ?></figcaption></figure>
-				<input class="js-only" type="range" min="0" max="100" value="50" aria-label="<?php esc_attr_e( 'Slide between January and September 2023', 'dffl' ); ?>">
+				<input class="js-only" type="range" min="0" max="100" value="50" aria-label="<?php esc_attr_e( 'Slide between January 2023 and February 2024', 'dffl' ); ?>">
 				<span class="about-grip" aria-hidden="true"><?php echo dffl_icon( 'arrow-right' ); // phpcs:ignore ?></span>
 			</div>
 		</div>
@@ -135,7 +135,7 @@ get_header();
 					'sandals'   => array( 1000, 750, __( 'Puppies chasing a pair of sandals.', 'dffl' ) ),
 					'nerd'      => array( 750, 1000, __( 'A gray and tan puppy looking up from a wooden porch.', 'dffl' ) ),
 					'amy-puppy' => array( 1000, 750, __( 'Amy holding a sleepy puppy.', 'dffl' ) ),
-					'luna'      => array( 1200, 900, __( 'Luna, a brown dog, very close to the camera.', 'dffl' ) ),
+					'luna'      => array( 1200, 1109, __( 'Luna, a tan dog with big ears, lying on our porch with a puppy asleep against her leg.', 'dffl' ) ),
 					'puppies'   => array( 750, 1000, __( 'Puppies in a pile next to Luna.', 'dffl' ) ),
 				) as $name => $p ) {
 					printf( '<img class="is-%1$s" loading="lazy" draggable="false" width="%2$d" height="%3$d" src="%4$s" alt="%5$s">', esc_attr( $name ), (int) $p[0], (int) $p[1], $img( $name ), esc_attr( $p[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -150,7 +150,31 @@ get_header();
 			<div class="deep-view"><?php $photo( '7881', __( 'A diver glides over a coral garden off Roatán, with sunbeams coming down through blue water.', 'dffl' ) ); ?></div>
 			<div class="about-words">
 				<h2><?php esc_html_e( 'This photo looks fake.', 'dffl' ); ?></h2>
-				<p><?php esc_html_e( 'It isn’t. Roatán, February 2, 2024. The reef just does that.', 'dffl' ); ?></p>
+				<p class="about-real"><?php esc_html_e( 'It isn’t. Roatán, February 2, 2024. The reef just does that.', 'dffl' ); ?></p>
+			</div>
+		</div>
+	</section>
+
+	<section class="about-made" aria-labelledby="about-made">
+		<div class="about-hold">
+			<div class="wrap about-pair">
+				<div class="about-words">
+					<h2 id="about-made"><?php esc_html_e( 'Okay, the moving water is fake.', 'dffl' ); ?></h2>
+					<p><?php esc_html_e( 'The photos, the dives and the dog are real. The light, the bubbles and the depth are code. Josh brings the stories and the opinions, and builds the rest with AI.', 'dffl' ); ?></p>
+					<ol class="about-parts">
+						<?php
+						foreach ( array(
+							array( __( 'The photo', 'dffl' ), __( 'The real one, by Gustavo Markiewicz.', 'dffl' ) ),
+							array( __( 'The distance', 'dffl' ), __( 'Orange is close, blue is far. This is how you can look around.', 'dffl' ) ),
+							array( __( 'The diver', 'dffl' ), __( 'Cut out, so the light bends around people.', 'dffl' ) ),
+							array( __( 'The light', 'dffl' ), __( 'Drawn fresh, many times a second.', 'dffl' ) ),
+						) as $n => $part ) :
+							?>
+							<li data-part="<?php echo (int) $n; ?>"><b><?php echo esc_html( $part[0] ); ?></b> <span><?php echo esc_html( $part[1] ); ?></span></li>
+						<?php endforeach; ?>
+					</ol>
+				</div>
+				<div class="about-stack" aria-hidden="true"><div><img loading="lazy" width="1000" height="667" src="<?php echo $img( '7881-s' ); // phpcs:ignore ?>" alt=""></div></div>
 			</div>
 		</div>
 	</section>
@@ -161,13 +185,33 @@ get_header();
 				<h2><?php esc_html_e( 'Then we go home and get cold.', 'dffl' ); ?></h2>
 				<p class="about-temp" aria-hidden="true"><b data-count="43" data-from="80">43</b>°F</p>
 				<p><?php esc_html_e( 'Our nearest reef is a long flight away, so we dive in Michigan lakes and an old Ohio quarry. The quarry was 43 degrees once. We went in on purpose.', 'dffl' ); ?></p>
-				<p><?php printf( wp_kses( /* translators: %s: link */ __( 'Our dive club, %s, carves pumpkins underwater for Halloween. In costume. Inmate 283, who had a pumpkin for a head, won the costume contest.', 'dffl' ), array() ), '<a href="https://americandivezone.com/" target="_blank" rel="noopener">American Dive Zone</a>' ); ?></p>
+				<p><?php printf( wp_kses( /* translators: %s: link */ __( 'Our dive club, %s, carves pumpkins underwater for Halloween. In costume. Inmate 283, who had a pumpkin for a head, won the costume contest.', 'dffl' ), array() ), '<a href="https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop" target="_blank" rel="noopener">American Dive Zone</a>' ); ?></p>
 			</div>
 			<div class="about-dark">
 				<img loading="lazy" width="1500" height="1125" src="<?php echo $img( 'pumpkins' ); // phpcs:ignore ?>" alt="<?php esc_attr_e( 'Seventeen carved pumpkins on a picnic table behind an American Dive Zone banner.', 'dffl' ); ?>">
 				<img class="is-inmate" loading="lazy" width="720" height="960" src="<?php echo $img( 'costumes' ); // phpcs:ignore ?>" alt="<?php esc_attr_e( 'A diver in a striped prison costume with a carved pumpkin for a head, next to Josh in a dry suit.', 'dffl' ); ?>">
 			</div>
 		</div>
+	</section>
+
+	<section class="about-log" aria-labelledby="about-log" data-shots="<?php echo $img( 'log' ); // phpcs:ignore ?>" data-dive="<?php echo esc_url( $dives ); ?>#dive/">
+		<div class="about-hold">
+			<canvas class="js-only" aria-hidden="true"></canvas>
+			<div class="about-log-top">
+				<h2 id="about-log"><?php esc_html_e( 'Every dive has a story.', 'dffl' ); ?></h2>
+				<p><?php esc_html_e( 'These lines are our real dives, drawn from our dive computers. Swim through them.', 'dffl' ); ?></p>
+			</div>
+			<div class="about-log-say js-only">
+				<p class="about-log-when"></p>
+				<h3></h3>
+				<p class="about-log-line"></p>
+				<p class="about-log-stats"></p>
+				<a class="about-link" href="<?php echo esc_url( $dives ); ?>" target="_blank" rel="noopener"><span><?php esc_html_e( 'See that dive', 'dffl' ); ?></span><?php echo dffl_icon( 'arrow-right' ); // phpcs:ignore ?><span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'dffl' ); ?></span></a>
+			</div>
+			<div class="about-log-time js-only"><input type="range" min="0" max="1" step="1" value="0" aria-label="<?php esc_attr_e( 'Pick a dive', 'dffl' ); ?>"><div aria-hidden="true"></div></div>
+			<noscript><p class="wrap"><?php $link( $dives, __( 'See every dive', 'dffl' ) ); ?></p></noscript>
+		</div>
+		<script type="application/json"><?php echo wp_json_encode( json_decode( file_get_contents( get_theme_file_path( 'assets/images/about/log.json' ) ) ), JSON_HEX_TAG | JSON_UNESCAPED_UNICODE ); // phpcs:ignore ?></script>
 	</section>
 
 	<section class="about-out deep" data-photo="7887" style="--focus:42% 45%" data-sun=".7,-.1" data-breath=".545,.47;.69,.55" data-faces=".48,.32,.58,.50;.66,.44,.74,.56">
