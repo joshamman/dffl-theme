@@ -36,4 +36,5 @@ foreach ( json_decode( file_get_contents( '/preview/.cache/posts.json' ), true )
 		set_post_thumbnail( $id, $at );
 	}
 }
+wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'About', 'post_name' => 'about', 'post_status' => 'publish', 'post_author' => 1, 'post_content' => '' ) );
 flush_rewrite_rules();

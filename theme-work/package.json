@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 cover/build.py && python3 life/build.py",
+    "build": "python3 cover/build.py && python3 life/build.py && python3 about/build.py",
     "preview": "node preview/start.mjs",
     "check": "node life/check.mjs",
     "test": "node test.mjs"

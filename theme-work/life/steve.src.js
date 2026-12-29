@@ -24,7 +24,7 @@
   const mouse = {x:-999,y:-999,at:-1e5,type:'',free:false};
 
   /* ---- Finding room ---- */
-  const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,dl,table,pre,blockquote,figcaption,summary,form,label,time,iframe,video,.eyebrow,.tide-meta,.tide-tail,.tide-row>a,.dffl-byline,.dffl-reading-tools,.tide-filters,.dive-strip,.colophon,.tide-credit,.wp-block-button,.trip-name,.torch-panel,.dffl-rail,.water-controls,.reef-controls';
+  const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,dl,table,pre,blockquote,figcaption,summary,form,label,time,iframe,video,.eyebrow,.tide-meta,.tide-tail,.tide-row>a,.dffl-byline,.dffl-reading-tools,.tide-filters,.dive-strip,.colophon,.tide-credit,.wp-block-button,.trip-name,.torch-panel,.dffl-rail,.water-controls,.steve-keep,.about-link,.about-grip,.about-temp,.about-in,.reef-controls';
   let words=[], pictures=[], scanY=0, scanned=-9;
   function scan() {
     words=[]; pictures=[]; scanY=scrollY; scanned=clock;
@@ -51,7 +51,7 @@
   }
   const top = () => (parseFloat(getComputedStyle(root).getPropertyValue('--dffl-header-height'))||0);
   function choose(calm) {
-    scan();
+    scan(); if (clock<p.guest) return;
     const head=max(0,document.querySelector('.tide-header')?.getBoundingClientRect().bottom||0)+W*.36;
     let best=1e9, at=null;
     for (let y=head;y<vh-W*.32;y+=W*.3) for (let x=W*.58;x<vw-W*.5;x+=W*.3) {
@@ -268,7 +268,10 @@
   document.addEventListener('visibilitychange',sync); reduce.addEventListener('change',sync);
   addEventListener('dffl:motion',()=>{sync();hand();}); addEventListener('dffl:cover',hand);
   addEventListener('pageshow',e=>{if (e.persisted) {away=store(local,'dffl-steve')==='away';labels();if (away) hide();else {sync();hand();}}});
-  shared.steve={state:p,play,where:()=>mode==='page'||mode==='homing'?[p.x,p.y]:null};
+  shared.steve={state:p,play,
+    // Come over and say hello, for example next to the words about squirrelfish.
+    visit(x,y) {if (mode!=='page') return;p.gx=x;p.gy=y;p.peek=false;p.busy=p.guest=clock+6;setTimeout(()=>play('hello'),900);},
+    where:()=>mode==='page'||mode==='homing'?[p.x,p.y]:null};
   root.dataset.steve=away?'away':'cover'; labels(); fit();
   if (!away) load();
   setInterval(()=>{if (!document.hidden) hand();},700);

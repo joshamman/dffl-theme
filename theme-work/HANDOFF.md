@@ -50,3 +50,10 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 ## Releasing, after approval
 
 Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt` (stable tag and changelog, and add the new browser storage keys to its privacy section). Merge to `main` with `dffl-<version>.zip` (only top-level folder: `dffl`) and the new version in `update.json`. Pushing that to `main` offers the update to dffl.com.
+
+## About page (added Dec 29)
+
+- Template `dffl/page-about.php` (WordPress uses it for the page with the address `/about/`; the words are in the template), `dffl/assets/css/about.css`, script source `theme-work/about/about.src.js` (built by `npm run build`).
+- Pictures: `theme-work/about/photos.py` makes the web sizes, the cutouts and the depth maps. The originals are not in this public repo.
+- A copy that opens without WordPress: `node preview/export.mjs http://127.0.0.1:8931/about/ <folder>`.
+- Still to do: Josh looks at the preview and says yes. Then the theme release. After the release, clear the old text and the old main picture of the About page in WordPress and add its search description. It is not in the menu yet.

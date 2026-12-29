@@ -49,6 +49,9 @@ function dffl_assets() {
 	wp_enqueue_style( 'dffl-site', get_theme_file_uri( 'assets/css/site.css' ), array( 'dffl-tokens' ), DFFL_VERSION );
 	wp_enqueue_style( 'dffl-life', get_theme_file_uri( 'assets/css/life.css' ), array( 'dffl-site' ), DFFL_VERSION );
 	wp_enqueue_script( 'dffl-site', get_theme_file_uri( 'assets/js/site.js' ), array(), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	if ( is_page( 'about' ) ) {
+		wp_enqueue_style( 'dffl-about', get_theme_file_uri( 'assets/css/about.css' ), array( 'dffl-life' ), DFFL_VERSION );
+	}
 	if ( is_singular() || is_404() ) {
 		wp_enqueue_style( 'dffl-reading', get_theme_file_uri( 'assets/css/reading.css' ), array( 'dffl-site' ), DFFL_VERSION );
 		wp_enqueue_script( 'dffl-reading', get_theme_file_uri( 'assets/js/reading.js' ), array(), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
@@ -67,6 +70,9 @@ function dffl_assets() {
 	if ( 'off' !== dffl_setting( 'motion' ) ) {
 		$late = array( 'strategy' => 'defer', 'in_footer' => true );
 		wp_enqueue_script( 'dffl-sea', get_theme_file_uri( 'assets/js/sea.js' ), array( 'dffl-site' ), DFFL_VERSION, $late );
+		if ( is_page( 'about' ) ) {
+			wp_enqueue_script( 'dffl-about', get_theme_file_uri( 'assets/js/about.js' ), array( 'dffl-site' ), DFFL_VERSION, $late );
+		}
 		if ( is_404() || is_singular( 'post' ) ) {
 			wp_enqueue_script( 'dffl-torch', get_theme_file_uri( 'assets/js/torch.js' ), array( 'dffl-sea' ), DFFL_VERSION, $late );
 		}
