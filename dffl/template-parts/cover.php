@@ -6,7 +6,7 @@ $first = dffl_setting( 'hero_line_1' );
 $second = dffl_setting( 'hero_line_2' );
 ?>
 <section class="tide-cover<?php echo $custom ? ' custom-art' : ''; ?>" aria-labelledby="cover-title">
-	<div class="water" aria-hidden="true">
+	<div class="water" aria-hidden="true" data-assets="<?php echo esc_url( get_theme_file_uri( 'assets/' ) ); ?>" data-ver="<?php echo esc_attr( DFFL_VERSION ); ?>">
 		<?php if ( $custom ) : ?>
 			<?php echo wp_get_attachment_image( dffl_setting( 'hero_image' ), 'full', false, array( 'class' => 'cover-art', 'fetchpriority' => 'high', 'alt' => '' ) ); ?>
 		<?php else : ?>

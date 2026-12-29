@@ -3,7 +3,7 @@
  * DFFL Tides. No activation writes, remote libraries or required plugins. Updates come from the Update URI.
  */
 defined( 'ABSPATH' ) || exit;
-define( 'DFFL_VERSION', '1.0.4' );
+define( 'DFFL_VERSION', '1.0.5' );
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );
@@ -57,6 +57,9 @@ function dffl_assets() {
 	}
 	if ( is_home() && ! is_paged() && ! dffl_is_gear_listing() ) {
 		wp_enqueue_style( 'dffl-ocean', get_theme_file_uri( 'assets/css/ocean.css' ), array( 'dffl-site' ), DFFL_VERSION );
+		if ( 'off' !== dffl_setting( 'motion' ) ) {
+			wp_enqueue_script( 'dffl-cover', get_theme_file_uri( 'assets/js/cover.js' ), array( 'dffl-site' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		}
 		wp_enqueue_script( 'dffl-ocean', get_theme_file_uri( 'assets/js/ocean.js' ), array( 'dffl-site' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 	if ( is_child_theme() ) {

@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,11 +40,14 @@ To roll back, reactivate the previous theme, review menu assignments and widgets
 
 == Credits ==
 
-DFFL Tides 1.0.4. Theme code under the GNU GPL v2 or later. See license.txt.
+DFFL Tides 1.0.5. Theme code under the GNU GPL v2 or later. See license.txt.
 Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 1.0.5 =
+The cover is alive. The whale shark swims, blinks and gulps, a turtle visits, and Steve is now the 3D model from the dive site, inked to match the artwork. Visitors who turn motion off, and slower computers, keep the still picture.
 
 = 1.0.4 =
 Removed the Find Steve button and game, now that Steve swims on the cover.

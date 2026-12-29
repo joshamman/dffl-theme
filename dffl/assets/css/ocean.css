@@ -1,11 +1,13 @@
 /* Illustrated cover. The right side stays free for the animal at every breakpoint. */
 .tide-cover{position:relative;isolation:isolate;background:#012338;color:var(--dffl-parchment);--dffl-focus:var(--dffl-parchment);--dffl-link:var(--dffl-parchment);--dffl-hover:var(--dffl-shallow-water);overflow:clip}
-.water,.cover-art,.plankton{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.water,.cover-art,.sea-life,.plankton{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .water{z-index:-1}
 .cover-art{display:block;object-fit:fill}
 .custom-art .cover-art{object-fit:cover}
 .custom-art .water:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#001d31f7 0%,#001d31d9 38%,#001d3100 75%);z-index:1}
-.custom-art .plankton{z-index:2}
+.custom-art :is(.sea-life,.plankton){z-index:2}
+.sea-life{opacity:0;transition:opacity .7s}
+.sea-life.here{opacity:1}
 .cover-inner{position:relative;container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(1.55rem,2.65vw,3.5rem);min-height:clamp(30.5rem,39.6vw,48.25rem);padding-block:clamp(2rem,3.75vw,5rem)}
 .cover-copy,.tide-feature{max-width:min(40%,36rem);overflow-wrap:anywhere}
 .cover-copy .eyebrow{margin:0 0 clamp(1rem,1.45vw,1.625rem) .34rem;letter-spacing:.115em;color:var(--dffl-paper);font-size:clamp(.73rem,1vw,.875rem)}
@@ -18,7 +20,7 @@
 .cover-actions .button:hover .icon{translate:0 3px}
 .cover-actions .text-link{color:var(--dffl-paper)}
 .cover-actions .text-link .icon{width:1.02rem;height:1.02rem}
-.tide-feature{display:flex;gap:.9rem;align-items:center;text-decoration:none;color:var(--dffl-paper);font:650 .95rem/1.3 var(--dffl-body);max-width:41%}
+.tide-feature{display:flex;gap:.9rem;align-items:center;text-decoration:none;color:var(--dffl-paper);font:650 .95rem/1.3 var(--dffl-body);max-width:41%;text-wrap:balance}
 .tide-feature small,.trip-name small{display:block;color:var(--dffl-shallow-water);text-transform:uppercase;font:var(--dffl-type-label);font-size:.705rem;letter-spacing:.115em;margin-bottom:.25rem}
 .tide-feature img{width:4.8rem;height:3.35rem;object-fit:cover;border:1px solid #81d8a555;border-radius:var(--dffl-radius)}
 .tide-feature .icon{width:1.15rem}
