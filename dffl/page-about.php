@@ -132,11 +132,10 @@ get_header();
 			<div class="about-prints">
 				<?php
 				foreach ( array(
-					'sandals'   => array( 1000, 750, __( 'Puppies chasing a pair of sandals.', 'dffl' ) ),
+					'sandals'   => array( 800, 600, __( 'A brown puppy tugging on the string of someone’s pants.', 'dffl' ) ),
 					'nerd'      => array( 750, 1000, __( 'A gray and tan puppy looking up from a wooden porch.', 'dffl' ) ),
 					'amy-puppy' => array( 1000, 750, __( 'Amy holding a sleepy puppy.', 'dffl' ) ),
-					'luna'      => array( 1200, 1109, __( 'Luna, a tan dog with big ears, lying on our porch with a puppy asleep against her leg.', 'dffl' ) ),
-					'puppies'   => array( 750, 1000, __( 'Puppies in a pile next to Luna.', 'dffl' ) ),
+					'luna'      => array( 936, 864, __( 'Luna, a tan dog with big ears, lying on our porch with a puppy asleep against her leg.', 'dffl' ) ),
 				) as $name => $p ) {
 					printf( '<img class="is-%1$s" loading="lazy" draggable="false" width="%2$d" height="%3$d" src="%4$s" alt="%5$s">', esc_attr( $name ), (int) $p[0], (int) $p[1], $img( $name ), esc_attr( $p[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 				}

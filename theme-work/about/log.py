@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image,ImageOps
 site=Path(sys.argv[1]);out=Path(__file__).resolve().parents[2]/'dffl/assets/images/about';W,H,C=256,192,8
 # Picked by eye. No unflattering faces. A dive without a good photo gets none.
-pick=dict(p.split(':') for p in '''1:ds798_11 3:ds796_10 5:ds796_0 6:rt754A725 7:rt02798 8:dp7876 9:rt_pelican 10:rt4BDE365 11:dp7894 12:rtC2DD125 13:dp8065 14:az_flag 18:fb_gear 20:fb_bus 23:dr011_0 24:dr063_14 25:dr142_41 26:dr185_27 27:dr249_62 28:dr331_3 29:dr468_70 30:dr481_28 34:dr517_55 35:dr545_50 36:dr553_46 37:dr551_449 38:az_bcds 40:gq_lunch 44:fb_quarry amy2:fb_goahead 46:fb_tanks 47:ao_buoy 48:ds797_28 50:dm579_3 51:dm580_4 52:dm665_39 53:dm683_9 54:dm692_62 55:dm704_19 56:dm713_10 57:dm731_69 amy:namy_021182444pm amy3:namy3_021254740am 58:dm763_4 59:dm784_33 60:ds796_6 63:ds799_17 68:ds_banner 70:tc_buoy amy4:tc_schooner 72:hw_lineup'''.split())
+pick=dict(p.split(':') for p in '''1:ds798_11 3:fb_pool 5:ds796_0 6:rt754A725 7:rt02798 8:dp7876 9:rt_pelican 10:rt4BDE365 11:dp7894 12:rt9A4005 13:dp8065 14:az_flag 18:fb_gear 20:fb_bus 23:dr011_0 24:dr063_14 25:dr142_41 26:dr185_27 27:dr249_62 28:dr331_3 29:dr468_70 30:dr481_28 34:dr517_55 35:dr545_50 36:dr553_46 38:az_biolite 40:gq_lunch 44:fb_quarry amy2:fb_goahead 46:fb_tanks 47:ao_buoy 48:ds797_28 50:dm579_3 51:dm580_4 52:dm665_39 53:dm683_9 54:dm692_62 55:dm704_19 56:dm713_10 57:dm731_69 amy:namy_021182444pm amy3:namy3_021254740am 58:dm763_4 59:dm784_33 60:ds796_6 63:ds799_17 68:ds_banner 70:tc_buoy amy4:tc_schooner 72:hw_lineup'''.split())
 def thin(p,tol=.6):
     if len(p)<3:return p
     (a,b),(c,d)=p[0],p[-1];k,m=0,0

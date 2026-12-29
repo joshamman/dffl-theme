@@ -32,6 +32,10 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 - A dark reef to try the lights in, inside both lighting guides. It reads lumens and beam angles from the article's own table. Also on the missing page.
 - Page transitions and a dark mode reveal.
 
+- Dive flag: `dffl_flag()` in `functions.php` (waving, CSS only) and the icon `dive-flag`. The rules are in the design system, `icons/README.md`.
+- Footer: local dive shop first, then links, latest articles and the controls. Always use the American Dive Zone link that ends in `utm_source=dffl.com&utm_medium=referral&utm_campaign=local-dive-shop`. Clicks to other sites are already counted on dffl.com by the MonsterInsights plugin.
+- Article endings: a last paragraph with the class `dffl-signoff` gets its own look, and `site.js` opens the words after the four letters. It is a surprise, so nothing on the site points to it.
+
 ## Left to do
 
 1. Josh looks at the About page preview and answers. Then a preview of the rest, and a release only after a clear yes.
@@ -54,4 +58,6 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - Template `dffl/page-about.php` (WordPress uses it for the page with the address `/about/`; the words are in the template), `dffl/assets/css/about.css`, script source `theme-work/about/about.src.js` (built by `npm run build`).
 - Pictures: `theme-work/about/photos.py` makes the web sizes, the cutouts and the depth maps. The originals are not in this public repo.
 - A copy that opens without WordPress: `node preview/export.mjs http://127.0.0.1:8931/about/ <folder>`.
+- Scenes: the dive flight and its photos come from `about/log.py` (run on the public dive log, `Dive Website/site`). The dots, the photo layers and the flight are in `about.src.js`. The flight draws less on a slow computer.
+- Photos of people: nothing unflattering, no animal with half its face cut off, nothing messy behind. Have someone who has not seen the page look at every picture before a release. Captions never say what the picture already shows.
 - Still to do: Josh looks at the preview and says yes. Then the theme release. After the release, clear the old text and the old main picture of the About page in WordPress and add its search description. It is not in the menu yet.

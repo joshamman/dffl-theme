@@ -324,7 +324,7 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
     const el=$('.about-log'), cv=$('canvas',el), k=cv.getContext('2d',{alpha:false}), say=$('.about-log-say'), bar=$('.about-log-time input'), years=$('.about-log-time div'), T=['when','line','stats'].map(n=>$('.about-log-'+n)), h3=$('h3',say), a=$('a',say);
     const D=JSON.parse($('script',el).textContent).map(r=>({id:r[0],title:r[1],place:r[2],when:r[3],ft:r[4],min:r[5],f:r[6],reg:r[7],real:r[8],shot:r[9],p:r[10],line:r[11]})), N=D.length;
     const INK={lakes:[130,217,164],roatan:[255,140,73],bayahibe:[255,240,194],dominica:[96,205,240]}, FT=.44, GAP=30, AHEAD=72;
-    const shots=new Image(); let W=0, H=0, q=1, on=false, z=0, cx=0, cy=14, now=-1, t=0, trace=0, over=null, bub=[], live=false;
+    const shots=new Image(); let W=0, H=0, q=1, on=false, z=0, cx=0, cy=14, now=-1, t=0, trace=0, over=null, bub=[], live=false, lean=1, zoom=1, tick=0, lag=16, seen=0;
     for (const d of D) {d.pts=[];for (let i=0;i<d.p.length;i+=2) d.pts.push([d.p[i],d.p[i+1]]);d.end=d.pts[d.pts.length-1][0];d.low=d.pts.reduce((m,p)=>p[1]>m[1]?p:m);}
     const at=(d,m)=>{let i=1;while (i<d.pts.length-1&&d.pts[i][0]<m) i++;const [a,b]=d.pts[i-1],[c,e]=d.pts[i];return mix(b,e,clamp((m-a)/((c-a)||1)));};
     bar.max=N-1; let y0=''; D.forEach((d,i)=>{const y=d.when.slice(0,4);if (y!==y0) {y0=y;const s=document.createElement('span');s.textContent=y;s.style.left=i/(N-1)*100+'%';years.append(s);}});
@@ -334,7 +334,7 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
       T[2].textContent=''; for (const v of [d.place,[d.ft+' ft',d.min+' min',d.f&&d.f+'°F'].filter(Boolean).join(' · '),!d.real&&'The line is a sketch. The numbers are real.']) if (v) {const s=document.createElement('span');s.textContent=v;T[2].append(s);}
       a.href=el.dataset.dive+d.id; bar.value=i; bar.setAttribute('aria-valuetext',`${d.title}, ${day.format(new Date(d.when+'T12:00Z'))}, ${d.ft} feet`); trace=0;
     }
-    function size() {const r=cv.getBoundingClientRect();q=min(devicePixelRatio||1,1.75)*(level<.6?.7:1);W=r.width;H=r.height;cv.width=round(W*q);cv.height=round(H*q);if (still()) paint(0);}
+    function size() {const r=cv.getBoundingClientRect();q=min(devicePixelRatio||1,1.75)*(level<.6?.7:1)*lean;W=r.width;H=r.height;cv.width=round(W*q);cv.height=round(H*q);if (still()) paint(0);}
     // The swim rests at each dive, then moves on to the next.
     const spot=()=>{const v=clamp(through(el)*1.04-.02)*(N-1), n=floor(v);return n+step(.28,.72,v-n);};
     function flag(x,y,s) {
@@ -347,10 +347,12 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
     }
     function paint(dt) {
       if (!W) return; t+=dt*pace; const calm=still(), wide=W>820, goal=calm?+bar.value:spot(); z+=(goal-z)*(calm?1:1-exp(-dt*7)); const i=clamp(round(z),0,N-1); tell(i);
-      const d=D[i], F=min(H*.92,W*(wide?.62:1.12)), hor=H*(wide?.46:.355), e=calm?1:1-exp(-dt*2.2), fine=!calm&&mouse.type==='mouse'&&performance.now()-mouse.at<4000;
-      cx+=((d.low[0]-d.end/2)*(wide?.25:.6)+(fine?mouse.x*7:sin(t*.3)*2)-cx)*e; cy+=((d.ft*FT+(wide?19:15))*.5+(fine?mouse.y*4:0)-cy)*e;
+      const d=D[i], F=min(H*.92,W*(wide?.62:1.12))*zoom, hor=H*(wide?.46:.355), e=calm?1:1-exp(-dt*2.2), fine=!calm&&mouse.type==='mouse'&&performance.now()-mouse.at<4000;
+      cx+=((d.low[0]-d.end/2)*(wide?.25:.6)+(fine?mouse.x*7:sin(t*.3)*2)-cx)*e; zoom+=(1-clamp((d.ft-60)/200)-zoom)*e;
+      // The flag stays below the header and the heading.
+      cy+=(min((d.ft*FT+(wide?19:15))*.5,(hor-(wide?98:150))*AHEAD/F-6.5)+(fine?mouse.y*2:0)-cy)*e;
       k.setTransform(q,0,0,q,0,0); const bg=k.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#0a5f7c'); bg.addColorStop(.45,'#083f58'); bg.addColorStop(1,'#051825'); k.fillStyle=bg; k.fillRect(0,0,W,H);
-      const cam=z*GAP-AHEAD, last=min(N-1,i+(wide?13:9)), PX=(x,s)=>W*(wide?.66:.5)+(x-cx)*s, PY=(y,s)=>hor+(y-cy)*s; over=null;
+      const cam=z*GAP-AHEAD, last=min(N-1,i+round((wide?13:9)*lean)), PX=(x,s)=>W*(wide?.66:.5)+(x-cx)*s, PY=(y,s)=>hor+(y-cy)*s; over=null;
       for (let j=last;j>=0;j--) {
         const dz=j*GAP-cam; if (dz<AHEAD-29) break; const b=D[j], s=F/dz, ink=INK[b.reg], far=clamp(dz/(GAP*13)), show=clamp((dz-AHEAD+29)/14)*(1-far*far), here=j===i, x0=-b.end/2, c=ink.join();
         const X=m=>PX(x0+m,s), Y=f=>PY(f*FT,s), top=Y(0);
@@ -359,7 +361,7 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
         const deep=Y(b.ft), fill=k.createLinearGradient(0,top,0,max(deep,top+2)); fill.addColorStop(0,`rgba(${c},.05)`); fill.addColorStop(1,`rgba(${c},${here?.34:.2})`);
         k.beginPath(); line(); k.closePath(); k.fillStyle='rgba(5,38,55,.55)'; k.fill(); k.fillStyle=fill; k.fill();
         k.lineJoin='round'; if (!b.real) k.setLineDash([s*.9,s*.8]);
-        k.beginPath(); line(); k.strokeStyle=`rgba(${c},.18)`; k.lineWidth=max(2,s*1.3); if (here||dz<GAP*5) k.stroke(); k.strokeStyle=`rgba(${c},${here?1:.75})`; k.lineWidth=max(1,s*(here?.34:.22)); k.stroke(); k.setLineDash([]);
+        k.beginPath(); line(); k.strokeStyle=`rgba(${c},.18)`; k.lineWidth=max(2,s*1.3); if (lean>.7&&(here||dz<GAP*5)) k.stroke(); k.strokeStyle=`rgba(${c},${here?1:.75})`; k.lineWidth=max(1,s*(here?.34:.22)); k.stroke(); k.setLineDash([]);
         // Each dive carries a photo, hung from its deepest point.
         if (b.shot>=0 && shots.naturalWidth) {
           const pw=(wide?26:24)*s, ph=pw*.75, px=X(b.low[0]), py=Y(b.low[1])+s*3, sw=calm?0:sin(t*.8+j)*.035; k.save(); k.translate(px,py-s*3); k.rotate(sw); k.strokeStyle=`rgba(${c},.8)`; k.lineWidth=max(.5,s*.1); k.beginPath(); k.moveTo(0,0); k.lineTo(0,s*3); k.stroke();
@@ -382,7 +384,9 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
     });
     new IntersectionObserver((l,o)=>l.forEach(e=>{if (e.isIntersecting) {o.disconnect();shots.onload=()=>{if (still()) paint(0);};shots.src=el.dataset.shots;}}),{rootMargin:'150% 0px'}).observe(el);
     new IntersectionObserver(l=>l.forEach(e=>{on=e.isIntersecting;if (on && !W) size();})).observe(cv);
-    actors.push(dt=>{if (on) paint(dt);}); addEventListener('resize',()=>setTimeout(size,140)); addEventListener('dffl:motion',()=>setTimeout(size,60)); reduce.addEventListener('change',()=>setTimeout(size,60)); tell(0); size();
+    // A slow computer gets a smaller picture and fewer dives in the distance.
+    const ease=()=>{const n=performance.now(), d=n-tick; tick=n; if (d>400) {seen=0;return;} lag+=(d-lag)*.06; if (++seen>45&&lag>27&&lean>.9) {lean*=.72;seen=0;lag=16;size();}};
+    actors.push(dt=>{if (on) {ease();paint(dt);}}); addEventListener('resize',()=>setTimeout(size,140)); addEventListener('dffl:motion',()=>setTimeout(size,60)); reduce.addEventListener('change',()=>setTimeout(size,60)); tell(0); size();
   })();
 
   addEventListener('dffl:motion',wake); reduce.addEventListener('change',wake); document.addEventListener('visibilitychange',()=>{prev=performance.now();run();});
