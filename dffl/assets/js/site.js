@@ -74,17 +74,21 @@
     picture.style.viewTransitionName = 'story';
     return picture;
   }
+  // The browser may cancel a transition, for example on a slow connection. That is fine.
+  const calm = t => { t.ready?.catch(() => {}); t.finished?.catch(() => {}); };
   addEventListener('pageswap', e => {
     if (!e.viewTransition) return;
+    calm(e.viewTransition);
     if (still()) e.viewTransition.skipTransition();
     else marry(e.activation?.entry?.url);
   });
   addEventListener('pagereveal', e => {
     if (!e.viewTransition) return;
+    calm(e.viewTransition);
     if (still()) { e.viewTransition.skipTransition(); return; }
     if (document.querySelector('.dffl-story-art')) return;
     const picture = marry(window.navigation?.activation?.from?.url);
-    e.viewTransition.finished.finally(() => { if (picture) picture.style.viewTransitionName = ''; });
+    e.viewTransition.finished.finally(() => { if (picture) picture.style.viewTransitionName = ''; }).catch(() => {});
   });
   const search = document.getElementById('tide-search');
   document.querySelector('.tide-actions [data-search-open]')?.addEventListener('click', () => {

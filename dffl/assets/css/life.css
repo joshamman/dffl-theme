@@ -51,7 +51,6 @@ main:has(> .tide-log:last-child) + .reef .reef-edge{fill:var(--dffl-midnight)}
 @keyframes reef-edge{to{transform:translateX(-12.5%)}}
 
 /* Moving from page to page. */
-@view-transition{navigation:auto}
 .dffl-story-art{view-transition-name:story}
 .tide-header{view-transition-name:bar}
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
@@ -65,7 +64,6 @@ main:has(> .tide-log:last-child) + .reef .reef-edge{fill:var(--dffl-midnight)}
 .is-changing-light::view-transition-new(root){animation:night .7s ease-in-out both}
 .is-changing-light :is(.tide-header,.dffl-story-art){view-transition-name:none}
 @keyframes night{from{clip-path:circle(0 at var(--from))}to{clip-path:circle(150vmax at var(--from))}}
-@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 
 /* Cards drift up as you go down. Only position changes, so nothing is ever hidden. */
 @supports(animation-timeline:view()){

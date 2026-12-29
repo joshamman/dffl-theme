@@ -1,9 +1,12 @@
 import {chromium} from 'playwright'
 import {createRequire} from 'node:module'
-import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 const require=createRequire(import.meta.url)
 const base=(process.argv[2]||'http://127.0.0.1:8931')+'/'
 const b=await chromium.launch({channel:'chrome'})
+// What the copied articles hold, and the public dive log, so the numbers follow the site.
+const posts=JSON.parse(readFileSync(new URL('preview/.cache/posts.json',import.meta.url))), tagged=s=>posts.filter(p=>p.terms.some(t=>t.slug===s)), log=await (await fetch('https://dffl.com/dives/dives.json')).text()
+const serveLog=p=>p.route('**/dives/dives.json',r=>r.fulfill({contentType:'application/json',body:log}))
 const issues=[],results=[]
 let checks=0
 function check(test,context){checks++;if(!test)issues.push(context)}
@@ -15,7 +18,7 @@ async function axe(p,name) {
 try {
  for (let width of [1440,390,320,760,768,900,1024,1280,1600,1920,2560]){
   const p=await b.newPage({viewport:{width,height:width===320?640:900}})
-  p.setDefaultTimeout(4800)
+  await serveLog(p); p.setDefaultTimeout(4800)
   p.on('pageerror',e=>issues.push([width,e.message]))
   p.on('response',r=>{if(r.status()>=400)issues.push([width,r.status(),r.url().slice(-100)])})
   const logRequests=[];p.on('response',r=>{if(r.url().endsWith('/dives.json') && r.ok())logRequests.push(true)})
@@ -46,8 +49,8 @@ try {
       check(await p.locator('#tide-nav').isHidden(),'escape nav '+width)
     }
     await p.click('[href="#articles"]')
-    check(await p.locator('[data-topic]').count()===0,'skip redundant category filters '+width)
-    check(await p.locator('.tide-feed .tide-card[data-topics="gear"]:visible').count()===4,'all four posts under Gear '+width)
+    check(await p.locator('[data-topic]').count()>1,'category filters '+width)
+    check(await p.locator('.tide-feed .tide-card[data-topics="gear"]:visible').count()===tagged('gear').length,'every gear post under Gear '+width)
     check(await p.locator('.tide-menu a[href$="/category/gear/"]').count()===2,'Gear in both menus '+width)
     check(!await p.locator('.tide-menu a[href*="/category/lights/"], .tide-menu a[href*="/category/dry-suits/"]').count(),'no equipment types in navigation '+width)
     check((await p.locator('.tide-feature').getAttribute('href')).includes('high-lumen-illumination'),'feature selection '+width)
@@ -87,15 +90,16 @@ try {
  await link.waitForURL('**/*?s=lights')
  await axe(link,'Search results')
  check(await link.locator('.tide-card').count()>=2,'search results')
- for (const [slug,num] of [['category/gear/',4],['tag/lights/',2],['tag/dry-suits/',2],['tag/thermal-layers/',1]]) {
+ for (const [slug,num] of [['category/gear/',tagged('gear').length],['category/trip-stories/',tagged('trip-stories').length],['tag/gopro/',tagged('gopro').length]]) {
    await link.goto(base+slug)
    await axe(link,slug)
-   check(await link.locator('.tide-feed .tide-card[data-topics="gear"]').count()===num,'archive '+slug)
+   check(await link.locator('.tide-feed .tide-card').count()===num,'archive '+slug)
  }
- await link.goto(base+'masters-of-the-deep/')
+ await link.goto(base+'my-gopro-now-has-headlights/')
  check(await link.locator('.dffl-opener a[href$="/category/gear/"]').count()===1,'gear link on article')
- check(await link.locator('.dffl-tags a[href$="/tag/lights/"]').count()===1,'lighting article tag')
+ check(await link.locator('.dffl-tags a[href$="/tag/gopro/"]').count()===1,'article tag')
  check(await link.locator('.dffl-related .tide-card').count()===3,'related gear stories')
+ await link.goto(base+'about/'); await axe(link,'About')
  await link.goto(base+'dffl-unlisted-test/')
  await axe(link,'Missing page')
 } catch(e) {issues.push(e.stack)}

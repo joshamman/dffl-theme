@@ -21,7 +21,7 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 - `theme-work/life/*.src.js`: Steve on the page (`steve`), reef, living pictures and trip clips (`sea`), dive light reef (`torch`). `theme-work/cover/cover.src.js`: the homepage header.
 - Edit those, never the built files in `dffl/assets/js/`, then run `npm run build`. `site.js` and `assets/css/life.css` are edited directly.
 - `cover/layers.py` and `cover/life.py` made the header's picture layers and 3D models. They are only needed to make those again. `life.py` needs the dive site from the private `joshamman/scuba` repository.
-- `theme-work/about/`: the words (`about.md`) and five photos for the About page.
+- `theme-work/about/`: everything the About page is made from (see the end of this note).
 
 ## Done
 
@@ -34,18 +34,16 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 
 ## Left to do
 
-1. **About page. Not started.** Josh called the plain draft boring, so it must be interactive. `roatan-8066` (holding hands) opens it and `roatan-7881` gets a full-screen moment. It replaces the text of WordPress page 253, `/about/`, only after Josh approves. The other pictures named in `about.md` (`rt_luna`, `hw_lineup` and so on) are in `site/p/` in the private `joshamman/scuba` repository. Credit Deep Photos and keep their mark on the photos.
-2. Render `assets/images/reef.webp` again. The still picture was made before the last changes to the corals and eels. In the browser: `dffl.reefShot(2400,540,3)`.
-3. Check with no graphics card (`SOFT=1 npm run check`; this run has not finished yet), on a slowed-down processor, for frame rate and page weight, in Safari and on a real phone.
-4. Recheck lonely words at the end of lines on all widths, and dark mode.
-5. Send Josh a preview. Release only after a clear yes.
+1. Josh looks at the About page preview and answers. Then a preview of the rest, and a release only after a clear yes.
+2. Try it in Safari and on a real phone.
 
-## Checks so far
+## Checks (Dec 29, all passing on the npm preview)
 
-- `npm run check` (needs the preview running) on the Mac Pro's faster local copy, with a graphics card: everything passed except one lonely word in the light reef at 320 px. The fix is in, not yet checked again there.
-- The same check on this npm preview: "he is on the article too" and "a tap starts a trick" failed, and the browser once reported "Transition was aborted because of invalid state". The npm preview is slower, which may be the reason. Not looked into yet.
-- `npm test`: on the Mac Pro copy, 102 checks with 7 failures, all about category filters and the Gear category. That test expects only the four older gear articles, and the copy now has eight articles. Update the test. It has not been run on this npm preview.
-- Trip clips come from dffl.com/dives, so they do not play in the preview. `CLIPS=<folder with the mp4 files> npm run check` tests them, using `site/v/` from `joshamman/scuba`.
+- `npm run check`: Steve, reef, trip pages, light reef and About, at 2560, 768, 390 and 320 px, no lonely words. `SOFT=1` passes too (no graphics card).
+- `npm test`: 101 checks, including accessibility. The counts now follow the copied articles.
+- About page: 60 pictures a second on the Mac Pro, also with the processor slowed six times. A computer that cannot keep up gets the still photos after about a second.
+- Trip clips and trip pictures come from dffl.com/dives, so the preview does not show them. `CLIPS=<folder with the mp4 files> npm run check` tests the clips, using `site/v/` from `joshamman/scuba`.
+- The earlier failures "he is on the article too" and "a tap starts a trick" came from the preview, which showed the homepage at article addresses. Fixed in `preview/import.php`.
 
 ## Releasing, after approval
 

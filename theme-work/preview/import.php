@@ -4,7 +4,7 @@ require_once '/wordpress/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/image.php';
 update_option( 'blogname', 'DFFL' );
 update_option( 'blogdescription', 'Dive Far. Find Life.' );
-update_option( 'permalink_structure', '/%postname%/' );
+$GLOBALS['wp_rewrite']->set_permalink_structure( '/%postname%/' );
 wp_delete_post( 1, true );
 foreach ( json_decode( file_get_contents( '/preview/.cache/posts.json' ), true ) as $p ) {
 	$id = wp_insert_post( wp_slash( array(

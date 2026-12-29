@@ -6,7 +6,9 @@
 <?php if ( ! has_site_icon() ) : ?>
 <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( get_theme_file_uri( 'assets/logos/favicon.svg' ) ); ?>">
 <?php endif; ?>
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <script>
+addEventListener('pagereveal',function(e){var t=e.viewTransition,d=document.documentElement.dataset;if(!t)return;t.ready.catch(function(){});t.finished.catch(function(){});if(d.paused==='true'||d.motion!=='full')t.skipTransition()});
 (function(root,mode,preview){try{if(!preview){if(<?php echo wp_json_encode( dffl_setting( 'show_theme_switch' ) ); ?>)mode=localStorage.getItem('dffl-skin')||mode;if(localStorage.getItem('dffl-still')==='yes')root.dataset.paused='true';}}catch(e){}root.classList.add('js');root.dataset.theme=(mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'})(document.documentElement,<?php echo wp_json_encode( dffl_setting( 'default_theme' ) ); ?>,<?php echo wp_json_encode( is_customize_preview() ); ?>);
 </script>
 <?php wp_head(); ?>
