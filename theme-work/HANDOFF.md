@@ -1,13 +1,13 @@
 # Steve everywhere and the About page
 
-Unfinished work, on the branch `steve-everywhere`. dffl.com only reads `main`, so nothing here reaches the live site.
+Released as 1.1.0 on Dec 29, 2026, after Josh's yes. New work goes on a branch. dffl.com only reads `main`, so a branch never reaches the live site.
 
 ## Start on a new computer
 
 Needs Node 20.18 or newer, Python 3 and Google Chrome.
 
 ```sh
-git clone -b steve-everywhere https://github.com/joshamman/dffl-theme.git
+git clone https://github.com/joshamman/dffl-theme.git
 cd dffl-theme/theme-work
 npm install
 npm run preview
@@ -17,7 +17,7 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 
 ## What is where
 
-- `dffl/`: the theme. Still numbered 1.0.5, the released version.
+- `dffl/`: the theme.
 - `theme-work/life/*.src.js`: Steve on the page (`steve`), reef, living pictures and trip clips (`sea`), dive light reef (`torch`). `theme-work/cover/cover.src.js`: the homepage header.
 - Edit those, never the built files in `dffl/assets/js/`, then run `npm run build`. `site.js` and `assets/css/life.css` are edited directly.
 - `cover/layers.py` and `cover/life.py` made the header's picture layers and 3D models. They are only needed to make those again. `life.py` needs the dive site from the private `joshamman/scuba` repository.
@@ -38,8 +38,7 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 
 ## Left to do
 
-1. Josh looks at the About page preview and answers. Then a preview of the rest, and a release only after a clear yes.
-2. Try it in Safari and on a real phone.
+- Try it in Safari and on a real phone.
 
 ## Checks (Dec 29, all passing on the npm preview)
 
@@ -51,7 +50,7 @@ Open http://127.0.0.1:8931 after the first start, which takes a minute or two. T
 
 ## Releasing, after approval
 
-Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt` (stable tag and changelog, and add the new browser storage keys to its privacy section). Merge to `main` with `dffl-<version>.zip` (only top-level folder: `dffl`) and the new version in `update.json`. Pushing that to `main` offers the update to dffl.com.
+Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt` (stable tag and changelog, and add the new browser storage keys to its privacy section). Merge to `main`, then run `python3 theme-work/package.py`. It checks every file, makes `dffl-<version>.zip` and updates `update.json`. Pushing that to `main` offers the update to dffl.com, under Dashboard, Updates.
 
 ## About page (added Dec 29)
 
@@ -60,4 +59,4 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - A copy that opens without WordPress: `node preview/export.mjs http://127.0.0.1:8931/about/ <folder>`.
 - Scenes: the dive flight and its photos come from `about/log.py` (run on the public dive log, `Dive Website/site`). The dots, the photo layers and the flight are in `about.src.js`. The flight draws less on a slow computer.
 - Photos of people: nothing unflattering, no animal with half its face cut off, nothing messy behind. Have someone who has not seen the page look at every picture before a release. Captions never say what the picture already shows.
-- Still to do: Josh looks at the preview and says yes. Then the theme release. After the release, clear the old text and the old main picture of the About page in WordPress and add its search description. It is not in the menu yet.
+- After the site runs 1.1.0: clear the old text and the old main picture of the About page in WordPress, add its search description and add it to the menu.

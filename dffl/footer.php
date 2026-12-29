@@ -12,10 +12,15 @@
 		<div class="tide-map">
 			<nav aria-labelledby="foot-read">
 				<h2 id="foot-read"><?php esc_html_e( 'Read', 'dffl' ); ?></h2>
-				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'tide-menu', 'depth' => 1, 'fallback_cb' => 'dffl_default_menu' ) ); ?>
+				<?php
+				ob_start();
+				wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'tide-menu', 'depth' => 1, 'fallback_cb' => 'dffl_default_menu' ) );
+				$menu = ob_get_clean();
+				echo $menu; // phpcs:ignore
+				?>
 				<?php
 				$about = get_page_by_path( 'about' );
-				if ( $about && 'publish' === $about->post_status ) :
+				if ( $about && 'publish' === $about->post_status && false === strpos( $menu, esc_url( get_permalink( $about ) ) ) ) :
 					?>
 					<ul><li><a href="<?php echo esc_url( get_permalink( $about ) ); ?>"><?php esc_html_e( 'About us', 'dffl' ); ?></a></li></ul>
 				<?php endif; ?>
