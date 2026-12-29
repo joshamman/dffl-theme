@@ -29,10 +29,62 @@
   }
   const skin = document.querySelector('.tide-actions [data-skin]');
   skin?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const still = () => root.dataset.motion !== 'full' || root.dataset.paused === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   skin?.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    skin.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-    try { localStorage.setItem('dffl-skin',root.dataset.theme); } catch {}
+    const change = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      skin.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    };
+    // Night falls from the button outward.
+    if (document.startViewTransition && !still()) {
+      const box = skin.getBoundingClientRect();
+      root.style.setProperty('--from', (box.left + box.width / 2) + 'px ' + (box.top + box.height / 2) + 'px');
+      root.classList.add('is-changing-light');
+      document.startViewTransition(change).finished.finally(() => root.classList.remove('is-changing-light'));
+    } else change();
+    try { localStorage.setItem('dffl-skin',root.dataset.theme === 'dark' ? 'dark' : 'light'); } catch {}
+  });
+  // Every pause button stops and starts all motion on the page.
+  const pauses = document.querySelectorAll('[data-pause]');
+  function showPause() {
+    const stopped = root.dataset.paused === 'true';
+    pauses.forEach(button => {
+      const text = stopped ? button.dataset.resume : button.dataset.pauseLabel;
+      const label = button.querySelector('span');
+      button.setAttribute('aria-pressed', String(stopped));
+      button.title = text;
+      if (label) label.textContent = text;
+    });
+  }
+  showPause();
+  pauses.forEach(button => button.addEventListener('click', () => {
+    const stopped = root.dataset.paused !== 'true';
+    root.dataset.paused = String(stopped);
+    try { localStorage.setItem('dffl-still', stopped ? 'yes' : 'no'); } catch {}
+    showPause();
+    dispatchEvent(new Event('dffl:motion'));
+  }));
+  // Between pages, the picture on a card becomes the picture on its article, and back.
+  const plain = href => String(href || '').split('#')[0];
+  function marry(href) {
+    const link = [...document.querySelectorAll('.tide-card a[href]')].find(a => plain(a.href) === plain(href));
+    const picture = link?.closest('.tide-card').querySelector('.tide-thumb');
+    if (!picture) return null;
+    document.querySelectorAll('.dffl-story-art').forEach(art => { art.style.viewTransitionName = 'none'; });
+    picture.style.viewTransitionName = 'story';
+    return picture;
+  }
+  addEventListener('pageswap', e => {
+    if (!e.viewTransition) return;
+    if (still()) e.viewTransition.skipTransition();
+    else marry(e.activation?.entry?.url);
+  });
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition) return;
+    if (still()) { e.viewTransition.skipTransition(); return; }
+    if (document.querySelector('.dffl-story-art')) return;
+    const picture = marry(window.navigation?.activation?.from?.url);
+    e.viewTransition.finished.finally(() => { if (picture) picture.style.viewTransitionName = ''; });
   });
   const search = document.getElementById('tide-search');
   document.querySelector('.tide-actions [data-search-open]')?.addEventListener('click', () => {

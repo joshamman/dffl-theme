@@ -126,6 +126,8 @@ function dffl_settings_schema() {
 	$add( 'motion', 'select', 'full', __( 'Animation level', 'dffl' ), __( 'The reader’s reduced motion preference takes priority.', 'dffl' ), array(
 		'choices' => array( 'full' => __( 'Full', 'dffl' ), 'gentle' => __( 'Gentle', 'dffl' ), 'off' => __( 'Off', 'dffl' ) ),
 	) );
+	$add( 'show_steve', 'checkbox', true, __( 'Steve the squirrelfish on every page', 'dffl' ), __( 'Visitors can send him away and call him back.', 'dffl' ) );
+	$add( 'show_reef', 'checkbox', true, __( 'Living reef above the footer', 'dffl' ) );
 
 	$section = 'footer';
 	$add( 'footer_line', 'text', __( 'Dive Far. Find Life.', 'dffl' ), __( 'Footer tagline', 'dffl' ) );

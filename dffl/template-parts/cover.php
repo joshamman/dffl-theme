@@ -39,7 +39,7 @@ $second = dffl_setting( 'hero_line_2' );
 	</div>
 	<?php if ( $motion ) : ?>
 	<div class="water-controls js-only">
-		<button type="button" class="icon-button pause-sea" aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" title="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" data-resume="<?php esc_attr_e( 'Resume motion', 'dffl' ); ?>">
+		<button type="button" class="icon-button pause-sea" data-pause aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" data-pause-label="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" data-resume="<?php esc_attr_e( 'Resume motion', 'dffl' ); ?>">
 			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
 			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3l15 9-15 9z"/></svg>
 		</button>

@@ -47,6 +47,7 @@ add_action( 'widgets_init', 'dffl_widget_areas' );
 function dffl_assets() {
 	wp_enqueue_style( 'dffl-tokens', get_theme_file_uri( 'assets/css/tokens.css' ), array(), DFFL_VERSION );
 	wp_enqueue_style( 'dffl-site', get_theme_file_uri( 'assets/css/site.css' ), array( 'dffl-tokens' ), DFFL_VERSION );
+	wp_enqueue_style( 'dffl-life', get_theme_file_uri( 'assets/css/life.css' ), array( 'dffl-site' ), DFFL_VERSION );
 	wp_enqueue_script( 'dffl-site', get_theme_file_uri( 'assets/js/site.js' ), array(), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	if ( is_singular() || is_404() ) {
 		wp_enqueue_style( 'dffl-reading', get_theme_file_uri( 'assets/css/reading.css' ), array( 'dffl-site' ), DFFL_VERSION );
@@ -62,6 +63,17 @@ function dffl_assets() {
 		}
 		wp_enqueue_script( 'dffl-ocean', get_theme_file_uri( 'assets/js/ocean.js' ), array( 'dffl-site' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
+	// The living parts of every page. They load last and wait until the page is ready.
+	if ( 'off' !== dffl_setting( 'motion' ) ) {
+		$late = array( 'strategy' => 'defer', 'in_footer' => true );
+		wp_enqueue_script( 'dffl-sea', get_theme_file_uri( 'assets/js/sea.js' ), array( 'dffl-site' ), DFFL_VERSION, $late );
+		if ( is_404() || is_singular( 'post' ) ) {
+			wp_enqueue_script( 'dffl-torch', get_theme_file_uri( 'assets/js/torch.js' ), array( 'dffl-sea' ), DFFL_VERSION, $late );
+		}
+		if ( dffl_has_steve() ) {
+			wp_enqueue_script( 'dffl-steve', get_theme_file_uri( 'assets/js/steve.js' ), array( 'dffl-sea' ), DFFL_VERSION, $late );
+		}
+	}
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'dffl-child', get_stylesheet_uri(), array( 'dffl-site' ), wp_get_theme()->get( 'Version' ) );
 	}
@@ -72,6 +84,11 @@ add_action( 'enqueue_block_assets', function() {
 		wp_enqueue_style( 'dffl-editor', get_theme_file_uri( 'assets/css/tokens.css' ), array(), DFFL_VERSION );
 	}
 } );
+
+/** Steve follows visitors around unless the owner turned him, or motion, off. */
+function dffl_has_steve() {
+	return 'off' !== dffl_setting( 'motion' ) && dffl_setting( 'show_steve' );
+}
 
 function dffl_icon( $name ) {
 	static $icons = array();

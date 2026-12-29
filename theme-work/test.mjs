@@ -1,0 +1,106 @@
+import {chromium} from 'playwright'
+import {createRequire} from 'node:module'
+import assert from 'node:assert/strict'
+const require=createRequire(import.meta.url)
+const base=(process.argv[2]||'http://127.0.0.1:8931')+'/'
+const b=await chromium.launch({channel:'chrome'})
+const issues=[],results=[]
+let checks=0
+function check(test,context){checks++;if(!test)issues.push(context)}
+async function axe(p,name) {
+ if(!await p.evaluate(()=>!!window.axe))await p.addScriptTag({path:require.resolve('axe-core/axe.min.js')})
+ const v=await p.evaluate(async()=> (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(r=>[r.id,r.nodes.map(n=>[n.target,n.failureSummary])]))
+ check(!v.length,[name,v]);results.push(name)
+}
+try {
+ for (let width of [1440,390,320,760,768,900,1024,1280,1600,1920,2560]){
+  const p=await b.newPage({viewport:{width,height:width===320?640:900}})
+  p.setDefaultTimeout(4800)
+  p.on('pageerror',e=>issues.push([width,e.message]))
+  p.on('response',r=>{if(r.status()>=400)issues.push([width,r.status(),r.url().slice(-100)])})
+  const logRequests=[];p.on('response',r=>{if(r.url().endsWith('/dives.json') && r.ok())logRequests.push(true)})
+  await p.goto(base)
+  await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))})
+  const dims=await p.evaluate(()=>{
+    const bounds=s=>document.querySelector(s)?.getBoundingClientRect();
+    return [document.documentElement.scrollWidth,Math.round(bounds('#cover-title').height/parseFloat(getComputedStyle(document.querySelector('#cover-title')).lineHeight)),Math.round(bounds('#cover-title').right),Math.round(bounds('.tide-cover').height)]
+  })
+  console.log(width,dims)
+  check(dims[0]<=width,'scroll overflow at '+width)
+  check(dims[1]===2,'title wrap at '+width)
+  if(width===1440 || width===390 || width===320) {
+    await axe(p,width+' home')
+    await p.click('.pause-sea')
+    check((await p.locator('html').getAttribute('data-paused'))==='true','pause '+width)
+    check(!await p.locator('.find-steve, #reef-game').count(),'no game '+width)
+    await p.click('[data-skin]')
+    await axe(p,width+' dark')
+    await p.click('[data-search-open]')
+    check(await p.locator('#tide-search :focus').count()===1,'focus search '+width)
+    await axe(p,width+' search')
+    await p.keyboard.press('Escape')
+    if(width<1050){
+      await p.click('[data-menu]')
+      check(await p.locator('#tide-nav').isVisible(),'nav '+width)
+      await p.keyboard.press('Escape')
+      check(await p.locator('#tide-nav').isHidden(),'escape nav '+width)
+    }
+    await p.click('[href="#articles"]')
+    check(await p.locator('[data-topic]').count()===0,'skip redundant category filters '+width)
+    check(await p.locator('.tide-feed .tide-card[data-topics="gear"]:visible').count()===4,'all four posts under Gear '+width)
+    check(await p.locator('.tide-menu a[href$="/category/gear/"]').count()===2,'Gear in both menus '+width)
+    check(!await p.locator('.tide-menu a[href*="/category/lights/"], .tide-menu a[href*="/category/dry-suits/"]').count(),'no equipment types in navigation '+width)
+    check((await p.locator('.tide-feature').getAttribute('href')).includes('high-lumen-illumination'),'feature selection '+width)
+    await p.locator('.dive-trace').scrollIntoViewIfNeeded()
+    await p.waitForTimeout(450)
+    await p.locator('#dive-sample').focus()
+    await p.keyboard.press('Home')
+    check(/0 min/.test(await p.locator('.trace-label output').innerText()),'profile surface '+width)
+    await p.keyboard.press('ArrowRight')
+    await p.keyboard.press('ArrowRight')
+    check(/8 ft/.test(await p.locator('.trace-label output').innerText()),'profile depth '+width)
+    await p.locator('.trace-surface').click()
+    check(!/8 ft$/.test(await p.locator('.trace-label output').innerText()),'pointer scrub '+width)
+    await axe(p,width+' profile')
+    await p.click('[data-shuffle]')
+    check(logRequests.length===1,'Live data status')
+    check(!/52$/.test(await p.locator('[data-replay]').getAttribute('href')),'shuffle '+width)
+    await p.click('[data-shuffle]')
+    check((await p.locator('[data-replay]').getAttribute('href')).endsWith((await p.locator('[data-key=id]').innerText()).replace('#','/')),'replay '+width)
+    await p.reload()
+    check(await p.locator('html').getAttribute('data-theme')==='dark','remember dark '+width)
+    await p.emulateMedia({reducedMotion:'reduce'})
+    check(await p.locator('.pause-sea').isHidden(),'reduced motion '+width)
+  }
+  await p.close()
+ }
+ const p=await b.newPage({viewport:{width:390,height:800},javaScriptEnabled:false})
+ await p.goto(base)
+ check(await p.locator('.tide-menu').first().isVisible(),'no js nav')
+ check(await p.locator('body').evaluate(el=>el.scrollWidth<=390),'no js width')
+ await p.close()
+ const link=await b.newPage({viewport:{width:1280,height:880}})
+ await link.goto(base)
+ await link.click('[data-search-open]')
+ await link.fill('#tide-search input[type=search]','lights')
+ await link.keyboard.press('Enter')
+ await link.waitForURL('**/*?s=lights')
+ await axe(link,'Search results')
+ check(await link.locator('.tide-card').count()>=2,'search results')
+ for (const [slug,num] of [['category/gear/',4],['tag/lights/',2],['tag/dry-suits/',2],['tag/thermal-layers/',1]]) {
+   await link.goto(base+slug)
+   await axe(link,slug)
+   check(await link.locator('.tide-feed .tide-card[data-topics="gear"]').count()===num,'archive '+slug)
+ }
+ await link.goto(base+'masters-of-the-deep/')
+ check(await link.locator('.dffl-opener a[href$="/category/gear/"]').count()===1,'gear link on article')
+ check(await link.locator('.dffl-tags a[href$="/tag/lights/"]').count()===1,'lighting article tag')
+ check(await link.locator('.dffl-related .tide-card').count()===3,'related gear stories')
+ await link.goto(base+'dffl-unlisted-test/')
+ await axe(link,'Missing page')
+} catch(e) {issues.push(e.stack)}
+finally {
+ await b.close()
+ console.log(checks,JSON.stringify(issues).slice(0,2100))
+ process.exitCode=issues.length?1:0
+}

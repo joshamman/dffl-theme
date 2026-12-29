@@ -32,7 +32,10 @@ $button_href = dffl_setting( 'nav_cta_url' ) ?: dffl_dives_url();
 			<button class="icon-button js-only" data-search-open aria-haspopup="dialog" aria-label="<?php esc_attr_e( 'Search articles', 'dffl' ); ?>"><?php echo dffl_icon( 'search' ); ?></button>
 			<noscript><?php get_search_form(); ?></noscript>
 		<?php endif; ?>
-		<?php if ( dffl_setting( 'show_theme_switch' ) ) : ?>
+			<?php if ( dffl_has_steve() ) : ?>
+				<button class="icon-button js-only steve-switch" data-steve-call aria-pressed="true" data-send="<?php esc_attr_e( 'Send Steve away', 'dffl' ); ?>" data-call="<?php esc_attr_e( 'Call Steve back', 'dffl' ); ?>"><?php echo dffl_icon( 'fish' ); ?></button>
+			<?php endif; ?>
+			<?php if ( dffl_setting( 'show_theme_switch' ) ) : ?>
 			<button class="icon-button js-only" data-skin aria-label="<?php esc_attr_e( 'Dark mode', 'dffl' ); ?>" aria-pressed="false"><?php echo dffl_icon( 'moon' ) . dffl_icon( 'sun' ); ?></button>
 		<?php endif; ?>
 		<?php if ( $button_text ) : ?>

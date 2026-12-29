@@ -1,0 +1,104 @@
+/* Steve, the living pictures, the reef and the way pages change. */
+.steve{position:fixed;left:0;top:0;width:0;height:0;z-index:990;pointer-events:none;will-change:transform}
+.steve canvas{position:absolute;left:0;top:0;max-width:none}
+.steve button{position:absolute;left:0;top:0;padding:0;border:0;cursor:pointer;pointer-events:auto}
+.steve-play{background:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.steve .steve-bye{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--dffl-abyss);color:var(--dffl-paper);border:2px solid var(--dffl-paper);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.steve-bye::before{content:"";position:absolute;inset:-10px -10px -4px;border-radius:50%}
+.steve-bye .icon{width:1rem;height:1rem}
+.steve:is(:hover,:focus-within,.is-met) .steve-bye{opacity:1;visibility:visible}
+.steve-bye:hover{background:var(--dffl-signal);color:var(--dffl-abyss)}
+.steve.is-crossing button{pointer-events:none}
+.steve-bubble{position:fixed;z-index:989;border-radius:50%;border:1.5px solid var(--dffl-ocean);background:radial-gradient(circle at 32% 30%,#fff 0 14%,#82d9a43d 16%);pointer-events:none;animation:steve-bubble 1.6s ease-out both}
+@keyframes steve-bubble{0%{transform:scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-150px) scale(1.15);opacity:0}}
+.steve-note{position:fixed;z-index:1001;left:50%;bottom:1.5rem;width:max-content;max-width:min(26rem,88vw);margin:0;padding:.9rem 1.25rem;transform:translate(-50%,1rem);background:var(--dffl-abyss);color:var(--dffl-paper);border:1px solid var(--dffl-surf);border-radius:var(--dffl-radius);font:600 .95rem/1.45 var(--dffl-body);text-align:center;text-wrap:balance;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+.steve-note.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.steve-switch{position:relative}
+.steve-switch .icon{color:var(--dffl-signal);transition:transform .3s}
+.steve-switch:hover .icon{transform:rotate(-10deg) scale(1.12)}
+.steve-switch[aria-pressed=false] .icon{color:var(--dffl-muted)}
+.steve-switch[aria-pressed=false]::after{content:"";position:absolute;width:1.75rem;height:2.5px;background:var(--dffl-muted);transform:rotate(-42deg);border-radius:2px}
+@media(max-width:360px){.steve-switch{display:none}}
+[data-paused=true] .steve-switch{display:none}
+
+.has-living{position:relative}
+.living{position:absolute;display:block;pointer-events:none;transition:opacity .35s;max-width:none}
+.tide-thumb .living{transition:opacity .35s,transform .5s cubic-bezier(.22,.8,.21,1)}
+.tide-card:is(:focus-within,:hover) .living{transform:scale(1.045)}
+[data-paused=true] .living{opacity:0!important}
+
+.tide-trips video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .4s}
+.tide-trips .is-playing video{opacity:1}
+
+/* The bottom of every page. */
+.reef{position:relative;height:clamp(17rem,27vw,30rem);overflow:hidden;background:#087eaa;touch-action:pan-y}
+.reef-still,.reef canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.reef canvas{opacity:0;transition:opacity .4s}
+.reef.is-live canvas{opacity:1}
+.reef-edge{position:absolute;top:-1px;left:0;width:200%;height:clamp(18px,2.6vw,40px);fill:var(--dffl-bg)}
+main:has(> .tide-log:last-child) + .reef .reef-edge{fill:var(--dffl-midnight)}
+.reef + .tide-footer{border-top:0}
+.reef-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:-1rem 0 1.75rem}
+.tide-footer .reef-controls button{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.5rem 1rem;border:1px solid #92abb489;border-radius:var(--dffl-radius);background:#071f30e8;color:var(--dffl-paper);font:var(--dffl-type-button);font-size:.875rem}
+.tide-footer .reef-controls button:hover{border-color:var(--dffl-parchment);background:var(--dffl-midnight)}
+.reef-controls [data-steve-call] .icon{color:var(--dffl-sunrise)}
+[data-pause][aria-pressed=false] .is-play,[data-pause][aria-pressed=true] .is-pause{display:none}
+[data-paused=true] .reef-controls [data-steve-call]{display:none}
+@media(prefers-reduced-motion:reduce){.reef-controls,.steve-switch,.steve,.steve-bubble{display:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ html:not([data-motion=off]):not([data-paused=true]) .reef-edge{animation:reef-edge 14s linear infinite}
+}
+@keyframes reef-edge{to{transform:translateX(-12.5%)}}
+
+/* Moving from page to page. */
+@view-transition{navigation:auto}
+.dffl-story-art{view-transition-name:story}
+.tide-header{view-transition-name:bar}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+::view-transition-old(root){animation:sink-away .3s ease-in both}
+::view-transition-new(root){animation:rise-in .42s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-image-pair(story){isolation:auto;overflow:hidden}
+::view-transition-old(story),::view-transition-new(story){height:100%;object-fit:cover}
+@keyframes sink-away{to{opacity:0;transform:translateY(-2.5rem)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(3rem)}}
+.is-changing-light::view-transition-old(root),.is-changing-light::view-transition-old(bar),.is-changing-light::view-transition-old(story){animation:none}
+.is-changing-light::view-transition-new(root){animation:night .7s ease-in-out both}
+.is-changing-light :is(.tide-header,.dffl-story-art){view-transition-name:none}
+@keyframes night{from{clip-path:circle(0 at var(--from))}to{clip-path:circle(150vmax at var(--from))}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* Cards drift up as you go down. Only position changes, so nothing is ever hidden. */
+@supports(animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  html[data-motion=full]:not([data-paused=true]) :is(.tide-card,.tide-trips a){animation:drift linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  html[data-motion=full]:not([data-paused=true]) :is(.tide-card,.tide-trips a):nth-child(3n+2){--drift:5rem}
+  html[data-motion=full]:not([data-paused=true]) :is(.tide-card,.tide-trips a):nth-child(3n){--drift:7.5rem}
+ }
+}
+@keyframes drift{from{translate:0 var(--drift,2.75rem)}to{translate:0 0}}
+@media print{.steve,.reef,.steve-note,.living,.torch{display:none!important}}
+
+/* Try the lights: a dark reef inside the lighting guides, and on the missing page. */
+.torch{margin-block:2.5rem;background:var(--dffl-abyss);color:var(--dffl-paper);border-radius:var(--dffl-radius);overflow:hidden;--dffl-focus:var(--dffl-parchment)}
+.torch-panel{padding:1.35rem clamp(1rem,3vw,1.75rem)}
+.torch .torch-panel h3{margin:0;font:800 clamp(1.75rem,2.5vw,2.35rem)/1.05 var(--dffl-display);color:var(--dffl-parchment);text-transform:uppercase;text-wrap:balance}
+.torch .torch-panel p{margin:.4rem 0 0;font:var(--dffl-type-body);text-wrap:balance}
+.torch-view{position:relative;height:clamp(17rem,34vw,26rem);background:#03141f}
+.torch-view canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.torch-view canvas:focus-visible{outline-offset:-5px}
+.torch-choices{display:flex;flex-wrap:wrap;gap:.45rem}
+.torch-row{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:.9rem}
+.torch-choices button{min-height:44px;padding:.45rem .9rem;border:1px solid #92abb489;border-radius:var(--dffl-radius);background:none;color:inherit;font:650 .875rem/1.2 var(--dffl-body);cursor:pointer}
+.torch-choices button:hover{border-color:var(--dffl-parchment);background:var(--dffl-midnight)}
+.torch-choices button[aria-pressed=true]{background:var(--dffl-parchment);color:var(--dffl-abyss);border-color:transparent}
+.torch .torch-panel .torch-readout{margin-top:1.1rem;min-height:3.2em}
+.torch-readout strong{color:var(--dffl-shallow-water)}
+.torch-foot small{display:block;margin-top:.8rem;font:var(--dffl-type-small);color:var(--dffl-mist);text-wrap:pretty}
+.tide-feed.is-lost{padding-bottom:3rem}
+.is-lost .torch{margin-block:2.5rem 0}
+.is-lost .torch-view{height:clamp(18rem,44vh,30rem)}
+@media(max-width:560px){.torch-choices[aria-label=Light]{display:grid;grid-template-columns:1fr 1fr}.torch-choices button{padding:.45rem .6rem}}
+
+/* No lonely words at the end of short texts. */
+:is(.tide-card,.tide-feed,.dive-strip,.tide-trips,.torch-panel,.tide-log) p,.dive-strip small,.dive-strip span{text-wrap:balance}
+.dffl-prose :is(p,li,figcaption){text-wrap:pretty}

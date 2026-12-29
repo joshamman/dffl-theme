@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 cover/build.py && python3 life/build.py",
+    "preview": "node preview/start.mjs",
+    "check": "node life/check.mjs",
+    "test": "node test.mjs"
+  },
+  "devDependencies": { "@wp-playground/cli": "^3.0.0", "axe-core": "^4.10.0", "playwright": "^1.55.0" }
+}

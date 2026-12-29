@@ -9,7 +9,7 @@
   'use strict';
   const qs = (sel, el = document) => el.querySelector(sel);
   const root = document.documentElement;
-  const cover = qs('.tide-cover'), sea = qs('.water'), canvas = qs('.plankton'), pause = qs('.pause-sea'), art = qs('.cover-art');
+  const cover = qs('.tide-cover'), sea = qs('.water'), canvas = qs('.plankton'), art = qs('.cover-art');
   const ctx = cover && canvas && canvas.getContext('2d');
   if (!ctx) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -102,8 +102,11 @@
   ];
   const turtle = {x:2290,y:330,u:0,trip:0,wait:.9,face:1,pitch:0,roll:0,beat:0,here:false,front:true};
   const width = () => w>760 ? clamp(w*.128,128,250) : w*.29;
+  const awake = () => !steve.gone;
   function swimSteve(dt) {
-    const p=steve, m=toArt(mouse.x,mouse.y), curious=near() && p.front;
+    const p=steve; if (p.gone) return;
+    if (p.leaving) {p.want=-1;p.face+=clamp(-1-p.face,-3*dt,3*dt);p.vx+=(1500-p.vx)*min(1,dt*2);p.x+=p.vx*dt;p.y+=p.vy*dt*.5;p.beat+=dt*17;p.fin+=dt*9;if (p.x>2300) {p.gone=true;p.leaving=false;}return;}
+    const m=toArt(mouse.x,mouse.y), curious=near() && p.front;
     const friend=turtle.here && turtle.front && p.front && !curious && turtle.x>1010 && turtle.x<1930;
     let goal, speed;
     if (curious) {
@@ -304,20 +307,20 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
           });
         }
         if (turtle.here && !turtle.front) drawTurtle();
-        if (!steve.front) drawSteve();
+        if (!steve.front && awake()) drawSteve();
         if (printed) {
           for (let j=0,k=0;j<=NY;j++) for (let i=0;i<=NX;i++) {const s=i/NX,t=j/NY,q=bend(820+1210*s,140+500*t);net[k++]=q[0];net[k++]=q[1];net[k++]=s;net[k++]=t;}
           paint(); gl.bindVertexArray(cloth); gl.bindBuffer(gl.ARRAY_BUFFER,clothData); gl.bufferSubData(gl.ARRAY_BUFFER,0,net);
           gl.uniform1f(flat.u.kind,2); gl.uniform1f(flat.u.now,elapsed); gl.uniform2f(flat.u.at,shark.x,shark.y); gl.bindTexture(gl.TEXTURE_2D,pictures.shark);
           gl.drawElements(gl.TRIANGLES,weave.length,gl.UNSIGNED_SHORT,0);
           // His eye follows whoever is most interesting.
-          paint(); const e=bend(1200,311), m=near()?toArt(mouse.x,mouse.y):turtle.here&&turtle.front?[turtle.x,turtle.y]:[steve.x,steve.y];
+          paint(); const e=bend(1200,311), m=near()?toArt(mouse.x,mouse.y):turtle.here&&turtle.front?[turtle.x,turtle.y]:!steve.gone?[steve.x,steve.y]:[600,330];
           const a=Math.atan2(m[1]-e[1],m[0]-e[0]), lid=elapsed%7.7<.2?.12:1;
           disc(e[0],e[1],15,15*lid,ink.cream); if (lid===1) {disc(e[0]+6*cos(a),e[1]+6*sin(a),8.6,8.6,ink.navy);disc(e[0]+6*cos(a)-2.6,e[1]+6*sin(a)-3,2.5,2.5,ink.cream);}
           picture(pictures.front,1040,0,2042,770);
         }
         if (turtle.here && turtle.front) drawTurtle();
-        if (steve.front) drawSteve();
+        if (steve.front && awake()) drawSteve();
       }
     };
   }
@@ -390,7 +393,7 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
   const over = (p,wide,tall) => {const [x,y]=toSea(p.x,p.y);return abs(mouse.x-x)<wide && abs(mouse.y-y)<tall;};
   const under = () => {
     if (!world) return '';
-    if (over(steve,width()*.55,width()*.3)) return 'steve';
+    if (awake() && over(steve,width()*.55,width()*.3)) return 'steve';
     if (turtle.here && over(turtle,width()*.75,width()*.45)) return 'turtle';
     const a=toArt(mouse.x,mouse.y); return printed && inside(a[0]-shark.x,a[1]-shark.y) ? 'shark' : '';
   };
@@ -432,21 +435,41 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
     drawLight(dt);
     frame=requestAnimationFrame(tick);
   }
-  const label = pause.title;
   function sync() {
     const stopped = root.dataset.paused==='true';
-    pause.setAttribute('aria-pressed',String(stopped));
-    pause.title=stopped ? pause.dataset.resume : label;
     const go = !stopped && !document.hidden && visible && !reduce.matches;
     if (visible) load();
     running=go; cancelAnimationFrame(frame);
     if (go) {prev=performance.now();slow=frames=0;frame=requestAnimationFrame(tick);}
   }
-  pause.addEventListener('click',()=>{
-    const stopped=root.dataset.paused!=='true';
-    root.dataset.paused=String(stopped);
-    try { localStorage.setItem('dffl-still',stopped?'yes':'no'); } catch {}
-    sync();
+  addEventListener('dffl:motion',sync);
+
+  /* ---- Steve belongs to the whole site: he leaves here for the page and comes back ---- */
+  let gave=false;
+  function lost() {gave=true;dispatchEvent(new Event('dffl:cover'));}
+  const sent = () => {try {return localStorage.getItem('dffl-steve')==='away';} catch {return false;}};
+  steve.gone=!!document.querySelector('.steve') && sent();
+  const shared=window.dffl=window.dffl||{};
+  shared.cover={
+    here:()=>!gave,
+    share() {const r=sea.getBoundingClientRect();return clamp((min(r.bottom,innerHeight)-max(r.top,0))/max(1,min(r.height,innerHeight)));},
+    size:width,
+    spot() {const r=sea.getBoundingClientRect(),q=toSea(1330,600);return gave||!world?null:[r.left+q[0],r.top+q[1]];},
+    give() {
+      if (!world || steve.gone) return null;
+      const p=steve,r=sea.getBoundingClientRect(),q=toSea(p.x,p.y); p.gone=true; p.leaving=false;
+      // Behind the shark nobody sees him go, so he comes in from the side instead.
+      return p.front && r.top+q[1]>-width() ? {x:r.left+q[0],y:r.top+q[1],face:p.face,pitch:p.pitch,W:width()*p.size,beat:p.beat} : null;
+    },
+    take(o) {
+      if (!world) return false;
+      const r=sea.getBoundingClientRect(); [steve.x,steve.y]=toArt(o.x-r.left,o.y-r.top);
+      Object.assign(steve,{gone:false,leaving:false,front:true,size:1,vx:o.vx/place.sx*.4,vy:0,face:o.face,want:o.want,pitch:o.pitch,beat:o.beat,look:1}); return true;
+    }
+  };
+  addEventListener('dffl:steve',e=>{
+    if (e.detail.away) {if (!steve.gone) {steve.leaving=true;steve.vx=0;}}
+    else if (shared.cover.share()>=.45) {Object.assign(steve,{gone:false,leaving:false,front:false,leg:0,vx:0,vy:0,look:0});[steve.x,steve.y]=LAPS[0];}
   });
 
   // Fetch the layers only when they will be used, after the page itself is ready.
@@ -457,24 +480,24 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
   }
   let asked=false;
   function load() {
-    if (asked || navigator.connection?.saveData) return;
+    if (asked) return; if (navigator.connection?.saveData) {lost();return;}
     asked=true;
     const go=async()=>{
       const view=document.createElement('canvas'); view.className='sea-life';
       const gl=view.getContext('webgl2',{alpha:true,antialias:true,failIfMajorPerformanceCaveat:true});
-      if (!gl) return;
+      if (!gl) {lost();return;}
       const base=sea.dataset.assets, v='?ver='+sea.dataset.ver;
       const picture=async n=>{const i=new Image();i.src=base+'images/'+n+'.webp'+v;await i.decode();return i;};
       const names=printed?['steve','turtle','shark','front']:['steve','turtle'];
-      const [life,...pics]=await Promise.all([fetch(base+'models/life.json'+v).then(r=>r.json()),...names.map(picture)]);
-      const files={life}; names.forEach((n,i)=>{files[n]=pics[i];});
+      const [life,...pics]=await Promise.all([Promise.all(['steve','turtle'].map(n=>fetch(base+'models/'+n+'.json'+v).then(r=>r.json()))),...names.map(picture)]);
+      const files={life:{steve:life[0],turtle:life[1]}}; names.forEach((n,i)=>{files[n]=pics[i];});
       const made=makeWorld(gl,view,files);
-      made.leave=()=>{world=null;view.remove();};
+      made.leave=()=>{world=null;view.remove();lost();};
       view.addEventListener('webglcontextlost',made.leave);
       world=made; canvas.before(view); resize(); if (!running) pose(); world.draw();
       requestAnimationFrame(()=>view.classList.add('here'));
     };
-    const start=()=>go().catch(()=>{world=null;});
+    const start=()=>go().catch(()=>{world=null;lost();});
     if (document.readyState==='complete') start(); else window.addEventListener('load',start,{once:true});
   }
   resize();

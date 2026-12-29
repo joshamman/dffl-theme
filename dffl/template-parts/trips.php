@@ -1,8 +1,8 @@
 <?php
 $routes = apply_filters( 'dffl_trips', array(
-	'roatan' => array( 'Roatán', __( 'Honduras', 'dffl' ) ),
-	'bayahibe' => array( 'Bayahibe', __( 'Dominican Republic', 'dffl' ) ),
-	'dominica' => array( 'Dominica', __( 'Lesser Antilles', 'dffl' ) ),
+	'roatan' => array( 'Roatán', __( 'Honduras', 'dffl' ), 'rt70F8165' ),
+	'bayahibe' => array( 'Bayahibe', __( 'Dominican Republic', 'dffl' ), 'dr547_19' ),
+	'dominica' => array( 'Dominica', __( 'Lesser Antilles', 'dffl' ), 'dm656_36' ),
 ) );
 ?>
 <section class="tide-log" aria-labelledby="log-title">
@@ -14,7 +14,7 @@ $routes = apply_filters( 'dffl_trips', array(
 	<?php if ( dffl_setting( 'show_trips' ) ) : ?>
 		<div class="tide-trips">
 			<?php foreach ( $routes as $slug => $trip ) : ?>
-				<a href="<?php echo esc_url( dffl_dives_url( '#story/' . $slug ) ); ?>">
+				<a href="<?php echo esc_url( dffl_dives_url( '#story/' . $slug ) ); ?>"<?php if ( ! empty( $trip[2] ) ) : ?> data-clip="<?php echo esc_url( dffl_dives_url( 'v/' . $trip[2] . '.mp4' ) ); ?>"<?php endif; ?>>
 					<img loading="lazy" width="640" height="360" src="<?php echo esc_url( dffl_dives_url( 'film/' . $slug . '.jpg' ) ); ?>" alt="">
 					<span class="trip-name"><small><?php echo esc_html( $trip[1] ); ?></small><?php echo esc_html( $trip[0] ); ?></span>
 					<?php echo dffl_icon( 'arrow-right' ); ?>
