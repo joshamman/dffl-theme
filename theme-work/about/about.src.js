@@ -122,14 +122,16 @@ void main(){
       if (!cv || !gl) return; s.t+=dt*pace; const t=s.t, r=view.getBoundingClientRect();
       const fine=mouse.type==='mouse'&&performance.now()-mouse.at<4000, tx=fine?mouse.x:sin(t*.33)*.55, ty=fine?mouse.y:cos(t*.27)*.4;
       const e=1-exp(-dt*2.6); s.x+=(tx-s.x)*e; s.y+=(ty-s.y)*e;
-      const va=W/H, zoom=room?1.06+.20*step(0,1,s.p):1.035, bw=min(1,va/1.5)/zoom, bh=min(1,1.5/va)/zoom; let fx=focus[0], fy=focus[1];
+      // The movement starts from the plain photo, so the change is never seen.
+      s.rise=el.classList.contains('is-live')?min(1,(s.rise||0)+dt/1.8):0; const up=step(.3,1,s.rise);
+      const va=W/H, zoom=mix(1,room?1.06+.20*step(0,1,s.p):1.035,up), bw=min(1,va/1.5)/zoom, bh=min(1,1.5/va)/zoom; let fx=focus[0], fy=focus[1];
       if (room) {
         const p=s.pan; if (!held && performance.now()-p.used>5000) {p.tx=clamp(focus[0]+(fine?mouse.x*.42:sin(t*.16)*.28));p.ty=clamp(BASE+(fine?mouse.y*.25:sin(t*.13)*.15));}
         const f=1-exp(-dt*(held?14:2)); p.x+=(p.tx-p.x)*f; p.y+=(p.ty-p.y)*f; fx=p.x; fy=p.y;
       }
       s.box=[fx*(1-bw),fy*(1-bh),bw,bh];
       if ((marked+=dt)>.5) {marked=0;mark();}
-      const scroll=clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1), a=(room?.034:.022)*min(1,bw*1.3);
+      const scroll=clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1), a=(room?.034:.022)*min(1,bw*1.3)*up;
       glass.width!==cv.width&&(glass.width=cv.width); glass.height!==cv.height&&(glass.height=cv.height);
       gl.viewport(0,0,cv.width,cv.height);
       [[tex.photo,0],[tex.map,1],[word,2]].forEach(([x,i])=>{if (x) {gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);}});
