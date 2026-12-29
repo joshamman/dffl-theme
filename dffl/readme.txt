@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ An illustrated WordPress theme for Dive Far. Find Life.
 2. After activation, open Appearance → DFFL Tides for the setup guide. Appearance → Customize → DFFL Tides holds the theme controls. Additional CSS, widgets, site identity and menus use the standard WordPress panels.
 3. The cover belongs to page one of the posts index. Settings → Reading can put it on the homepage or on a page assigned as Posts page. A static front page keeps its own content.
 4. Check the site name, tagline, uploaded logo, site icon, existing menus, widgets and SEO sharing cards for old news branding. A Site Identity logo takes precedence over the built-in lockup. Pick Circular badge under Header & navigation to use the DFFL badge.
-5. Keep the public dive app at /dives/ or set its directory under Dive log & trips. Verify trip images, app links and the squirrelfish reward before launch.
+5. Keep the public dive app at /dives/ or set its directory under Dive log & trips. Verify trip images and app links before launch.
 
 == Publishing ==
 
@@ -32,7 +32,7 @@ Pages can use the regular template or Full width for a page builder that supplie
 
 == Integrations and privacy ==
 
-The theme includes local fonts and scripts. No tracking library, account or plugin is required. The light/dark and pause choices can be remembered in browser local storage (dffl-skin, dffl-still). The game stores no score. The dive strip can request public dives.json from the same site. The depth chart plots samples from the log. The maximum recorded depth can exceed the deepest plotted sample. It is for storytelling only. Four sample profiles are bundled for slow or offline connections. The three trip stills come from film/ in your chosen dive directory. Links open the independent dive app.
+The theme includes local fonts and scripts. No tracking library, account or plugin is required. The light/dark and pause choices can be remembered in browser local storage (dffl-skin, dffl-still). The dive strip can request public dives.json from the same site. The depth chart plots samples from the log. The maximum recorded depth can exceed the deepest plotted sample. It is for storytelling only. Four sample profiles are bundled for slow or offline connections. The three trip stills come from film/ in your chosen dive directory. Links open the independent dive app.
 
 Use a child theme for PHP overrides. Use Appearance → Customize → Additional CSS for small CSS changes. The dffl_art_url, dffl_card_text and dffl_trips filters are extension points. Recheck shortcodes, caching, consent, analytics, search previews, private plugins, form delivery and third-party connectors in staging. The theme leaves plugin installation and setup to the site owner.
 
@@ -40,11 +40,14 @@ To roll back, reactivate the previous theme, review menu assignments and widgets
 
 == Credits ==
 
-DFFL Tides 1.0.3. Theme code under the GNU GPL v2 or later. See license.txt.
+DFFL Tides 1.0.4. Theme code under the GNU GPL v2 or later. See license.txt.
 Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 1.0.4 =
+Removed the Find Steve button and game, now that Steve swims on the cover.
 
 = 1.0.3 =
 New versions now show up in Dashboard, Updates, like any other theme.

@@ -2,7 +2,6 @@
 $feature = dffl_setting( 'show_feature' ) ? dffl_feature() : null;
 $custom = 'image' === dffl_setting( 'hero_style' ) && wp_attachment_is_image( dffl_setting( 'hero_image' ) );
 $motion = 'off' !== dffl_setting( 'motion' );
-$play = dffl_setting( 'show_game' );
 $first = dffl_setting( 'hero_line_1' );
 $second = dffl_setting( 'hero_line_2' );
 ?>
@@ -14,7 +13,6 @@ $second = dffl_setting( 'hero_line_2' );
 			<img class="cover-art" width="2042" height="770" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/cover.webp' ) ); ?>" alt="" fetchpriority="high">
 		<?php endif; ?>
 		<?php if ( $motion ) : ?><canvas class="plankton"></canvas><?php endif; ?>
-		<div class="light-cone"></div>
 	</div>
 	<div class="wrap cover-inner">
 		<div class="cover-copy">
@@ -39,31 +37,12 @@ $second = dffl_setting( 'hero_line_2' );
 		</a>
 		<?php endif; ?>
 	</div>
+	<?php if ( $motion ) : ?>
 	<div class="water-controls js-only">
-		<?php if ( $play ) : ?>
-			<button type="button" class="find-steve" aria-expanded="false" aria-controls="reef-game" data-start="<?php esc_attr_e( 'Find Steve', 'dffl' ); ?>" data-end="<?php esc_attr_e( 'End game', 'dffl' ); ?>">
-				<?php echo dffl_icon( 'fish' ); ?> <span><?php esc_html_e( 'Find Steve', 'dffl' ); ?></span>
-			</button>
-		<?php endif; ?>
-		<?php if ( $motion ) : ?>
-			<button type="button" class="icon-button pause-sea" aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" title="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" data-resume="<?php esc_attr_e( 'Resume motion', 'dffl' ); ?>">
-				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
-				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3l15 9-15 9z"/></svg>
-			</button>
-		<?php endif; ?>
-	</div>
-	<?php if ( $play ) : ?>
-	<div id="reef-game" hidden>
-		<p class="reef-hint" role="status" data-task="<?php esc_attr_e( 'Tap the orange squirrelfish', 'dffl' ); ?>"></p>
-		<button type="button" class="squirrelfish" aria-label="<?php esc_attr_e( 'Steve the squirrelfish', 'dffl' ); ?>">
-			<svg viewBox="-8 -66 220 132" aria-hidden="true"></svg>
+		<button type="button" class="icon-button pause-sea" aria-pressed="false" aria-label="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" title="<?php esc_attr_e( 'Pause motion', 'dffl' ); ?>" data-resume="<?php esc_attr_e( 'Resume motion', 'dffl' ); ?>">
+			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+			<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3l15 9-15 9z"/></svg>
 		</button>
-		<div class="reef-reward" hidden>
-			<?php echo dffl_icon( 'confirmation' ); ?>
-			<strong><?php esc_html_e( 'You found Steve!', 'dffl' ); ?></strong>
-			<a href="<?php echo esc_url( dffl_dives_url( '#dive/35' ) ); ?>"><?php esc_html_e( 'See the real squirrelfish on dive #35', 'dffl' ); ?> →</a>
-			<button type="button" data-repeat><?php esc_html_e( 'Play again', 'dffl' ); ?></button>
-		</div>
 	</div>
 	<?php endif; ?>
 </section>

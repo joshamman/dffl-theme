@@ -9,8 +9,6 @@
   const root = document.documentElement;
   const cover = qs('.tide-cover');
   const sea = qs('.water');
-  const game = qs('#reef-game');
-  const start = qs('.find-steve');
   const pause = qs('.pause-sea');
   const canvas = qs('.plankton');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,9 +16,7 @@
   const rand = (a,b) => a + Math.random()*(b-a);
   const mouse = {x:-500,y:-500,at:-1e5};
   const bursts = [];
-  let count = 0;
   let running = false;
-  let found = false;
   let w = 0, h = 0;
 
   function splash(x,y) {
@@ -33,8 +29,7 @@
   }
 
 
-  // Steve, in the same flat ink as the cover. One set of shapes draws both the
-  // swimmer on the canvas and the still one in the game. Nose at x 0, tail at 204.
+  // Steve, in the same flat ink as the cover. Nose at x 0, tail at 204.
   const STEVE = {
     fins:['M150-3C165-12 182-30 204-40 196-23 186-9 181 0 186 9 196 23 204 40 182 30 165 12 150 3Z','M116-23C122-44 136-59 152-65 150-46 148-30 141-10Z','M110 22C119 40 132 48 147 50 145 36 143 22 139 9Z','M62 29C68 46 80 55 94 58 93 45 89 35 82 27Z'],
     crest:'M46-29 53-50 62-36 69-57 77-39 84-58 91-39 98-54 105-34 111-45 119-22 80-20Z',
@@ -44,74 +39,13 @@
     paddle:'M52 7C62 2 80 8 90 22 76 25 59 21 52 13Z',
     ink:{fin:'#ff7500',body:'#e85d18',cream:'#ffeab8',navy:'#001d31'}
   };
-  const portrait = game && qs('.squirrelfish svg');
-  if (portrait) {
-    const c = STEVE.ink, all = [...STEVE.fins,STEVE.crest,STEVE.body].join('');
-    portrait.innerHTML = '<path fill="'+c.cream+'" stroke="'+c.cream+'" stroke-width="7" stroke-linejoin="round" d="'+all+'"/>'+
-      '<path fill="'+c.fin+'" d="'+STEVE.fins.join('')+STEVE.crest+'"/><path fill="'+c.body+'" d="'+STEVE.body+'"/>'+
-      '<path fill="'+c.cream+'" d="'+STEVE.cream.join('')+'"/><path fill="'+c.navy+'" d="'+STEVE.mouth+'"/>'+
-      '<path fill="'+c.fin+'" stroke="'+c.cream+'" stroke-width="2.5" d="'+STEVE.paddle+'"/>'+
-      '<circle cx="25" cy="-7" r="13" fill="'+c.navy+'" stroke="'+c.cream+'" stroke-width="3.5"/><circle cx="21" cy="-11" r="4" fill="#fff"/>';
-  }
 
-  // A repeatable keyboard-friendly game. The target stays put until selected.
-  if (game) {
-    const hint = qs('.reef-hint');
-    const steve = qs('.squirrelfish');
-    const reward = qs('.reef-reward');
-    const again = qs('[data-repeat]');
-    let last = 0;
-    function place() {
-      const x = (last + rand(.32,.67)) % 1;
-      last = x;
-      const y = rand(.35,1.2);
-      steve.style.left = (12+x*76)+'%';
-      steve.style.top = (34+y*21)+'%';
-      steve.style.transform = x>.5 ? 'scaleX(-1)' : '';
-      steve.classList.remove('lit');
-      hint.textContent = hint.dataset.task + '  ·  ' + count + ' / 3';
-    }
-    function toggle(open) {
-      cover.classList.toggle('hunting',open);
-      start.setAttribute('aria-expanded',String(open));
-      qs('span',start).textContent = open ? start.dataset.end : start.dataset.start;
-      game.hidden = !open;
-      if (!open) { start.focus({preventScroll:true}); return; }
-      reward.hidden = true;
-      steve.hidden = hint.hidden = found = false;
-      count = 0;
-      place();
-      if (start.matches(':focus-visible')) steve.focus({preventScroll:true});
-    }
-    start.addEventListener('click',()=>toggle(game.hidden));
-    again.addEventListener('click',()=>toggle(true));
-    document.addEventListener('keydown',e=>{
-      if (!game.hidden && e.key==='Escape' && !qs('dialog[open]')) toggle(false);
-    });
-    steve.addEventListener('click',()=>{
-      const r = steve.getBoundingClientRect(), s = sea.getBoundingClientRect();
-      splash(r.left-s.left+r.width/2,r.top-s.top+r.height/2);
-      if (++count<3) { place(); return; }
-      steve.hidden = hint.hidden = found = true;
-      reward.hidden = false;
-      qs('a',reward).focus({preventScroll:true});
-    });
-    game.addEventListener('pointermove',e=>{
-      if (found) return;
-      const r = steve.getBoundingClientRect();
-      steve.classList.toggle('lit',Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<105);
-    });
-  }
   if (cover) {
     cover.addEventListener('pointermove',e=>{
       const r = sea.getBoundingClientRect();
       mouse.x = e.clientX-r.left;
       mouse.y = e.clientY-r.top;
       mouse.at = performance.now();
-      if (game && !game.hidden && !found) {
-        sea.style.setProperty('--x',mouse.x+'px');
-        sea.style.setProperty('--y',mouse.y+'px');
-      }
     },{passive:true});
     cover.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')mouse.x=mouse.y=-500;});
     cover.addEventListener('pointerdown',e=>{
@@ -166,7 +100,7 @@
       }
       return hit;
     };
-    const near = () => performance.now()-mouse.at<5000 && mouse.x>w*(w>760?.4:0) && mouse.y>0 && mouse.y<h && !(game&&!game.hidden);
+    const near = () => performance.now()-mouse.at<5000 && mouse.x>w*(w>760?.4:0) && mouse.y>0 && mouse.y<h;
     const reach = () => (w>760 ? Math.max(96,Math.min(190,w*.098)) : w*.23)/204;
     function swim(dt) {
       const pace = gentle?.5:1, m=[(mouse.x-place.x)/place.sx,(mouse.y-place.y)/place.sy];
@@ -245,9 +179,8 @@
       if (blink===1) {ctx.beginPath(); ctx.arc(Math.cos(aim-spin)*5.6*size,Math.sin(aim-spin)*5.6*size,3.9*size,0,Math.PI*2); ctx.fillStyle='#fff'; ctx.fill();}
       ctx.restore();
     }
-    const away = () => game && !game.hidden; // During the game he is the one hiding.
     cover.addEventListener('pointerdown',e=>{
-      if (!running || away() || e.target.closest('a,button')) return;
+      if (!running || e.target.closest('a,button')) return;
       const r=sea.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top;
       const dx=x-(place.x+pal.x*place.sx), dy=y-(place.y+pal.y*place.sy);
       if (Math.abs(dx)<115*reach() && Math.abs(dy)<62*reach() && !pal.loop) {pal.loop=1;splash(x,y);}
@@ -308,7 +241,7 @@
         }
       }
       ctx.globalAlpha=1;
-      if (!away()) {swim(dt);steve();}
+      swim(dt); steve();
       frame=requestAnimationFrame(draw);
     }
     // Reduced motion gets one calm drawing of Steve and no animation.

@@ -31,7 +31,7 @@ function dffl_guide() {
 		'dffl_articles' => __( 'Article pages', 'dffl' ),
 		'dffl_colors' => __( 'Color palette', 'dffl' ),
 		'dffl_layout' => __( 'Typography & spacing', 'dffl' ),
-		'dffl_motion' => __( 'Motion & play', 'dffl' ),
+		'dffl_motion' => __( 'Motion', 'dffl' ),
 		'dffl_footer' => __( 'Footer', 'dffl' ),
 	);
 	?>

@@ -126,7 +126,6 @@ function dffl_settings_schema() {
 	$add( 'motion', 'select', 'full', __( 'Animation level', 'dffl' ), __( 'The reader’s reduced motion preference takes priority.', 'dffl' ), array(
 		'choices' => array( 'full' => __( 'Full', 'dffl' ), 'gentle' => __( 'Gentle', 'dffl' ), 'off' => __( 'Off', 'dffl' ) ),
 	) );
-	$add( 'show_game', 'checkbox', true, __( 'Offer Find Steve on the cover', 'dffl' ), __( 'Readers can search for the squirrelfish in a short game.', 'dffl' ) );
 
 	$section = 'footer';
 	$add( 'footer_line', 'text', __( 'Dive Far. Find Life.', 'dffl' ), __( 'Footer tagline', 'dffl' ) );
@@ -373,7 +372,7 @@ function dffl_customize_register( $manager ) {
 		'articles' => array( __( 'Article pages', 'dffl' ), __( 'Open a story in the preview to see the reading tools and article details.', 'dffl' ) ),
 		'colors'   => array( __( 'Color palette', 'dffl' ), __( 'Preview both light and dark modes. The badge and illustrations retain their original inks.', 'dffl' ) ),
 		'layout'   => array( __( 'Typography & spacing', 'dffl' ), __( 'Headlines, body text and layout update as you edit. Check an article to preview the reading width and size.', 'dffl' ) ),
-		'motion'   => array( __( 'Motion & play', 'dffl' ), __( 'Choose how much movement appears on the journal.', 'dffl' ) ),
+		'motion'   => array( __( 'Motion', 'dffl' ), __( 'Choose how much movement appears on the journal.', 'dffl' ) ),
 		'footer'   => array( __( 'Footer', 'dffl' ), __( 'Use Widgets for blocks and forms, and Menus for the footer navigation.', 'dffl' ) ),
 	);
 	$priority = 0;

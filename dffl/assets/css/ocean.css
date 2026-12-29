@@ -1,11 +1,11 @@
 /* Illustrated cover. The right side stays free for the animal at every breakpoint. */
 .tide-cover{position:relative;isolation:isolate;background:#012338;color:var(--dffl-parchment);--dffl-focus:var(--dffl-parchment);--dffl-link:var(--dffl-parchment);--dffl-hover:var(--dffl-shallow-water);overflow:clip}
-.water,.cover-art,.plankton,.light-cone{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.water,.cover-art,.plankton{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .water{z-index:-1}
 .cover-art{display:block;object-fit:fill}
 .custom-art .cover-art{object-fit:cover}
 .custom-art .water:before{content:"";position:absolute;inset:0;background:linear-gradient(to right,#001d31f7 0%,#001d31d9 38%,#001d3100 75%);z-index:1}
-.custom-art .plankton,.custom-art .light-cone{z-index:2}
+.custom-art .plankton{z-index:2}
 .cover-inner{position:relative;container-type:inline-size;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(1.55rem,2.65vw,3.5rem);min-height:clamp(30.5rem,39.6vw,48.25rem);padding-block:clamp(2rem,3.75vw,5rem)}
 .cover-copy,.tide-feature{max-width:min(40%,36rem);overflow-wrap:anywhere}
 .cover-copy .eyebrow{margin:0 0 clamp(1rem,1.45vw,1.625rem) .34rem;letter-spacing:.115em;color:var(--dffl-paper);font-size:clamp(.73rem,1vw,.875rem)}
@@ -27,22 +27,8 @@
 .water-controls{position:absolute;display:flex;align-items:center;gap:.52rem;right:max(2.5%,calc(50% - var(--dffl-container) * .5));bottom:clamp(1rem,1.65vw,1.65rem);z-index:2}
 .water-controls button{height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:.55rem;font:600 .82rem/1.2 var(--dffl-body);border:1px solid #92abb489;background:#001d31ec;color:var(--dffl-paper);border-radius:3rem}
 .water-controls button:hover{background:var(--dffl-midnight);border-color:var(--dffl-parchment)}
-.find-steve{padding:0 1rem}
-.find-steve .icon{color:var(--dffl-sunrise)}
 .water-controls .pause-sea .icon{width:1.18rem}
 .pause-sea[aria-pressed=false] svg+svg,.pause-sea[aria-pressed=true] svg:first-child{display:none}
-#reef-game{position:absolute;inset:0 0 0 43%;display:grid;place-items:center;z-index:1;touch-action:pan-y}
-.light-cone{opacity:0;transition:opacity .25s;background:radial-gradient(circle clamp(6rem,10vw,10rem) at var(--x,70%) var(--y,50%),transparent 42%,#07243e49 69%,#00152eee 100%);mask-image:linear-gradient(90deg,transparent 28%,black 48%)}
-.hunting .light-cone{opacity:1}
-.reef-hint{margin:0;position:absolute;top:1.25rem;max-width:97%;font:650 .85rem/1.2 var(--dffl-body);padding:.75rem 1.1rem;background:var(--dffl-abyss);color:var(--dffl-paper);border-radius:3rem;pointer-events:none;text-align:center}
-.squirrelfish{position:absolute;width:clamp(3.5rem,6.2vw,5.6rem);height:3.1rem;top:45%;left:65%;translate:-50% -50%;opacity:.48;transition:opacity .2s;touch-action:manipulation}
-.squirrelfish.lit,.squirrelfish:focus-visible,.squirrelfish:hover{opacity:1}
-.squirrelfish svg{width:100%;height:100%}
-.reef-reward{display:grid;justify-items:center;gap:.6rem;padding:1.6rem 2.2rem;border:2px solid var(--dffl-parchment);background:var(--dffl-abyss);color:var(--dffl-parchment);text-align:center;font:600 .93rem/1.25 var(--dffl-body);box-shadow:7px 7px 0 var(--dffl-signal)}
-.reef-reward .icon{width:2rem;height:2rem;color:var(--dffl-shallow-water)}
-.reef-reward strong{font:800 2.15rem/1 var(--dffl-display);text-transform:uppercase}
-.reef-reward a{color:var(--dffl-shallow-water)}
-.reef-reward button{font:var(--dffl-type-button);min-height:44px;color:var(--dffl-parchment);text-decoration:underline}
 /* Real routes into the dive app */
 .tide-log{padding:clamp(3rem,5vw,6rem) 0;background:var(--dffl-midnight);color:var(--dffl-paper);--dffl-link:var(--dffl-shallow-water);--dffl-hover:var(--dffl-parchment);--dffl-focus:var(--dffl-parchment)}
 .tide-log .headline{color:var(--dffl-parchment)}
@@ -107,14 +93,6 @@
  .tide-feature .icon{margin-left:auto}
  .tide-feature img{width:4rem;height:3rem}
  .water-controls{bottom:auto;top:calc(var(--scene) - 48px);right:4%;gap:.38rem}
- #reef-game{inset:0 0 auto;height:var(--scene)}
- .light-cone{mask-image:none}
- .hunting .water{z-index:1}
- .reef-hint{top:.35rem;font-size:.78rem}
- .reef-reward{gap:.3rem;max-width:91%;padding:.65rem 1rem;align-self:start;margin-top:.75rem}
- .reef-reward .icon{display:none}
- .reef-reward strong{font-size:1.7rem}
- .reef-reward a{font-size:.85rem}
  .tide-trips{grid-template-columns:1fr}
  .tide-trips a{aspect-ratio:1.95;padding:1.5rem}
  .trip-name{font-size:2.65rem}
