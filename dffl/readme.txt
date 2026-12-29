@@ -1,0 +1,59 @@
+=== DFFL Tides ===
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.0.3
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+An illustrated WordPress theme for Dive Far. Find Life.
+
+== Install ==
+
+1. Back up the site and its separate /dives/ directory. On staging, choose Appearance → Themes → Add New Theme → Upload Theme. Select the original ZIP, install and preview.
+2. After activation, open Appearance → DFFL Tides for the setup guide. Appearance → Customize → DFFL Tides holds the theme controls. Additional CSS, widgets, site identity and menus use the standard WordPress panels.
+3. The cover belongs to page one of the posts index. Settings → Reading can put it on the homepage or on a page assigned as Posts page. A static front page keeps its own content.
+4. Check the site name, tagline, uploaded logo, site icon, existing menus, widgets and SEO sharing cards for old news branding. A Site Identity logo takes precedence over the built-in lockup. Pick Circular badge under Header & navigation to use the DFFL badge.
+5. Keep the public dive app at /dives/ or set its directory under Dive log & trips. Verify trip images, app links and the squirrelfish reward before launch.
+
+== Publishing ==
+
+Pick a featured story in Magazine cover. Automatic placement uses a current-page sticky post, a post in Featured or the newest eligible article. It never consumes a slot in the query or changes pagination. The editorial buttons filter the articles on the current page. Menu links open the complete category archives.
+
+In Posts, DFFL article details provides a short card title, deck, quick answer and optional basis for the review. Existing post titles and article text stay in WordPress. The original four articles receive fallback short titles and introductions when applicable. Use an excerpt or the article fields to override them. Masters of the Deep has an illustration fallback when it has no featured image.
+
+Assign all four guides to Gear. Use the Lights tag for the two illumination posts, Dry Suits for the two suit posts, and Thermal Layers for the undergarment guide. Set the high-lumen guide as the featured story in Magazine cover. Category filters appear once there are at least two topics on the current page.
+
+If the original assignments remain, the theme groups the old categories and Masters of the Deep in a Gear listing. Once Gear is populated, the menu links to the native Gear archive. Assign all four posts together on staging and check old archive links and feeds before making changes on the live site. Activation leaves all WordPress taxonomy data untouched.
+
+Use two or more H2 headings to create the contents list. Use Table blocks and supply headings. The theme improves the six legacy comparison tables only when their original structure is detected. Store product data and sources in WordPress. Review factual claims and links before reissuing a story.
+
+Pages can use the regular template or Full width for a page builder that supplies its own heading. Main navigation and Footer navigation accept WordPress menus. Block widget locations are available before and after the journal feed, below articles, and in the footer.
+
+== Integrations and privacy ==
+
+The theme includes local fonts and scripts. No tracking library, account or plugin is required. The light/dark and pause choices can be remembered in browser local storage (dffl-skin, dffl-still). The game stores no score. The dive strip can request public dives.json from the same site. The depth chart plots samples from the log. The maximum recorded depth can exceed the deepest plotted sample. It is for storytelling only. Four sample profiles are bundled for slow or offline connections. The three trip stills come from film/ in your chosen dive directory. Links open the independent dive app.
+
+Use a child theme for PHP overrides. Use Appearance → Customize → Additional CSS for small CSS changes. The dffl_art_url, dffl_card_text and dffl_trips filters are extension points. Recheck shortcodes, caching, consent, analytics, search previews, private plugins, form delivery and third-party connectors in staging. The theme leaves plugin installation and setup to the site owner.
+
+To roll back, reactivate the previous theme, review menu assignments and widgets and clear caches. WordPress settings and article changes you made separately will remain.
+
+== Credits ==
+
+DFFL Tides 1.0.3. Theme code under the GNU GPL v2 or later. See license.txt.
+Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
+Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
+
+== Changelog ==
+
+= 1.0.3 =
+New versions now show up in Dashboard, Updates, like any other theme.
+
+= 1.0.2 =
+Steve the squirrelfish now swims around the whale shark on the cover, comes over to look at the pointer and does a loop when tapped. The Find Steve game uses the same drawing. Restored the styling of the previous and next article links.
+
+= 1.0.1 =
+Unified equipment coverage under Gear in the default navigation, article headers, journal cards and related reading.
+
+= 1.0.0 =
+Initial illustrated journal, dive app links, reading tools, editor settings, live Customizer and setup guide.

@@ -1,0 +1,6 @@
+{
+  "version": "1.0.3",
+  "requires": "6.6",
+  "tested": "7.2",
+  "requires_php": "7.4"
+}

@@ -1,0 +1,428 @@
+{
+  "version": 3,
+  "settings": {
+    "layout": {
+      "contentSize": "65ch",
+      "wideSize": "80rem"
+    },
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        {
+          "name": "Abyss",
+          "slug": "abyss",
+          "color": "#071F30"
+        },
+        {
+          "name": "Midnight",
+          "slug": "midnight",
+          "color": "#10384B"
+        },
+        {
+          "name": "Ocean",
+          "slug": "ocean",
+          "color": "#087EAA"
+        },
+        {
+          "name": "Deep Teal",
+          "slug": "deep-teal",
+          "color": "#086B78"
+        },
+        {
+          "name": "Sea Glass",
+          "slug": "sea-glass",
+          "color": "#4FC6A0"
+        },
+        {
+          "name": "Shallow Water",
+          "slug": "shallow-water",
+          "color": "#82D9A4"
+        },
+        {
+          "name": "Parchment",
+          "slug": "parchment",
+          "color": "#FFF0C2"
+        },
+        {
+          "name": "Signal",
+          "slug": "signal",
+          "color": "#E85D18"
+        },
+        {
+          "name": "Ink",
+          "slug": "ink",
+          "color": "#101C24"
+        },
+        {
+          "name": "Paper",
+          "slug": "paper",
+          "color": "#F7F7ED"
+        },
+        {
+          "name": "White",
+          "slug": "white",
+          "color": "#FFFFFF"
+        },
+        {
+          "name": "Foam",
+          "slug": "foam",
+          "color": "#E2EFE9"
+        },
+        {
+          "name": "Slate",
+          "slug": "slate",
+          "color": "#405968"
+        },
+        {
+          "name": "Steel",
+          "slug": "steel",
+          "color": "#657A82"
+        },
+        {
+          "name": "Mist",
+          "slug": "mist",
+          "color": "#B6CDD1"
+        },
+        {
+          "name": "Surf",
+          "slug": "surf",
+          "color": "#92ABB4"
+        },
+        {
+          "name": "Rust",
+          "slug": "rust",
+          "color": "#A33F0B"
+        },
+        {
+          "name": "Sunrise",
+          "slug": "sunrise",
+          "color": "#FF8C49"
+        },
+        {
+          "name": "Lichen",
+          "slug": "lichen",
+          "color": "#145C45"
+        },
+        {
+          "name": "Amber",
+          "slug": "amber",
+          "color": "#784300"
+        },
+        {
+          "name": "Brick",
+          "slug": "brick",
+          "color": "#A42929"
+        },
+        {
+          "name": "Salmon",
+          "slug": "salmon",
+          "color": "#FFAC9E"
+        }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "name": "Barlow Condensed",
+          "slug": "display",
+          "fontFamily": "'Barlow Condensed', Impact, 'Arial Narrow', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Barlow Condensed",
+              "fontStyle": "normal",
+              "fontWeight": "800",
+              "src": [
+                "file:./assets/fonts/barlow-condensed-800.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Barlow Condensed",
+              "fontStyle": "normal",
+              "fontWeight": "900",
+              "src": [
+                "file:./assets/fonts/barlow-condensed-900.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Inter",
+          "slug": "body",
+          "fontFamily": "Inter, system-ui, sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontStyle": "normal",
+              "fontWeight": "100 900",
+              "src": [
+                "file:./assets/fonts/inter.woff2"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "IBM Plex Mono",
+          "slug": "mono",
+          "fontFamily": "'IBM Plex Mono', ui-monospace, monospace",
+          "fontFace": [
+            {
+              "fontFamily": "IBM Plex Mono",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "src": [
+                "file:./assets/fonts/ibm-plex-mono-500.woff2"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "display",
+          "size": "clamp(4rem, 9.4vw, 9rem)",
+          "name": "Display"
+        },
+        {
+          "slug": "h-1",
+          "size": "clamp(3rem, 6.4vw, 6.5rem)",
+          "name": "H1"
+        },
+        {
+          "slug": "h-2",
+          "size": "clamp(2.25rem, 3.6vw, 4rem)",
+          "name": "H2"
+        },
+        {
+          "slug": "h-3",
+          "size": "clamp(1.75rem, 2.5vw, 2.5rem)",
+          "name": "H3"
+        },
+        {
+          "slug": "h-4",
+          "size": "1.375rem",
+          "name": "H4"
+        },
+        {
+          "slug": "h-5",
+          "size": "1.125rem",
+          "name": "H5"
+        },
+        {
+          "slug": "h-6",
+          "size": "1rem",
+          "name": "H6"
+        },
+        {
+          "slug": "body",
+          "size": "1rem",
+          "name": "Body"
+        },
+        {
+          "slug": "reading",
+          "size": "clamp(1.0625rem, 1rem + .25vw, 1.25rem)",
+          "name": "Reading"
+        },
+        {
+          "slug": "small",
+          "size": "0.875rem",
+          "name": "Small"
+        },
+        {
+          "slug": "label",
+          "size": "0.8125rem",
+          "name": "Label"
+        },
+        {
+          "slug": "button",
+          "size": "0.9375rem",
+          "name": "Button"
+        },
+        {
+          "slug": "table",
+          "size": "0.9375rem",
+          "name": "Table"
+        },
+        {
+          "slug": "numeric",
+          "size": "1rem",
+          "name": "Numeric"
+        }
+      ]
+    },
+    "spacing": {
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        {
+          "name": "4 px",
+          "slug": "4",
+          "size": "0.25rem"
+        },
+        {
+          "name": "8 px",
+          "slug": "8",
+          "size": "0.5rem"
+        },
+        {
+          "name": "12 px",
+          "slug": "12",
+          "size": "0.75rem"
+        },
+        {
+          "name": "16 px",
+          "slug": "16",
+          "size": "1rem"
+        },
+        {
+          "name": "24 px",
+          "slug": "24",
+          "size": "1.5rem"
+        },
+        {
+          "name": "32 px",
+          "slug": "32",
+          "size": "2rem"
+        },
+        {
+          "name": "48 px",
+          "slug": "48",
+          "size": "3rem"
+        },
+        {
+          "name": "64 px",
+          "slug": "64",
+          "size": "4rem"
+        },
+        {
+          "name": "96 px",
+          "slug": "96",
+          "size": "6rem"
+        },
+        {
+          "name": "128 px",
+          "slug": "128",
+          "size": "8rem"
+        }
+      ]
+    },
+    "custom": {
+      "dffl": {
+        "light": {
+          "bg": "#F7F7ED",
+          "surface": "#FFFFFF",
+          "subtle": "#E2EFE9",
+          "text": "#071F30",
+          "muted": "#405968",
+          "link": "#086B78",
+          "hover": "#A33F0B",
+          "border": "#657A82",
+          "focus": "#086B78",
+          "action": "#E85D18",
+          "action-text": "#071F30",
+          "action-hover": "#FF8C49",
+          "disabled-bg": "#E2EFE9",
+          "disabled-text": "#405968",
+          "success": "#145C45",
+          "warning": "#784300",
+          "error": "#A42929"
+        },
+        "dark": {
+          "bg": "#071F30",
+          "surface": "#10384B",
+          "subtle": "#10384B",
+          "text": "#F7F7ED",
+          "muted": "#B6CDD1",
+          "link": "#82D9A4",
+          "hover": "#FFF0C2",
+          "border": "#92ABB4",
+          "focus": "#FFF0C2",
+          "action": "#E85D18",
+          "action-text": "#071F30",
+          "action-hover": "#FF8C49",
+          "disabled-bg": "#10384B",
+          "disabled-text": "#B6CDD1",
+          "success": "#82D9A4",
+          "warning": "#FFF0C2",
+          "error": "#FFAC9E"
+        }
+      }
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--dffl-bg)",
+      "text": "var(--dffl-text)"
+    },
+    "typography": {
+      "fontFamily": "var:preset|font-family|body",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--dffl-link)"
+        }
+      },
+      "button": {
+        "color": {
+          "background": "var(--dffl-action)",
+          "text": "var(--dffl-action-text)"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|display",
+          "fontSize": "clamp(3rem, 6.4vw, 6.5rem)",
+          "fontWeight": "900",
+          "lineHeight": "0.97",
+          "letterSpacing": "-0.018em"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|display",
+          "fontSize": "clamp(2.25rem, 3.6vw, 4rem)",
+          "fontWeight": "800",
+          "lineHeight": "1",
+          "letterSpacing": "-0.012em"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|display",
+          "fontSize": "clamp(1.75rem, 2.5vw, 2.5rem)",
+          "fontWeight": "800",
+          "lineHeight": "1.06",
+          "letterSpacing": "0em"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|body",
+          "fontSize": "1.375rem",
+          "fontWeight": "750",
+          "lineHeight": "1.25",
+          "letterSpacing": "-0.02em"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|body",
+          "fontSize": "1.125rem",
+          "fontWeight": "750",
+          "lineHeight": "1.35",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "h6": {
+        "typography": {
+          "fontFamily": "var:preset|font-family|body",
+          "fontSize": "1rem",
+          "fontWeight": "750",
+          "lineHeight": "1.4",
+          "letterSpacing": "0em"
+        }
+      }
+    }
+  }
+}

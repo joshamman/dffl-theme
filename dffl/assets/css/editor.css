@@ -1,0 +1,3 @@
+.editor-styles-wrapper { font-family:var(--dffl-body); font-size:var(--dffl-reading-size,1.1875rem); line-height:1.75; }
+.editor-styles-wrapper :is(h1,h2,h3) { font-family:var(--dffl-display); }
+.editor-styles-wrapper figcaption { color:var(--dffl-muted); font-size:.875rem; }
