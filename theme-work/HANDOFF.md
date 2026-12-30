@@ -57,6 +57,6 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - Template `dffl/page-about.php` (WordPress uses it for the page with the address `/about/`; the words are in the template), `dffl/assets/css/about.css`, script source `theme-work/about/about.src.js` (built by `npm run build`).
 - Pictures: `theme-work/about/photos.py` makes the web sizes, the cutouts and the depth maps. The originals are not in this public repo.
 - A copy that opens without WordPress: `node preview/export.mjs http://127.0.0.1:8931/about/ <folder>`.
-- Scenes: the dive flight and its photos come from `about/log.py` (run on the public dive log, `Dive Website/site`). The dots, the photo layers and the flight are in `about.src.js`. The flight draws less on a slow computer.
+- Scenes: the dive flight and its photos come from `about/log.py` (run on the public dive log, `Dive Website/site`). The dots and the flight are in `about.src.js`. The view that pulled the photo apart is left out: Josh does not want the site to show how its effects work. The flight draws less on a slow computer.
 - Photos of people: nothing unflattering, no animal with half its face cut off, nothing messy behind. Have someone who has not seen the page look at every picture before a release. Captions never say what the picture already shows.
 - After the site runs 1.1.0: clear the old text and the old main picture of the About page in WordPress, add its search description and add it to the menu.

@@ -201,7 +201,7 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
     run();
   }
   const run=()=>{if (!frame && !document.hidden && !still()) frame=requestAnimationFrame(tick);};
-  const wake=()=>{prev=performance.now(); apart();if (still()) {scenes.forEach(s=>s.off());settle();} page.classList.toggle('is-diving',!still());measure();scroll();run();};
+  const wake=()=>{prev=performance.now();if (still()) {scenes.forEach(s=>s.off());settle();} page.classList.toggle('is-diving',!still());measure();scroll();run();};
   const near=new IntersectionObserver(l=>l.forEach(e=>{if (e.isIntersecting && !still()) scenes.find(s=>s.el===e.target).near();}),{rootMargin:'90% 0px'});
   const seen=new IntersectionObserver(l=>l.forEach(e=>{scenes.find(s=>s.el===e.target).seen=e.isIntersecting;}));
   scenes.forEach(s=>{near.observe(s.el);seen.observe(s.el);});
@@ -283,41 +283,6 @@ void main(){vec2 p=gl_PointCoord-.5; if(q<.97&&dot(p,p)>.25)discard; o=vec4(c,1.
     if (!e.isIntersecting || still() || !window.dffl?.steve?.visit) return; o.disconnect(); const r=fish.getBoundingClientRect();
     window.dffl.steve.visit(r.left+min(r.width*.4,130),min(innerHeight-90,r.bottom+80));
   }),{threshold:1,rootMargin:'0px 0px -18% 0px'}).observe(fish);
-
-  /* ==== The photo, taken apart ==== */
-  const made=$('.about-made'), stack=$('.about-stack'), pile=stack.firstElementChild, parts=$$('.about-parts li'); let layers=[], lit=-1, sheen=null, ax=0, ay=0;
-  async function split() {
-    if (layers.length) return; const photo=$('img',pile), map=new Image(); layers=[photo]; map.src=page.dataset.maps+'7881-map.webp?ver='+page.dataset.ver;
-    try {await Promise.all([photo.decode(),map.decode()]);} catch {layers=[];return;}
-    const w=600, h=400, c=document.createElement('canvas'), g=c.getContext('2d',{willReadFrequently:true}); c.width=w; c.height=h; g.drawImage(map,0,0,w,h); const m=g.getImageData(0,0,w,h).data; g.drawImage(photo,0,0,w,h); const f=g.getImageData(0,0,w,h).data;
-    const draw=fn=>{const o=document.createElement('canvas'), b=o.getContext('2d'), d=b.createImageData(w,h);o.width=w;o.height=h;for (let i=0;i<m.length;i+=4) {const v=fn(i);d.data[i]=v[0];d.data[i+1]=v[1];d.data[i+2]=v[2];d.data[i+3]=v[3];}b.putImageData(d,0,0);pile.append(o);layers.push(o);return o;};
-    const near=[[7,42,72],[8,126,170],[130,217,164],[255,240,194],[255,140,73]];
-    draw(i=>{const v=clamp(m[i]/255*1.05)*3.999, k=v|0, q=v-k, a=near[k], b=near[k+1], band=(m[i]>>3)%4===0?.8:1;return [0,1,2].map(j=>mix(a[j],b[j],q)*band).concat(235);});
-    draw(i=>m[i+1]>110?[f[i],f[i+1],f[i+2],255]:m[i+1]>50?[255,240,194,255]:[7,31,48,i%(4*w)<8||i<w*32||i>w*(h-8)*4||i%(4*w)>w*4-9?150:70]);
-    sheen={cv:draw(i=>[0,0,0,0]),m,w,h}; layers.forEach((l,i)=>l.style.setProperty('--i',i)); stack.classList.add('is-ready'); shine(0); apart();
-  }
-  function shine(t) {
-    const {cv,m}=sheen, w=150, h=100; if (cv.width!==w) {cv.width=w;cv.height=h;} const g=cv.getContext('2d'), d=g.createImageData(w,h);
-    for (let y=0;y<h;y++) for (let x=0;x<w;x++) {
-      const j=(y*4*sheen.w+x*4)*4, n=m[j]/255, k=mix(.32,.17,n); let X=x*k, Y=y*k, v=0;
-      for (let i=0;i<3;i++) {X+=sin(Y*1.3+t*.6+i)*.55;Y+=cos(X*1.2-t*.5+i*2)*.55;v+=(1-abs(sin(X+cos(Y+t*.4))))**5;X*=1.45;Y*=1.45;}
-      const i=(y*w+x)*4; d.data[i]=215;d.data[i+1]=250;d.data[i+2]=235;d.data[i+3]=min(255,20+v/3*(120+m[j+2])*1.7);
-    }
-    g.putImageData(d,0,0);
-  }
-  function apart() {
-    const r=made.getBoundingClientRect(), calm=still(), p=calm?1:step(.02,.55,r.height>innerHeight*1.3?through(made):clamp((innerHeight*.75-stack.getBoundingClientRect().top)/innerHeight));
-    stack.style.setProperty('--apart',p.toFixed(3)); if (lit<0) parts.forEach((l,i)=>l.classList.toggle('is-on',p>.12+i*.22));
-  }
-  parts.forEach((l,i)=>{const on=()=>{lit=i;stack.classList.add('has-pick');parts.forEach((x,j)=>x.classList.toggle('is-on',i===j));layers.forEach((x,j)=>x.classList.toggle('is-pick',i===j));}, off=()=>{lit=-1;stack.classList.remove('has-pick');layers.forEach(x=>x.classList.remove('is-pick'));apart();};
-    l.addEventListener('pointerenter',e=>{if (e.pointerType==='mouse') on();}); l.addEventListener('pointerleave',e=>{if (e.pointerType==='mouse') off();}); l.addEventListener('click',e=>{if (e.pointerType!=='mouse') lit===i?off():on();});});
-  new IntersectionObserver((l,o)=>l.forEach(e=>{if (e.isIntersecting) {o.disconnect();split();}}),{rootMargin:'80% 0px'}).observe(made);
-  addEventListener('scroll',apart,{passive:true}); let beat=0;
-  actors.push(dt=>{
-    const r=made.getBoundingClientRect(); if (r.bottom<0 || r.top>innerHeight || !sheen) return; beat+=dt; const fine=mouse.type==='mouse'&&performance.now()-mouse.at<4000, e=1-exp(-dt*3);
-    ax+=((fine?mouse.x:sin(beat*.4)*.5)-ax)*e; ay+=((fine?mouse.y:cos(beat*.3)*.4)-ay)*e; stack.style.setProperty('--tx',ax.toFixed(3)); stack.style.setProperty('--ty',ay.toFixed(3));
-    if ((sheen.wait=(sheen.wait||0)+dt)>.05) {sheen.wait=0;shine(beat);}
-  });
 
   /* ==== Every dive, one after the other. The scroll swims through them. ==== */
   (() => {

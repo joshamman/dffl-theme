@@ -130,20 +130,6 @@ html:not(.js) .about-fins .about-hold{min-height:42rem}
 .about-dark .is-inmate{position:absolute;right:0;bottom:0;width:34%;border:6px solid #03141f}
 .about-dark::after{content:"";position:absolute;inset:-2px;background:radial-gradient(circle at var(--lx,50%) var(--ly,45%),transparent 0,transparent var(--lr,100%),#03141fb8 calc(var(--lr,100%)*1.35),#03141fe8 calc(var(--lr,100%)*1.8));pointer-events:none;opacity:var(--night,0)}
 
-/* The photo, taken apart into the pictures behind it. */
-.about-made{background:var(--dffl-abyss);padding-block:clamp(5rem,9vw,9rem)}
-.is-diving .about-made{height:210svh;padding-block:0}
-.is-diving .about-made .about-hold{position:sticky;top:0;min-height:100svh;display:grid;align-items:center;padding-block:6rem 2rem}
-.about-parts{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;gap:.15rem}
-.about-parts li{padding:.6rem .9rem;border-left:4px solid var(--c);font:var(--dffl-type-body);line-height:1.45;text-wrap:balance;opacity:.8;transition:opacity .3s,background .3s}
-.about-parts li:nth-child(1){--c:var(--dffl-ocean)}.about-parts li:nth-child(2){--c:var(--dffl-sunrise)}.about-parts li:nth-child(3){--c:var(--dffl-parchment)}.about-parts li:nth-child(4){--c:var(--dffl-shallow-water)}
-.about-parts b{display:block;color:var(--dffl-parchment);font-size:1.1em}
-.about-parts li.is-on{opacity:1;background:#10384b}
-.about-stack{perspective:1500px;aspect-ratio:1/.95;display:grid;place-items:center}
-.about-stack>div{position:relative;width:78%;aspect-ratio:3/2;transform-style:preserve-3d;transform:rotateX(calc(var(--apart,0)*52deg - var(--ty,0)*7deg)) rotateZ(calc(var(--apart,0)*-32deg + var(--tx,0)*6deg)) translateZ(calc(var(--apart,0)*-150px))}
-.about-stack :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;border-radius:3px;transform:translateZ(calc(var(--apart,0)*var(--i,0)*clamp(62px,8.6vw,130px)));transition:opacity .3s,filter .3s;outline:2px solid #fff0c280}
-.about-stack:not(.is-ready) canvas{display:none}
-.about-stack.has-pick :is(img,canvas):not(.is-pick){opacity:.16}
 
 /* Every dive in the logbook, one behind the other. */
 .about-log{position:relative;background:#051825}
@@ -172,6 +158,7 @@ html:not(.js) .about-log-top{position:static;width:min(90%,var(--dffl-container)
 .about-out .deep-view{height:min(86svh,60vw)}
 .about-out .deep-view::after{background:linear-gradient(180deg,var(--dffl-abyss),transparent 16%,transparent 58%,var(--dffl-abyss) 99%)}
 .about-out .wrap{position:relative;margin-top:clamp(-7rem,-8vw,-3rem)}
+.about-out .about-us{max-width:38rem;margin:.9rem 0 0;color:var(--dffl-parchment);font:var(--dffl-type-reading);text-wrap:balance}
 .about-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;margin-block:2.75rem}
 .about-ways>div{border-top:3px solid var(--dffl-signal);padding-top:1.1rem}
 .about .about-way{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font:var(--dffl-type-h3);color:var(--dffl-parchment);text-decoration:none;text-transform:uppercase}
@@ -197,11 +184,6 @@ html:not(.js) .about-log-top{position:static;width:min(90%,var(--dffl-container)
  .about-fins .about-words{right:5vw;left:5vw;width:auto;top:auto;bottom:max(2rem,6svh);translate:0 calc((1 - var(--say,1))*3rem)}
  .about-zoom{transform:var(--zoom,translate(-34%,-108%) scale(2.4))}
  .about-fins .about-hold::after{background:linear-gradient(0deg,#071f30f7 30%,#071f30b3 48%,transparent 66%)}
- .is-diving .about-made{height:auto;padding-block:4rem}
- .is-diving .about-made .about-hold{position:relative;min-height:0;padding-block:0}
- .about-made .about-stack{order:-1;margin-top:2.5rem}
- .about-stack>div{width:66%}
- .about-stack :is(img,canvas){transform:translateZ(calc(var(--apart,0)*var(--i,0)*46px))}
  .about-log-top{top:5rem;left:5vw}
  .about-log-top p,.about-log-time span:nth-child(2){display:none}
  .is-diving .about-log{height:560svh}

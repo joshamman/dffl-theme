@@ -69,7 +69,7 @@ try {
     check(logRequests.length===1,'Live data status')
     check(!/52$/.test(await p.locator('[data-replay]').getAttribute('href')),'shuffle '+width)
     await p.click('[data-shuffle]')
-    check((await p.locator('[data-replay]').getAttribute('href')).endsWith((await p.locator('[data-key=id]').innerText()).replace('#','/')),'replay '+width)
+    check(await p.evaluate(()=>document.querySelector('[data-replay]').getAttribute('href').endsWith(document.querySelector('[data-key=id]').innerText.replace('#','/'))),'replay '+width)
     await p.reload()
     check(await p.locator('html').getAttribute('data-theme')==='dark','remember dark '+width)
     await p.emulateMedia({reducedMotion:'reduce'})

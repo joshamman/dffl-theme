@@ -154,30 +154,6 @@ get_header();
 		</div>
 	</section>
 
-	<section class="about-made" aria-labelledby="about-made">
-		<div class="about-hold">
-			<div class="wrap about-pair">
-				<div class="about-words">
-					<h2 id="about-made"><?php esc_html_e( 'Okay, the moving water is fake.', 'dffl' ); ?></h2>
-					<p><?php esc_html_e( 'The photos, the dives and the dog are real. The light, the bubbles and the depth are code. Josh brings the stories and the opinions, and builds the rest with AI.', 'dffl' ); ?></p>
-					<ol class="about-parts">
-						<?php
-						foreach ( array(
-							array( __( 'The photo', 'dffl' ), __( 'The real one, by Gustavo Markiewicz.', 'dffl' ) ),
-							array( __( 'The distance', 'dffl' ), __( 'Orange is close, blue is far. This is how you can look around.', 'dffl' ) ),
-							array( __( 'The diver', 'dffl' ), __( 'Cut out, so the light bends around people.', 'dffl' ) ),
-							array( __( 'The light', 'dffl' ), __( 'Drawn fresh, many times a second.', 'dffl' ) ),
-						) as $n => $part ) :
-							?>
-							<li data-part="<?php echo (int) $n; ?>"><b><?php echo esc_html( $part[0] ); ?></b> <span><?php echo esc_html( $part[1] ); ?></span></li>
-						<?php endforeach; ?>
-					</ol>
-				</div>
-				<div class="about-stack" aria-hidden="true"><div><img loading="lazy" width="1000" height="667" src="<?php echo $img( '7881-s' ); // phpcs:ignore ?>" alt=""></div></div>
-			</div>
-		</div>
-	</section>
-
 	<section class="about-cold">
 		<div class="wrap about-pair">
 			<div class="about-words">
@@ -217,6 +193,7 @@ get_header();
 		<div class="deep-view"><?php $photo( '7887', __( 'Josh and Amy swimming side by side over a reef off Roatán.', 'dffl' ) ); ?></div>
 		<div class="wrap">
 			<h2><?php esc_html_e( 'Come on down.', 'dffl' ); ?></h2>
+			<p class="about-us"><?php esc_html_e( 'The photos, the dives and the dog are real. Josh brings the stories and the opinions, and builds the rest with AI.', 'dffl' ); ?></p>
 			<div class="about-ways">
 				<?php
 				foreach ( array(
