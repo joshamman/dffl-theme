@@ -60,3 +60,10 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - Scenes: the dive flight and its photos come from `about/log.py` (run on the public dive log, `Dive Website/site`). The dots, the photo layers and the flight are in `about.src.js`. The flight draws less on a slow computer.
 - Photos of people: nothing unflattering, no animal with half its face cut off, nothing messy behind. Have someone who has not seen the page look at every picture before a release. Captions never say what the picture already shows.
 - After the site runs 1.1.0: clear the old text and the old main picture of the About page in WordPress, add its search description and add it to the menu.
+
+## Ask Steve (branch `ask-steve`, Dec 29, not released)
+
+- A question in the search box shows the paragraphs of our posts that answer it, and Steve swims to the one the visitor picks. `dffl/inc/ask.php` (paragraphs, word match, stop list, Cloudflare call, limits, REST route `dffl/v1/ask`), `dffl/inc/ask-settings.php` (Appearance, Ask Steve), `assets/js/ask.js`, `assets/css/ask.css`.
+- The model is Gemma 4 on Cloudflare's free plan. It picks paragraph numbers and never writes to visitors. Keep it that way: made-up dive advice can hurt someone.
+- Off until the owner saves a key in WordPress. Never put a key or an account ID in this public repository.
+- `ask-check.mjs` checks it with a stand-in for Cloudflare. Not tested yet: Cloudflare's own reply, Safari and a real phone.

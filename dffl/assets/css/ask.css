@@ -1,0 +1,26 @@
+/* Ask Steve: the search box and the lit paragraph. */
+.ask{margin-top:-1.4rem}
+#tide-search:has(.ask) h2{text-wrap:balance}
+.ask-examples{display:flex;flex-wrap:wrap;gap:.5rem}
+#tide-search .ask-examples button{min-height:var(--dffl-target);padding:.55rem .9rem;color:var(--dffl-text);background:var(--dffl-surface);border:1.5px solid var(--dffl-border);border-radius:var(--dffl-radius);font:600 .95rem/1.25 var(--dffl-body);text-align:start;cursor:pointer}
+#tide-search .ask-examples button:hover{border-color:var(--dffl-text)}
+.ask-out:empty{display:none}
+.ask-out{margin-top:1.25rem}
+.ask-out p{margin:0 0 .75rem}
+.ask-say{font-weight:700}
+.ask-hit{display:block;margin:0 0 .6rem;padding:.9rem 1.1rem;color:var(--dffl-text);background:var(--dffl-surface);border:1.5px solid var(--dffl-border);border-radius:var(--dffl-radius);text-decoration:none}
+.ask-hit:hover{border-color:var(--dffl-text)}
+.ask-hit small{display:block;margin-bottom:.2rem;font:700 .85rem/1.3 var(--dffl-body)}
+.ask-say+.ask-hit,.ask-lit{color:#101c24!important;background:#fff0c2!important}
+.ask-say+.ask-hit{border-color:#fff0c2}
+.ask-care-title{font:800 1.7rem/1.05 var(--dffl-display)}
+.ask-note{margin:1rem 0 1.5rem;font-size:.85rem}
+.is-asked .ask-examples,.is-asked .ask~*{display:none}
+.is-asked .ask-note{margin-bottom:0}
+/* The lit paragraph. The shadow keeps it from moving the text around it. */
+.ask-lit{outline:none;box-shadow:0 0 0 .7rem #fff0c2;border-radius:1px}
+.ask-lit :is(a,strong,td,th){color:inherit!important;background:none!important}
+tr.ask-lit{box-shadow:none}
+@media(prefers-reduced-motion:no-preference){:root:not([data-paused=true]) .ask-lit{animation:ask-lit .7s cubic-bezier(.3,1.6,.5,1)}:root:not([data-paused=true]) .ask-hit{animation:ask-up .4s cubic-bezier(.3,1.5,.5,1) backwards}.ask-hit+.ask-hit{animation-delay:.07s!important}.ask-hit+.ask-hit+.ask-hit{animation-delay:.14s!important}}
+@keyframes ask-lit{from{box-shadow:0 0 0 0 #e85d18}}
+@keyframes ask-up{from{opacity:0;transform:translateY(16px)}}

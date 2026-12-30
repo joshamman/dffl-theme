@@ -50,10 +50,15 @@ $button_href = dffl_setting( 'nav_cta_url' ) ?: dffl_dives_url();
 <?php if ( dffl_setting( 'show_search' ) ) : ?>
 <dialog id="tide-search" aria-labelledby="search-title">
 	<div class="tide-row">
-		<h2 id="search-title"><?php esc_html_e( 'Search the journal', 'dffl' ); ?></h2>
+		<h2 id="search-title"><?php dffl_ask_visible() ? esc_html_e( 'Ask. Steve finds it.', 'dffl' ) : esc_html_e( 'Search the journal', 'dffl' ); ?></h2>
 		<form method="dialog"><button class="icon-button" aria-label="<?php esc_attr_e( 'Close search', 'dffl' ); ?>"><?php echo dffl_icon( 'close' ); ?></button></form>
 	</div>
-	<?php get_search_form(); ?>
+	<?php
+	get_search_form();
+	if ( dffl_ask_visible() ) {
+		dffl_ask_box();
+	}
+	?>
 	<p class="eyebrow"><?php esc_html_e( 'Recent articles', 'dffl' ); ?></p>
 	<?php foreach ( get_posts( array( 'numberposts' => 3, 'has_password' => false, 'suppress_filters' => false ) ) as $recent ) : ?>
 		<a class="tide-result" href="<?php echo esc_url( get_permalink( $recent ) ); ?>"><?php echo esc_html( dffl_card_text( $recent, 'title' ) ) . dffl_icon( 'arrow-right' ); ?></a>

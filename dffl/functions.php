@@ -8,6 +8,7 @@ require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );
 require_once get_theme_file_path( 'inc/updates.php' );
+require_once get_theme_file_path( 'inc/ask.php' );
 
 function dffl_setup() {
 	load_theme_textdomain( 'dffl', get_template_directory() . '/languages' );
