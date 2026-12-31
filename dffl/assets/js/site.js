@@ -31,8 +31,11 @@
   skin?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
   const still = () => root.dataset.motion !== 'full' || root.dataset.paused === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   skin?.addEventListener('click', () => {
+    // Saved first: the page itself may change a moment later, during the transition.
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('dffl-skin', next); } catch {}
     const change = () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
       skin.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
     };
     // Night falls from the button outward.
@@ -42,8 +45,17 @@
       root.classList.add('is-changing-light');
       document.startViewTransition(change).finished.finally(() => root.classList.remove('is-changing-light'));
     } else change();
-    try { localStorage.setItem('dffl-skin',root.dataset.theme === 'dark' ? 'dark' : 'light'); } catch {}
   });
+  // A page kept open in another tab, or brought back with the Back button, takes over the newest choice.
+  const keepSkin = () => {
+    let saved = null;
+    try { saved = localStorage.getItem('dffl-skin'); } catch {}
+    if (!skin || (saved !== 'dark' && saved !== 'light')) return;
+    root.dataset.theme = saved;
+    skin.setAttribute('aria-pressed', String(saved === 'dark'));
+  };
+  addEventListener('pageshow', event => { if (event.persisted) keepSkin(); });
+  addEventListener('storage', event => { if (event.key === 'dffl-skin') keepSkin(); });
   // Every pause button stops and starts all motion on the page.
   const pauses = document.querySelectorAll('[data-pause]');
   function showPause() {
