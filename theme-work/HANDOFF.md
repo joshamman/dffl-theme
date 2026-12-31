@@ -71,3 +71,12 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - Since 1.3.0 Steve also searches the dive log and the wildlife list (`dffl/inc/ask-dives.php`). It reads `dives.json` and the `window.WILD=[...]` line of `app.js` in the dive directory once a day, so new dives need no theme update. Keep that line on one line. Links: `#dive/<id>`, `#wild/<id>`, `#map/<region>/<id>`.
 - Josh's and Amy's own notes that the dive site doesn't show are in `dffl_ask_notes()`. If a dive in `dives.json` gets `"josh":{"note":"..."}`, that one wins. Remarks about other divers and shops were left out on purpose. Josh said on Dec 31, 2026 that the weights can show. They always come with the line that every diver's weight is different (`dffl_ask_pounds()`). Update "The weight we wear" by hand.
 - The dive log is never advice. `dffl_ask_advice()` keeps it away from questions about what somebody should do.
+
+## Version 2 (released as 2.0.0 on Dec 31, 2026, after Josh's yes)
+
+- Front page: `inc/swim.php`, `template-parts/swim*.php`, `assets/js/swim/` (`scenes.js` holds what each stop shows, `reef.js` draws, `swim.js` reacts), `assets/css/swim.css`. Animals a visitor found: `assets/js/memory.js`.
+- Whales: `theme-work/whales/make.py` (Blender) turns the 3D files into `assets/models/*.json` and `assets/images/*-3d.webp`.
+- Checks: `node swim-check.mjs <address>` and `npm test`. One known leftover: a card title ends in one word at 320 px.
+- A copy of the whole site that opens without WordPress: `node preview/export-site.mjs <address> <folder>`.
+- Dark is the default (Appearance, Customize, DFFL Tides, Header & navigation). A saved setting wins over the default.
+- Masters of the Deep has a stand-in poster. Not tried on a real phone.
