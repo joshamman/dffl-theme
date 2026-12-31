@@ -36,7 +36,7 @@ html:not(.has-water) #reef-stop{filter:saturate(calc(1 - var(--pale,0)*.85))}
 
 /* Windows into the water */
 .window{overflow:clip;height:112svh;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(60px,12svh,120px)}
-.pile-part{padding:clamp(1.5rem,4vw,3rem) 0 0}
+.pile-part{padding:clamp(1.5rem,4vw,3rem) 0 0}.pile-part h2.wrap{margin-inline:auto}
 .pile{position:relative;height:clamp(430px,62vw,760px);margin:20px 0 0;padding-bottom:30px;overflow:hidden}
 .pile figure{position:absolute;margin:0;padding:10px 10px 34px;background:#fff;box-shadow:0 14px 34px #071f3047;width:clamp(170px,25vw,330px);cursor:grab;touch-action:none}.pile img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;pointer-events:none}.pile img[src*=thenerd3]{object-position:50% 0}
 .pile figcaption{position:absolute;left:10px;right:10px;bottom:5px;margin:0;text-align:center;font:800 1.2rem/1.2 var(--dffl-display);color:var(--dffl-abyss)}.pile figure.up{box-shadow:0 30px 70px #071f3080}
