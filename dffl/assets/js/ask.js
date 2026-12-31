@@ -36,6 +36,42 @@
     };
     form.addEventListener('submit', e => { e.preventDefault(); ask(field.value); });
     box.querySelectorAll('.ask-examples button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+
+    /* Tap Steve: he does his trick, and a button to ask him pops up where he was. It never opens by itself. */
+    const pop = make('button', {type: 'button', className: 'steve-ask', hidden: true, textContent: say.tap});
+    const swimmer = document.querySelector('.steve');
+    let timer = 0, from = 0;
+    const later = () => { clearTimeout(timer); timer = setTimeout(() => { if (pop.matches(':hover,:focus')) later(); else pop.hidden = true; }, 7000); };
+    const offer = (x, y, drop) => {
+      pop.hidden = false;
+      const w = pop.offsetWidth, h = pop.offsetHeight, wide = document.documentElement.clientWidth, low = y + drop + h < innerHeight - 8;
+      pop.style.left = Math.max(8, Math.min(wide - w - 8, x - w / 2)) + 'px';
+      pop.style.top = (low ? y + drop : y - drop - h) + 'px';
+      from = scrollY;
+      later();
+    };
+    if (swimmer) {
+      swimmer.after(pop);
+      const play = swimmer.querySelector('.steve-play');
+      const beside = () => { const r = play.getBoundingClientRect(); offer(r.left + r.width / 2, r.top + r.height / 2, r.height / 2 + 14); };
+      let trick = 0;
+      play.addEventListener('click', () => {
+        beside();
+        clearInterval(trick);
+        // Some tricks end somewhere else. Then the button moves once, to where he stopped.
+        trick = setInterval(() => {
+          const steve = window.dffl?.steve, at = steve?.where();
+          if (!pop.hidden && at && (steve.state.trick || Math.hypot(steve.state.vx, steve.state.vy) > 60)) return;
+          clearInterval(trick);
+          const r = pop.getBoundingClientRect();
+          if (!pop.hidden && at && !pop.matches(':hover,:focus') && Math.hypot(r.left + r.width / 2 - at[0], r.top - at[1]) > 170) beside();
+        }, 250);
+      });
+      addEventListener('dffl:tap', e => offer(e.detail.x, e.detail.y, 64));
+      addEventListener('dffl:steve', () => { pop.hidden = true; });
+      addEventListener('scroll', () => { if (!pop.hidden && Math.abs(scrollY - from) > 90) pop.hidden = true; }, {passive: true});
+      pop.addEventListener('click', () => { pop.hidden = true; search.showModal(); field.focus(); });
+    }
     out.addEventListener('click', e => { if (e.target.closest('.ask-hit')) search.close(); });
   }
 

@@ -389,6 +389,7 @@ function dffl_ask_box() {
 	);
 	?>
 	<div class="ask js-only" data-ask="<?php echo esc_url( rest_url( 'dffl/v1/ask' ) ); ?>"
+		data-tap="<?php esc_attr_e( 'Ask me a question', 'dffl' ); ?>"
 		data-hint="<?php esc_attr_e( 'Ask about dives or gear', 'dffl' ); ?>"
 		data-looking="<?php esc_attr_e( 'Steve is looking…', 'dffl' ); ?>"
 		data-found="<?php esc_attr_e( 'From our posts', 'dffl' ); ?>"

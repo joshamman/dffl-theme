@@ -406,6 +406,7 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
     if (e.target.closest('a,button') || !running) return;
     point(e); splash(mouse.x,mouse.y);
     const who=under();
+    if (who==='steve') dispatchEvent(new CustomEvent('dffl:tap',{detail:{x:e.clientX,y:e.clientY}}));
     if (who==='steve' && !steve.roll) steve.roll=1;
     else if (who==='turtle' && !turtle.roll) turtle.roll=1;
     else if (who==='shark') {gulp();shark.kick=1;for (let i=0;i<4;i++) splash(...toSea(...bend(1290+i*32,390+i*6)),5);}

@@ -31,6 +31,17 @@ for (const [name,o] of [['wide',{}],['phone',{viewport:{width:390,height:844},is
  const r=await p.evaluate(()=>{const r=document.querySelector('.ask-lit').getBoundingClientRect();return [r.top,r.bottom,innerHeight,dffl.steve?.where(),r.right,document.activeElement===document.querySelector('.ask-lit')]}); ok(r[0]>0&&r[0]<r[2],'the paragraph is in view '+name+' '+JSON.stringify(r))
  await axe(p,'lit '+name); await p.context().close()
 }
+for (const [name,o] of [['wide',{}],['phone',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}]]) {
+ const p=await open(o); await p.goto(base+'/?p=534'); await p.waitForFunction(()=>dffl.steve?.where()); await wait(2500)
+ ok(await p.locator('.steve-ask').isHidden(),'no button before a tap '+name)
+ await p.locator('.steve-play').evaluate(e=>e.click()); ok(await p.evaluate(()=>!!dffl.steve.state.trick),'a tap still starts a trick '+name); await wait(600); await shot(p,'ask-tap-'+name)
+ const r=await p.locator('.steve-ask').evaluate(e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom,innerWidth,innerHeight]}); ok(r[0]>=0&&r[1]>=0&&r[2]<=r[4]&&r[3]<=r[5],'the button fits '+name)
+ await p.evaluate(()=>{dffl.steve.state.trick='';dffl.steve.play('dash');document.querySelector('.steve-play').click()}); await wait(5500)
+ const gap=await p.evaluate(()=>{const r=document.querySelector('.steve-ask').getBoundingClientRect(),w=dffl.steve.where();return r.width?Math.hypot(r.left+r.width/2-w[0],r.top-w[1]):-1}); ok(gap>=0&&gap<260,'it catches up after a dash '+name+' '+Math.round(gap)); await shot(p,'ask-dash-'+name)
+ await axe(p,'button '+name); await p.locator('.steve-ask').click(); await wait(300); ok(await p.locator('#tide-search input[type=search]:focus').count()===1,'it opens the question box '+name)
+ await p.keyboard.press('Escape'); await p.goto(base+'/'); await wait(3500); await p.evaluate(()=>dispatchEvent(new CustomEvent('dffl:tap',{detail:{x:innerWidth*.6,y:400}}))); await wait(500); await shot(p,'ask-tap-home-'+name)
+ ok(await p.locator('.steve-ask').isVisible(),'also on the homepage '+name); await p.evaluate(()=>scrollTo(0,400)); await wait(300); ok(await p.locator('.steve-ask').isHidden(),'scrolling puts it away '+name); await p.context().close()
+}
 const ask=q=>p.evaluate(async([u,q])=>(await fetch(u+'/wp-json/dffl/v1/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})})).json(),[base,q])
 let r=await ask('my ears hurt when I descend'); ok(r.kind==='ask'&&r.by==='guard','ears stop before the model')
 fake({text:'{"ids":[],"kind":"none"}'}); r=await ask('what bcd should i buy <script>'); ok(r.kind==='none'&&r.by==='model','nothing found')

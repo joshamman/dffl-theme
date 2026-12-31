@@ -17,10 +17,17 @@
 .ask-note{margin:1rem 0 1.5rem;font-size:.85rem}
 .is-asked .ask-examples,.is-asked .ask~*{display:none}
 .is-asked .ask-note{margin-bottom:0}
+/* The button that pops up when Steve is tapped. */
+.steve-ask{position:fixed;z-index:995;min-height:var(--dffl-target);padding:.6rem 1.1rem;color:var(--dffl-abyss);background:var(--dffl-parchment);border:2px solid var(--dffl-abyss);border-radius:var(--dffl-radius);box-shadow:0 0 0 2px var(--dffl-parchment);font:800 1.25rem/1 var(--dffl-display);white-space:nowrap;cursor:pointer}
+.steve-ask:hover{background:var(--dffl-sunrise)}
+.steve-ask[hidden]{display:none}
+@media print{.steve-ask{display:none}}
 /* The lit paragraph. The shadow keeps it from moving the text around it. */
 .ask-lit{outline:none;box-shadow:0 0 0 .7rem #fff0c2;border-radius:1px}
 .ask-lit :is(a,strong,td,th){color:inherit!important;background:none!important}
 tr.ask-lit{box-shadow:none}
 @media(prefers-reduced-motion:no-preference){:root:not([data-paused=true]) .ask-lit{animation:ask-lit .7s cubic-bezier(.3,1.6,.5,1)}:root:not([data-paused=true]) .ask-hit{animation:ask-up .4s cubic-bezier(.3,1.5,.5,1) backwards}.ask-hit+.ask-hit{animation-delay:.07s!important}.ask-hit+.ask-hit+.ask-hit{animation-delay:.14s!important}}
+@media(prefers-reduced-motion:no-preference){.steve-ask{animation:ask-pop .5s cubic-bezier(.3,1.7,.5,1)}}
+@keyframes ask-pop{from{opacity:0;transform:scale(.6)}}
 @keyframes ask-lit{from{box-shadow:0 0 0 0 #e85d18}}
 @keyframes ask-up{from{opacity:0;transform:translateY(16px)}}

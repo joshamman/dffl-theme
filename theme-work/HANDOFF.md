@@ -64,6 +64,7 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 ## Ask Steve (released as 1.2.0 on Dec 31, 2026, after Josh's yes)
 
 - A question in the search box shows the paragraphs of our posts that answer it, and Steve swims to the one the visitor picks. `dffl/inc/ask.php` (paragraphs, word match, stop list, Cloudflare call, limits, REST route `dffl/v1/ask`), `dffl/inc/ask-settings.php` (Appearance, Ask Steve), `assets/js/ask.js`, `assets/css/ask.css`.
+- Tapping Steve plays a trick and shows a button that opens the question box (`ask.js`). On the homepage header `cover.js` sends the event `dffl:tap`.
 - The model is Gemma 4 on Cloudflare's free plan. It picks paragraph numbers and never writes to visitors. Keep it that way: made-up dive advice can hurt someone.
 - Off until the owner saves a key in WordPress. Never put a key or an account ID in this public repository.
 - `ask-check.mjs` checks it with a stand-in for Cloudflare. Not tested yet: Cloudflare's own reply, Safari and a real phone.
