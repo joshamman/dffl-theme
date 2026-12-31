@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,11 +42,15 @@ To roll back, reactivate the previous theme, review menu assignments and widgets
 
 == Credits ==
 
-DFFL Tides 1.3.0. Theme code under the GNU GPL v2 or later. See license.txt.
+DFFL Tides 1.3.1. Theme code under the GNU GPL v2 or later. See license.txt.
 Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 1.3.1 =
+* Steve can say how much weight Amy and Josh wore, with a reminder that the right weight is different for every diver.
+* Steve finds dives by what their pictures show.
 
 = 1.3.0 =
 * Ask Steve also searches the dive log, the sea life list and the captions of the photos. An answer opens the dive or the animal, and one tap shows the dive on the map.
