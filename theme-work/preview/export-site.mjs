@@ -1,6 +1,6 @@
 // Packs the running preview, every page that the front page links to, into one folder that works without WordPress.
 // Usage: TITLE="..." node preview/export-site.mjs http://127.0.0.1:8931 <folder>
-import {mkdirSync,writeFileSync,readdirSync,statSync,existsSync,cpSync,rmSync} from 'node:fs'
+import {readFileSync,mkdirSync,writeFileSync,readdirSync,statSync,existsSync,cpSync,rmSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {dirname} from 'node:path'
 const [,,home,out]=process.argv, theme=fileURLToPath(new URL('../../dffl/',import.meta.url)), base=home+'/wp-content/themes/dffl/', esc=s=>s.replaceAll('/','\\/')
@@ -17,7 +17,9 @@ for (const [path,raw] of pages) {
  if (path==='/') h=h.replace(/<title>.*?<\/title>/s,'<title>'+(process.env.TITLE||'DFFL preview')+'</title>\n<meta name="claude:search" content="'+(process.env.ABOUT||'A preview of the DFFL dive site.')+'">')
  writeFileSync(out+'/'+files.get(path),h); for (const m of h.matchAll(/(?:127\.0\.0\.1|wp-includes)[^"' ]*/g)) console.log('left over in',path,m[0])
 }
-for (const u of art) {const r=await fetch(u); if (r.ok) writeFileSync(out+'/art/'+u.split('?')[0].split('/').pop(),Buffer.from(await r.arrayBuffer())); else console.log('missing',u);}
+// OFFLINE="<site folder of the dive site>:<folder with other pictures>" keeps this away from dffl.com.
+const local=(process.env.OFFLINE||'').split(':').filter(Boolean), take=async u=>{if (!local.length||!/^https:\/\/(www\.)?dffl\.com/.test(u)) return fetch(u); const f=[local[0]+'/'+u.split('/dives/')[1],local[1]+'/'+u.split('/').pop()].find(existsSync); return {ok:!!f,arrayBuffer:()=>readFileSync(f)};};
+for (const u of art) {const r=await take(u); if (r.ok) writeFileSync(out+'/art/'+u.split('?')[0].split('/').pop(),Buffer.from(await r.arrayBuffer())); else console.log('missing',u);}
 const all=pages.size&&[...pages.values()].join(''), walk=d=>readdirSync(theme+d).flatMap(f=>statSync(theme+d+'/'+f).isDirectory()?walk(d+'/'+f):[d+'/'+f])
 let size=0,n=0; for (const f of walk('assets')) if (!/customizer|editor/.test(f)&&(/\.(json|js|css|woff2|webp|png|svg|jpg)$/.test(f))&&(!f.startsWith('assets/icons')||all.replaceAll('\\/','/').includes(f))) {mkdirSync(dirname(out+'/'+f),{recursive:true});cpSync(theme+f,out+'/'+f);size+=statSync(theme+f).size;n++;}
 console.log(files.size,'pages',n,'theme files',art.size,'pictures',Math.round(size/1024),'KB'); console.log([...files.values()].join('\n'))
