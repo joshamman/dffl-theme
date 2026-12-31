@@ -63,7 +63,7 @@ html:not(.js) .pile{height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-con
 /* Just the facts: the same words, no water. */
 .facts .flight{background:var(--dffl-bg);color:var(--dffl-text);padding:clamp(28px,5vw,60px) 5vw 0;--dffl-focus:var(--dffl-link)}.facts .stop{height:auto;background:none;max-width:46rem;margin:auto;padding:24px 0;border-bottom:1px solid var(--rule);filter:none}.facts .hold{position:static;height:auto;display:block;padding:0}.facts .say::before,.facts .tide-home-rest::before,.facts :is(#remote,#hold,#under,.fresh){display:none}.facts .stop .kick{color:var(--dffl-link)}.facts .say a:not(.go){color:var(--dffl-link)}.facts .say h2 a:not(.go),.facts .swim-title{color:inherit}.facts .say h2{font-size:1.9rem}.facts .go.quiet{background:var(--dffl-text);color:var(--dffl-bg)}.facts .after{min-height:0}
 @media(max-width:820px){
- .has-water .stop{height:170svh}.say::before{inset:-30% -100vw -60% -20%;background:linear-gradient(transparent,#041622d1 34%)}.say p{font-size:1.02rem}
+ .has-water .stop{height:170svh}.say::before{inset:-7rem -100vw -100vh -20%;background:linear-gradient(transparent,#041622d1 12rem)}.say p{font-size:1.02rem}
  .fresh{margin-top:14px;gap:10px;flex-direction:column;align-items:stretch}.fresh>div{grid-template-columns:1fr;gap:6px}.fresh a{min-height:48px}.fresh img{width:66px;height:48px}.fresh b{font-size:1.06rem}.first .hold{align-items:stretch}.fresh a:nth-child(3){display:none}
  .lab{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:12px;padding-bottom:56px}.lab .say{max-width:none}.lab .read-out{order:-1;padding:6px 12px}.read-out table{width:100%}.read-out :is(th,td){padding:2px 0}.read-out tr:nth-child(-n+4) td{font-size:1.25rem}.read-out td{font-size:.92rem;max-width:none}.read-out .duo :is(td,th[scope=col]){width:auto;padding-right:14px}.read-out .duo tr:nth-child(-n+5) td{font-size:1.1rem}.read-out .duo tr:first-child,.read-out .duo tr:nth-child(n+6),.read-out table:not(.duo) tr:nth-child(n+5){display:none}
  .lamps{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--pad));padding:0 var(--pad) 6px;scrollbar-width:none}.lamps button{flex:none}.halves{inset:14px 0 0}.halves b{font-size:1.25rem}
@@ -71,3 +71,5 @@ html:not(.js) .pile{height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-con
 @media(max-width:699px){.pile{height:620px}}
 @media(max-height:560px) and (min-width:700px){.fresh{display:none}}
 @media print{#swim-sea,.window:not(.lab),.profile,.pile-part,.lab .js-only,.flight{display:none!important}.lab{height:auto;min-height:0;background:none;color:#000}}
+.flight.on-whale{cursor:pointer}
+.hold{overflow:clip}.facts .hold{overflow:visible}

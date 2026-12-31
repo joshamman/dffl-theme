@@ -44,7 +44,7 @@ add_action( 'wp_enqueue_scripts', 'dffl_swim_assets', 20 );
 /** The water itself. It sits behind the page. */
 function dffl_swim_canvas() {
 	$words = array( strtoupper( dffl_setting( 'hero_line_1' ) ), strtoupper( dffl_setting( 'hero_line_2' ) ) );
-	printf( '<canvas id="swim-sea" aria-hidden="true" data-base="%s" data-lines="%s"></canvas>', esc_url( get_theme_file_uri( 'assets/images/reef/' ) ), esc_attr( wp_json_encode( $words ) ) );
+	printf( '<canvas id="swim-sea" aria-hidden="true" data-base="%s" data-models="%s" data-lines="%s"></canvas>', esc_url( get_theme_file_uri( 'assets/images/reef/' ) ), esc_url( get_theme_file_uri( 'assets/models/' ) ), esc_attr( wp_json_encode( $words ) ) );
 }
 
 /** The still photo behind a stop, for pages without scripts or 3D. */

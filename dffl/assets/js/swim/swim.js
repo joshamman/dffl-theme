@@ -17,7 +17,7 @@ if (route === 'home') {try {if (localStorage.getItem('dffl-facts') === 'yes') ro
 
 /* ---- The water ---- */
 let R = null; const flat = () => {root.classList.remove('has-water'); R = null;};
-if (root.dataset.motion !== 'off' && !new URLSearchParams(location.search).has('flat')) try {R = Reef(sea, SCENES, {small, base, fixed: window.FIXED, lost: flat});} catch (e) {console.info('The reef photos stand still here.', e.message);}
+if (root.dataset.motion !== 'off' && !new URLSearchParams(location.search).has('flat')) try {R = Reef(sea, SCENES, {small, base, models: sea.dataset.models, fixed: window.FIXED, lost: flat});} catch (e) {console.info('The reef photos stand still here.', e.message);}
 if (R) root.classList.add('has-water'); else flat();
 try {JSON.parse(sea.dataset.lines).forEach((t, i) => {if (t) SCENES[7847].words[i].t = t;});} catch {}
 const flight = $('.flight'), stops = $$('.stop'), ORDER = stops.map(s => s.dataset.photo), spots = $$('.window,.profile'); let tops = [];
@@ -63,7 +63,7 @@ function water(dt) {
     let best = null, area = 0; for (const w of spots) {const r = w.getBoundingClientRect(), a = min(innerHeight, r.bottom) - max(0, r.top); if (a > area) {area = a; best = w;}}
     covered = !best; if (!best) return;
     const n = best.classList.contains('profile') && PINS.photo || best.dataset.photo, r = best.getBoundingClientRect(); if (!R.loaded(n)) {R.load(n).then(R.wake); return;}
-    if (v.a !== n) {Object.assign(v, {a: n, b: null, t: 0, kind: 'fly'}); if (best.dataset.school && !best.done) {best.done = 1; R.school(+best.dataset.school, 1); setTimeout(() => find('school'), 2500);}}
+    if (v.a !== n) Object.assign(v, {a: n, b: null, t: 0, kind: 'fly'}); if (best.dataset.school && !best.done) {best.done = 1; R.school(+best.dataset.school, 1); setTimeout(() => find('school'), 2500);}
     v.push = clamp(-r.top / r.height, -.25, 1) * .42; v.trip = scrollY / innerHeight; near.dark = +(n === '7869'); if (n === best.dataset.photo && !best.matches('.profile')) enter(n); else {if (shown) leave(shown); shown = '';}
   }
 }
@@ -79,6 +79,8 @@ if (R) R.onframe((dt, time) => {
 addEventListener('scroll', () => {if (facts()) return; R?.run(true); R?.wake();}, {passive: true});
 const point = e => {if (!R) return; const x = e.clientX / innerWidth, y = (e.clientY - sea.offsetTop) / sea.offsetHeight, k = R.look; k.px = x; k.py = y; k.on = true; lamp.held = true; if (e.pointerType === 'mouse' && !still()) {k.tx = (x - .5) * 2; k.ty = -(y - .5) * 2;} clearTimeout(quiet); if (e.pointerType !== 'mouse') quiet = setTimeout(() => {k.on = false; lamp.held = false;}, 1600);};
 addEventListener('pointermove', point, {passive: true}); addEventListener('pointerdown', point, {passive: true}); document.addEventListener('pointerleave', () => {if (R) {R.look.on = false; R.look.tx = R.look.ty = 0;}});
+// Tap a whale and it does something.
+if (R && route === 'home') {const over = e => covered || facts() || e.target.closest?.('a,button,input,.say,.fresh,.steve,.tide-header') ? null : R.whaleAt(e.clientX / innerWidth, (e.clientY - sea.offsetTop) / sea.offsetHeight); addEventListener('click', e => {const g = over(e); if (g) R.trick(g);}); if (fine) addEventListener('pointermove', e => flight.classList.toggle('on-whale', !!over(e)), {passive: true});}
 if (!fine && R) {let g0 = null; addEventListener('deviceorientation', e => {if (!R || e.gamma == null || still()) return; g0 ??= [e.gamma, e.beta]; R.look.tx = clamp((e.gamma - g0[0]) / 22, -1, 1); R.look.ty = clamp((e.beta - g0[1]) / 26, -1, 1);});
   gsap.to(R.look, {tx: .5, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut', paused: still()});}
 

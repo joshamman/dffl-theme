@@ -25,13 +25,13 @@ in vec2 at; uniform sampler2D uDepth; uniform float uBack; out vec2 uv; out floa
 float depth(vec2 p){ p=abs(p); p=1.-abs(1.-p); p.y=clamp(p.y,.002,.998); return texture(uDepth,vec2(p.x,(p.y+uBack)/3.)).r; }
 void main(){ uv=at; vD=depth(at); float e1=depth(at+vec2(uCell.x,0.)),e2=depth(at-vec2(uCell.x,0.)),e3=depth(at+vec2(0.,uCell.y)),e4=depth(at-vec2(0.,uCell.y)); vE=max(max(max(e1,e2),max(e3,e4)),vD)-min(min(min(e1,e2),min(e3,e4)),vD); float z=zOf(vD)+uBack*.01; vP=vec3((at.x-.5)*1.5*z,(.5-at.y)*z,z); gl_Position=project(vP); vW=vP.z-uCam.z; }`, `
 in vec2 uv; in float vD; in vec3 vP; in float vW; in float vE; out vec4 o;
-uniform sampler2D uPhoto,uDepth,uMatte; uniform float uOcc; uniform float uBack,uTime,uFade,uLight,uBleach,uDark,uMurk,uSplit,uClip,uHaze; uniform vec3 uFog; uniform vec4 uBeam,uBeam2; uniform vec2 uRes; uniform float uGain;
+uniform sampler2D uPhoto,uDepth,uMatte; uniform float uOcc,uCut,uShade; uniform float uBack,uTime,uFade,uLight,uBleach,uDark,uMurk,uSplit,uClip,uHaze; uniform vec3 uFog; uniform vec4 uBeam,uBeam2; uniform vec2 uRes; uniform float uGain;
 float depth(vec2 p){ p=abs(p); p=1.-abs(1.-p); p.y=clamp(p.y,.002,.998); return texture(uDepth,vec2(p.x,(p.y+uBack)/3.)).r; }
 float caustic(vec2 p){ float t=uTime*.55; vec2 q=p; float c=0.; for(int i=0;i<3;i++){ q+=vec2(sin(q.y*1.7+t+float(i)*2.1),cos(q.x*1.6-t*.9+float(i)*1.3))*.55; c+=1./(1.+22.*abs(sin(q.x*1.35+q.y*.9))); } return c*.33; }
 void main(){
   float d=depth(uv);
   if(uBack<.5 && (uOcc<=0. || vD<uOcc) && (abs(d-vD)>.045 || (vE>.05 && abs(d-vD)>.012))) discard;
-  float occ=1.; if(uOcc>0.){ occ=texture(uMatte,uv).r; if(occ<.01) discard; }
+  float occ=1.; if(uOcc>0.){ occ=smoothstep(uCut,1.,texture(uMatte,uv).r); if(occ<.01) discard; }
   vec2 s=gl_FragCoord.xy/uRes; float line=0.;
   if(uClip>-1.){ float a=uRes.x/uRes.y, y=uClip+.018*sin(s.x*a*5.+uTime*1.7)+.009*sin(s.x*a*13.-uTime*2.6); if(s.y>y) discard; line=smoothstep(.022,.0,y-s.y)+.5*smoothstep(.16,.0,y-s.y); }
   vec3 c=texture(uPhoto,uv).rgb;
@@ -50,6 +50,7 @@ void main(){
     float mist=(core*.8+spill*1.6)*B.w*(.05+.95*smoothstep(.1,1.2,R))*uMurk; lit=lit*(1.-.45*uMurk*core*smoothstep(.1,1.2,R))+vec3(.40,.56,.44)*mist*.52+vec3(.008,.03,.022)*uMurk;
     c=mix(c,lit,uDark);
   }
+  if(uOcc>0.) c*=1.-uShade;
   c=mix(c,uFog,clamp(uHaze*smoothstep(1.5,7.2,vW),0.,1.));
   c+=line*vec3(.55,.8,.82);
   float fd=uFade+uBack*.3*smoothstep(-.2,.15,uFade); if(uBack<.5&&uOcc<=0.){ vec2 q=abs(uv); q=1.-abs(1.-q); q.y=clamp(q.y,.004,.996); occ=smoothstep(mix(.12,.35,smoothstep(-.19,.1,uFade)),mix(.6,.8,smoothstep(-.19,.1,uFade)),texture(uDepth,vec2(q.x,(q.y+2.)/3.)).r); }
@@ -66,6 +67,17 @@ in vec2 at; uniform vec4 uAt; uniform vec2 uSize; uniform float uTime,uDir,uTilt
 void main(){ float tail=pow(at.x,1.5); vec2 q=(at-.5)*uSize; float w=sin(at.x*3.2-uTime)*tail; q.x*=1.-.10*abs(w); q.y+=w*uSize.y*.05; float yaw=w*.55+sin(uTime*.31)*.12; float x=q.x*cos(yaw), z=q.x*sin(yaw)*.8; q.x=x*uDir; float c=cos(uTilt),s=sin(uTilt); q=vec2(q.x*c-q.y*s,q.x*s+q.y*c); vec3 P=vec3(uAt.xy*uAt.z+q,uAt.z+z); uv=vec2(at.x,1.-at.y); gl_Position=project(P); vW=P.z-uCam.z; }`, `
 in vec2 uv; in float vW; out vec4 o; uniform sampler2D uPhoto; uniform vec3 uFog; uniform float uAlpha,uGain;
 void main(){ vec4 c=texture(uPhoto,uv); c.rgb/=max(c.a,.001); c.rgb=mix(c.rgb*1.12,uFog,clamp((vW-1.)*.13,0.,.7)); o=vec4(c.rgb*uGain,c.a*uAlpha); }`);
+// The whales: real models, bent along the spine. A shark sweeps its tail side to side, a whale up and down.
+const giant = program(`
+in vec3 at; in vec3 nm; in vec2 uvs; uniform vec3 uAt; uniform mat3 uRot; uniform float uSize,uBeat,uUp,uTurnIn; out vec2 uv; out vec3 vN; out vec3 vP; out float vW;` + PROJ + `
+float wave(float s){ float e=.006+.075*pow(clamp((s+.2)/.7,0.,1.),2.); return e*sin(s*(uUp>.5?2.6:4.6)-uBeat)*(uUp>.5?.85:1.)+uTurnIn*s*s; }
+void main(){ vec3 p=at,n=nm; float s=p.x,k=(wave(s+.01)-wave(s-.01))*50.,c=1./sqrt(1.+k*k),q=k*c;
+  if(uUp>.5){ p=vec3(s-q*p.y,wave(s)+c*p.y,p.z); n=vec3(c*n.x-q*n.y,q*n.x+c*n.y,n.z); } else { p=vec3(s-q*p.z,p.y,wave(s)+c*p.z); n=vec3(c*n.x-q*n.z,n.y,q*n.x+c*n.z); }
+  vec3 P=vec3(uAt.xy*uAt.z,uAt.z)+uRot*p*uSize; uv=vec2(uvs.x,1.-uvs.y); vN=uRot*n; vP=P; gl_Position=project(P); vW=P.z-uCam.z; }`, `
+in vec2 uv; in vec3 vN; in vec3 vP; in float vW; out vec4 o; uniform sampler2D uPhoto; uniform vec3 uFog; uniform float uAlpha,uGain,uTime,uDim; uniform vec2 uRes;
+void main(){ vec3 n=normalize(vN), c=texture(uPhoto,uv).rgb; vec2 q=vP.xz*1.7+vP.y*.6; float t=uTime*.6,k=0.; for(int i=0;i<3;i++){ q+=vec2(sin(q.y*1.7+t+float(i)*2.1),cos(q.x*1.6-t*.9+float(i)*1.3))*.55; k+=1./(1.+22.*abs(sin(q.x*1.35+q.y*.9))); }
+  float up=clamp(n.y,0.,1.); c=c*(.50+.62*up+.16*clamp(-n.z,0.,1.))+c*k*.55*up; c*=mix(vec3(1.),uFog*1.5+.25,.45);
+  o=vec4(mix(c,uFog,uDim)*uGain,uAlpha); }`);
 const dust = program(`
 in vec4 at; uniform float uTime,uTravel,uBub,uDpr; uniform vec2 uView; uniform vec4 uBeam; uniform float uDark,uAsp; out float vA; out float vK;
 void main(){
@@ -110,6 +122,46 @@ function load(n) {
 const kinds = []; let schoolAsked = 0;
 const loadFish = () => schoolAsked ||= Promise.all(['tang2', 'tang3', 'tang2'].map(async (n, i) => {const m = await image(`${opt.base}c-${n}.webp`); kinds[i] = {tex: texture(m, 1), k: m.height / m.width};}));
 
+/* ---- The whales ---- */
+const whales = {};
+function loadGiant(k) {
+  return whales[k] ||= Promise.all([fetch(`${opt.models}${k}.json`).then(r => r.json()), image(`${opt.base}../${k}-3d.webp`)]).then(([j, img]) => {
+    const raw = (s, T) => new T(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    for (const [n, d, size, type] of [['at', raw(j.at, Int16Array), 3, gl.SHORT], ['nm', raw(j.nm, Int8Array), 3, gl.BYTE], ['uvs', raw(j.uv, Uint16Array), 2, gl.UNSIGNED_SHORT]]) {const l = gl.getAttribLocation(giant.p, n); buffer(d); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, size, type, true, 0, 0);}
+    buffer(raw(j.x, Uint16Array), gl.ELEMENT_ARRAY_BUFFER); gl.bindVertexArray(null);
+    whales[k].shape = {vao, n: j.n, tex: texture(img, 1)}; img.close?.(); wake();
+  }).catch(() => {});
+}
+// One pass across the photo, then a rest, then back the other way.
+function cruise(dt) {
+  for (const n of [view.a, view.b]) {
+    const g = scenes[n]?.giant; if (!g) continue; if (!whales[g.k]?.shape) {if (store[n]) loadGiant(g.k); continue;}
+    const tall = W / H < 1, edge = .5 * 2 / frameFor(scenes[n]).view[0] + long(g) / g.z * .62;
+    if (g.x == null) {g.dir = g.first || 1; g.x = -g.dir * edge * (tall ? .9 : .82); g.beat = 0; g.go = 1; g.rest = 0; g.roll = 0; g.tilt = 0; g.show = 0;}
+    if (g.rest > 0) {g.rest -= dt; if (g.rest <= 0) {g.dir *= -1; g.x = -g.dir * edge; g.pass = (g.pass || 0) + 1;} continue;}
+    g.trick = max(0, (g.trick || 0) - dt / g.trickTime); g.go += ((g.trick ? 1.9 : 1) - g.go) * dt * 1.5; g.show = min(1, g.show + dt * .7);
+    g.x += g.dir * g.speed * g.go * dt; g.beat += dt * g.quick * (.55 + .45 * g.go); if (g.x * g.dir > edge) g.rest = g.wait || 9;
+  }
+}
+const mul = (a, b) => {const o = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) o.push(a[r] * b[c * 3] + a[r + 3] * b[c * 3 + 1] + a[r + 6] * b[c * 3 + 2]); return o;};
+// Things in front of a whale turn dark against it.
+const long = g => W / H < 1 ? g.size * .62 : g.size;
+const shade = g => !g?.cut || g.x == null || g.rest > 0 || still || !whales[g.k]?.shape ? 0 : .72 * ease(clamp((long(g) / g.z * .62 - abs(g.x)) / .22)) * g.show;
+function drawGiant(s, cz, fade) {
+  const g = s.giant, m = g && whales[g.k]?.shape; if (!m || g.x == null || g.rest > 0 || still) return;
+  const u = giant.u, e = ease(1 - g.trick), up = g.k === 'sperm', bob = sin(time * .35), yaw = (g.dir > 0 ? PI : 0) + g.dir * (g.lean + .10 * sin(time * .21)), roll = .10 * sin(time * .27) + (g.trick && !up ? e * PI * 2 : 0), pitch = g.dir * (.05 * sin(time * .33) + (g.trick && up ? sin(e * PI * 2) * .42 : 0)), d = (1 / g.z - .14) / .5;
+  const Y = [cos(yaw), 0, -sin(yaw), 0, 1, 0, sin(yaw), 0, cos(yaw)], Z = [cos(pitch), sin(pitch), 0, -sin(pitch), cos(pitch), 0, 0, 0, 1], X = [1, 0, 0, 0, cos(roll), sin(roll), 0, -sin(roll), cos(roll)], F = [1, 0, 0, 0, 1, 0, 0, 0, -1];
+  gl.useProgram(giant.p); base(giant, s, cz); gl.uniformMatrix3fv(u.uRot, false, mul(Z, mul(F, mul(Y, X)))); gl.uniform3f(u.uAt, g.x, (W / H < 1 ? g.yTall ?? g.y : g.y) + bob * .012 + (g.trick && up ? sin(e * PI * 2) * -.05 : 0), g.z);
+  gl.uniform1f(u.uSize, long(g)); gl.uniform1f(u.uBeat, g.beat); gl.uniform1f(u.uUp, up ? 1 : 0); gl.uniform1f(u.uTurnIn, .05 * sin(time * .21)); gl.uniform3fv(u.uFog, s.fog); gl.uniform1f(u.uDim, g.dim); gl.uniform1f(u.uGain, fx.gain); gl.uniform1f(u.uTime, time); gl.uniform2f(u.uRes, W, H); gl.uniform1i(u.uPhoto, 0);
+  const t = clamp((d + .001 - fade + .13) / .26), a = t * t * (3 - 2 * t) * g.show; if (a < .01) return; gl.uniform1f(u.uAlpha, a);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.tex); gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0);
+}
+// Is the pointer on a whale? x and y are shares of the screen.
+function whaleAt(x, y) {
+  const s = scenes[view.t > .5 && view.b ? view.b : view.a], g = s?.giant; if (!g || g.x == null || g.rest > 0 || still || !whales[g.k]?.shape) return null;
+  const f = frameFor(s), mx = (x * 2 - 1) / f.view[0] - f.shift[0], my = (1 - y * 2) / f.view[1] - f.shift[1], L = long(g) / g.z; return abs(mx - g.x) < L * .46 && abs(my - (W / H < 1 ? g.yTall ?? g.y : g.y)) < L * .11 ? g : null;
+}
+
 /* ---- Words that float inside a photo ---- */
 const atlas = document.createElement('canvas'), ink = atlas.getContext('2d'), written = {};
 function write(text) {
@@ -140,9 +192,10 @@ function scene(n, cz, fade, clip) {
   gl.bindVertexArray(sheet.vao); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, q.depth); gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, q.back); gl.uniform1f(u.uBack, 1); gl.drawElements(gl.TRIANGLES, sheet.n, gl.UNSIGNED_INT, 0);
   gl.bindTexture(gl.TEXTURE_2D, q.photo); gl.uniform1f(u.uBack, 0); gl.drawElements(gl.TRIANGLES, sheet.n, gl.UNSIGNED_INT, 0);
+  if (s.giant) {gl.clear(gl.DEPTH_BUFFER_BIT); drawGiant(s, cz, fade); gl.clear(gl.DEPTH_BUFFER_BIT);}
   if (s.words && fx.words && s.words.some(w => (w.show ?? 1) > .01)) {
     gl.disable(gl.DEPTH_TEST); words(s, cz, clip); gl.enable(gl.DEPTH_TEST);
-    gl.useProgram(photo.p); gl.bindVertexArray(sheet.vao); gl.bindTexture(gl.TEXTURE_2D, q.photo); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, q.matte); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(u.uMatte, 2); gl.uniform1f(u.uOcc, s.words[0].d ?? .2); gl.drawElements(gl.TRIANGLES, sheet.n, gl.UNSIGNED_INT, 0); gl.uniform1f(u.uOcc, 0);
+    gl.useProgram(photo.p); gl.bindVertexArray(sheet.vao); gl.bindTexture(gl.TEXTURE_2D, q.photo); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, q.matte); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(u.uMatte, 2); gl.uniform1f(u.uOcc, s.words[0].d ?? .2); gl.uniform1f(u.uCut, s.giant?.cut || 0); gl.uniform1f(u.uShade, shade(s.giant)); gl.drawElements(gl.TRIANGLES, sheet.n, gl.UNSIGNED_INT, 0); gl.uniform1f(u.uOcc, 0);
   }
   return true;
 }
@@ -201,14 +254,14 @@ function draw() {
 let hook = () => {};
 function tick(now) {
   frame = 0; if (!on) return; const raw = now - last, dt = min(.05, raw / 1000); last = now; if (!still) time += dt;
-  look.x += (look.tx - look.x) * min(1, dt * 3.2); look.y += (look.ty - look.y) * min(1, dt * 3.2); hook(dt, time); if (!still) {nudge(dt); swim(dt);} travel = view.trip || 0; draw(); dirty = false;
+  look.x += (look.tx - look.x) * min(1, dt * 3.2); look.y += (look.ty - look.y) * min(1, dt * 3.2); hook(dt, time); if (!still) {nudge(dt); swim(dt); cruise(dt);} travel = view.trip || 0; draw(); dirty = false;
   if (raw < 300) {slow += raw; if (++count === 50) {const ms = slow / 50; if (!opt.fixed && ms > 30 && scale > .5) {scale = max(.5, scale * .8); fit();} slow = count = 0;}}
   if (!still || abs(look.tx - look.x) > .001) frame = requestAnimationFrame(tick);
 }
 function wake() {if (on && !frame) {last = performance.now(); frame = requestAnimationFrame(tick);}}
 new ResizeObserver(fit).observe(canvas);
 canvas.addEventListener('webglcontextlost', e => {e.preventDefault(); on = false; opt.lost?.();});
-return {view, look, fx, load, loadFish, wake, write, scenes, onframe: f => hook = f, letters: t => write(t).letters, loaded: n => !!store[n],
+return {view, look, fx, load, whaleAt, whales, trick(g) {if (!g.trick) g.trick = 1;}, loadFish, wake, write, scenes, onframe: f => hook = f, letters: t => write(t).letters, loaded: n => !!store[n],
   pause(v) {still = v; if (v) {school.length = 0; look.tx = look.ty = 0;} wake();}, run(v) {if (on === v) return; on = v; v ? wake() : cancelAnimationFrame(frame); if (!v) frame = 0;}, get size() {return [W, H];},
   school(n, dir = 1, y = 0) {if (still) return; loadFish(); for (let i = 0; i < n; i++) {const z = 1.5 + random() * random() * 3.2; school.push({x: -dir * (1.0 + random() * .9) , y: y + (random() - .5) * .62, z, dir, speed: .16 + random() * .12, go: 1.3, vy: 0, size: .30 + random() * .16, kind: Math.floor(random() * 3), beat: random() * 9, quick: .8 + random() * .5, s: random() * 9, age: 0});} wake();}};
 };

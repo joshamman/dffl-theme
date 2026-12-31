@@ -19,6 +19,7 @@ try {
  for (let width of [1440,390,320,760,768,900,1024,1280,1600,1920,2560]){
   const p=await b.newPage({viewport:{width,height:width===320?640:900}})
   await serveLog(p); p.setDefaultTimeout(4800)
+  await p.addInitScript(()=>{if(!localStorage.getItem('dffl-skin'))localStorage.setItem('dffl-skin','light')})
   p.on('pageerror',e=>issues.push([width,e.message]))
   p.on('response',r=>{if(r.status()>=400)issues.push([width,r.status(),r.url().slice(-100)])})
   const logRequests=[];p.on('response',r=>{if(r.url().endsWith('/dives.json') && r.ok())logRequests.push(true)})

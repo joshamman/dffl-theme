@@ -7,9 +7,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)), shot=(p,n)=>out?p.screenshot({p
 const state=p=>p.evaluate(()=>[document.documentElement.dataset.steve,dffl.steve?.where(),document.querySelector('.steve')?.hidden])
 const open=async(o={})=>{const c=await b.newContext({viewport:{width:1440,height:900},...o}),p=await c.newPage();if(process.env.CLIPS)await p.route('**/dives/v/*',r=>r.fulfill({path:process.env.CLIPS+'/'+r.request().url().split('/').pop()}));p.on('pageerror',e=>bad.push(e.message));return p}
 let p=await open(); await p.goto(base+'/'); await wait(2500)
-const soft=!!process.env.SOFT;ok(soft||(await state(p))[0]==='cover','cover holds Steve at the top')
+const soft=!!process.env.SOFT;ok(soft||(await state(p))[0]==='page','Steve swims on the front page')
 await p.mouse.move(700,500); await p.mouse.wheel(0,900); await wait(1800); let s=await state(p); ok(s[0]==='page'&&s[1],'he swims out into the page'); await shot(p,'c1')
-await p.mouse.wheel(0,-900); await wait(4500); s=await state(p); ok(soft||s[0]==='cover','he goes home to the cover'); await shot(p,'c2')
+await p.mouse.wheel(0,-900); await wait(4500); s=await state(p); ok(soft||s[0]==='page','he is still there back at the top'); await shot(p,'c2')
 await p.mouse.wheel(0,900); await wait(1500)
 const card=p.locator('.tide-card a').first(); const pre=await state(p); await card.click(); await p.waitForLoadState('load'); await wait(250); await shot(p,'c3'); for (let i=0;i<40&&(await state(p).catch(()=>[]))[0]!=='page';i++) await wait(250); await wait(800); s=await state(p); ok(s[0]==='page','he is on the article too')
 await p.locator('.steve-play').evaluate(e=>e.click()); ok(await p.evaluate(()=>!!dffl.steve.state.trick),'a tap starts a trick'); await wait(500); await shot(p,'c4')
