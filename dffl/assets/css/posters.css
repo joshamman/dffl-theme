@@ -88,3 +88,4 @@
 @media print{.poster{height:auto;background:none}.poster .dffl-story-art,.poster .rays,.poster .sun,.banner .rays,.banner .sun,.tide-found,.find{display:none!important}.poster .slab{position:static;transform:none}.slab span,.banner h1>span{background:none;color:#000}}
 /* No word alone on a last line */
 .tide-shop p,.comment-form-cookies-consent label,.dffl-contents a,.dffl-contents a span,h2.headline.has-flag,.tide-card-copy :is(h2,h3){text-wrap:balance}
+@media(max-width:340px){.tide-feed .tide-card-copy :is(h2,h3),.picks .tide-card-copy :is(h2,h3){font-size:1.3rem}}

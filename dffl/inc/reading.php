@@ -404,3 +404,11 @@ function dffl_reading_related() {
 		wp_reset_postdata();
 	endif;
 }
+
+/** The last two words of the comment form's checkbox stay together. */
+add_filter( 'comment_form_default_fields', static function ( $fields ) {
+	if ( isset( $fields['cookies'] ) ) {
+		$fields['cookies'] = preg_replace( '/ (\S+)<\/label>/u', "\u{00a0}$1</label>", $fields['cookies'] );
+	}
+	return $fields;
+} );

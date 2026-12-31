@@ -25,7 +25,7 @@
 			<?php echo dffl_flag( 'is-big' ); // phpcs:ignore ?>
 			<div>
 				<h2 id="shop-title"><?php esc_html_e( 'Support your local dive shop.', 'dffl' ); ?></h2>
-				<p><?php esc_html_e( 'This is ours. We love them. American Dive Zone is in Grand Rapids, Michigan. Say hi to Michael, Rachael and Brooklyn, the shop dog.', 'dffl' ); ?></p>
+				<p><?php esc_html_e( 'This is ours. We love them. American Dive Zone is in Grand Rapids, Michigan. Say hi to Michael, Rachael and Brooklyn, the shop dog.', 'dffl' ); ?></p>
 			</div>
 			<a class="dive-link" href="https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop" target="_blank" rel="noopener"><?php esc_html_e( 'Visit American Dive Zone', 'dffl' ); echo dffl_icon( 'external-link' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'dffl' ); ?></span></a>
 		</section>

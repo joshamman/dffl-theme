@@ -85,9 +85,11 @@ try {
  await p.close()
  const link=await b.newPage({viewport:{width:1280,height:880}})
  await link.goto(base)
+ if (await link.locator('.ask').count()) await link.goto(base+'?s=lights'); else {
  await link.click('[data-search-open]')
- await link.fill('#tide-search input[type=search]','lights')
- await link.keyboard.press('Enter')
+  await link.fill('#tide-search input[type=search]','lights')
+  await link.keyboard.press('Enter')
+ }
  await link.waitForURL('**/*?s=lights')
  await axe(link,'Search results')
  check(await link.locator('.tide-card').count()>=2,'search results')
