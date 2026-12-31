@@ -36,6 +36,9 @@ if ( $cover && is_active_sidebar( 'home-before' ) ) {
 			?></span></h1>
 		<?php
 		$about = is_archive() ? get_the_archive_description() : '';
+		if ( 0 === strcasecmp( trim( wp_strip_all_tags( $about ) ), single_term_title( '', false ) ?: '' ) ) {
+			$about = ''; // A description that only repeats the name.
+		}
 		if ( ! $about && ( is_category( 'gear' ) || dffl_is_gear_listing() ) ) {
 			$about = __( 'What we bought, what we looked at, and what it costs.', 'dffl' );
 		} elseif ( ! $about && is_category( 'trip-stories' ) ) {
