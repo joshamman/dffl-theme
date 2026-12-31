@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,11 +42,14 @@ To roll back, reactivate the previous theme, review menu assignments and widgets
 
 == Credits ==
 
-DFFL Tides 1.1.0. Theme code under the GNU GPL v2 or later. See license.txt.
+DFFL Tides 1.2.0. Theme code under the GNU GPL v2 or later. See license.txt.
 Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 1.2.0 =
+Ask Steve: type a question in the search box, and Steve swims to the paragraph in your posts that answers it. It stays off, and the search box stays as it was, until you add a Cloudflare key under Appearance, Ask Steve. You can try it alone before visitors see it.
 
 = 1.1.0 =
 Steve now swims along on every page, does tricks when tapped, and leaves when he is sent away. New About page for the address /about/, with every logged dive, moving photos and the story behind them. A living reef and a dive flag above a fuller footer that starts with the local dive shop. Article pictures move, trips play a short clip under the pointer, and the lighting guides have a dark reef to try the lights in. Smooth moves between pages. Everything stands still for visitors who turn motion off.
