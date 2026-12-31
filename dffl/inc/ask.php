@@ -215,7 +215,7 @@ You find things in the posts and the dive log of DFFL, a scuba blog by Amy and J
 
 Reply with one line of JSON and nothing else: {"ids":[...],"kind":"..."}
 - ids: up to 3 passage numbers, best first. Pick a passage only if it answers the question by itself. If it is only on the same subject, leave it out. Prefer a recommendation or an explanation over a bare table row when both answer.
-- Passages marked DIVE or ANIMAL are records of dives that Amy and Josh made and animals they met. Pick them when the visitor asks what happened, where, when, or what they saw. For "where did you see" an animal, pick the DIVE whose title or pictures name it first. They are all in the past, so they don't answer a question about a coming trip. They are never advice: don't pick them for a question about what the visitor should do.
+- Passages marked DIVE or ANIMAL are records of dives that Amy and Josh made and animals they met. Pick them when the visitor asks what happened, where, when, what they saw or how much weight they wore. What the pictures show counts as an answer. For "where did you see" an animal, pick the DIVE whose title or pictures name it first. They are all in the past, so they don't answer a question about a coming trip. They are never advice: don't pick them for a question about what the visitor should do.
 - kind is "found" when you picked at least one.
 - kind is "ask" with ids [] when the passages don't answer it and a wrong answer could hurt a diver: health, medicine, ears, depth and time limits, gas, flying after diving, how much weight a person needs, emergencies, or technique.
 - kind is "none" with ids [] when the passages don't answer it and it is anything else.
@@ -237,7 +237,7 @@ function dffl_ask_model( $question, $list, $numbers ) {
 	foreach ( $numbers as $n ) {
 		$item    = $list[ $n ];
 		$lines[] = isset( $item['go'] )
-			? $n . ( $item['map'] ? ' DIVE [' : ' ANIMAL [' ) . $item['title'] . '] ' . $item['full']
+			? $n . ( 0 === strpos( $item['go'], '#wild/' ) ? ' ANIMAL [' : ' DIVE [' ) . $item['title'] . '] ' . $item['full']
 			: $n . ' [' . $item['title'] . '] ' . ( $item['heading'] ? '(' . $item['heading'] . ') ' : '' ) . $item['text'];
 	}
 	$response = wp_remote_post(
@@ -275,7 +275,14 @@ function dffl_ask_model( $question, $list, $numbers ) {
 		return new WP_Error( 'dffl_ask_reply', __( 'The model gave no answer that the site can read.', 'dffl' ) );
 	}
 	// Only numbers that were on the list count.
-	$ids = array_slice( array_values( array_unique( array_intersect( array_filter( $pick['ids'], 'is_int' ), $numbers ) ) ), 0, 3 );
+	$ids = array_values( array_unique( array_intersect( array_filter( $pick['ids'], 'is_int' ), $numbers ) ) );
+	// The model lists the dives in order, so the summary of our weights can land last. It goes first.
+	foreach ( $ids as $n ) {
+		if ( '#log' === ( $list[ $n ]['go'] ?? '' ) ) {
+			$ids = array_unique( array_merge( array( $n ), $ids ) );
+		}
+	}
+	$ids = array_slice( array_values( $ids ), 0, 3 );
 	return array(
 		'ids'    => $ids,
 		'kind'   => $ids ? 'found' : ( 'ask' === ( $pick['kind'] ?? '' ) ? 'ask' : 'none' ),
@@ -327,6 +334,13 @@ function dffl_ask_answer( $question ) {
 	$list  = array_merge( $posts, $dives );
 	list( $scores, $known )           = dffl_ask_rank( $question, $posts );
 	list( $dive_scores, $dive_known ) = dffl_ask_rank( $question, $dives, dffl_ask_same_dives() );
+	// "Where did you see a turtle?" wants the dive, not the turtle's own page.
+	if ( preg_match( '~\b(where|when|which dive|what dive)\b~iu', $question ) ) {
+		foreach ( $dive_scores as $n => $score ) {
+			$dive_scores[ $n ] = $score * ( 0 === strpos( $dives[ $n ]['go'], '#wild/' ) ? 0.7 : 1 );
+		}
+		arsort( $dive_scores );
+	}
 	// What the model gets to read: 16 passages, or fewer when dives may fit: they are longer.
 	$short = array_slice( array_keys( $scores ), 0, ! $dive_scores ? 16 : ( $trip ? 6 : 12 ) );
 	foreach ( array_slice( array_keys( $dive_scores ), 0, $trip ? 7 : 3 ) as $n ) {

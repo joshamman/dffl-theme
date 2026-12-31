@@ -121,7 +121,7 @@ function dffl_ask_page() {
 			$dives = dffl_ask_dives();
 			$maps  = count( array_filter( array_column( $dives, 'map' ) ) );
 			/* translators: 1: paragraphs, 2: dives, 3: animals. */
-			echo esc_html( sprintf( __( 'Steve can search %1$d paragraphs from your posts, %2$d dives and %3$d animals. New dives on the dive site join within a day.', 'dffl' ), count( dffl_ask_passages()['list'] ), $maps, count( $dives ) - $maps ) );
+			echo esc_html( sprintf( __( 'Steve can search %1$d paragraphs from your posts, %2$d dives and %3$d animals. New dives on the dive site join within a day.', 'dffl' ), count( dffl_ask_passages()['list'] ), $maps, count( preg_grep( '~^#wild/~', array_column( $dives, 'go' ) ) ) ) );
 		?></p>
 		<?php if ( is_array( $error ) ) : ?>
 			<p><?php

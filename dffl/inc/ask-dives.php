@@ -13,8 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Josh's and Amy's own notes that the dive site doesn't show, by dive.
- * Their words, with typing slips fixed. Left out: remarks about other divers and shops, and
- * amounts of weight. A "josh" note in dives.json wins over the one here.
+ * Their words, with typing slips fixed. Left out: remarks about other divers and shops. A "josh" note in dives.json wins over the one here.
  */
 function dffl_ask_notes() {
 	return array(
@@ -31,7 +30,7 @@ function dffl_ask_notes() {
 			'33' => 'Starfish on our Seavis tour. Saw a baby!',
 			'34' => 'Great visibility. Nice and smooth. No mask issues. Lots of squirrelfish with “hats”.',
 			'37' => 'A weight fell on my foot between dives. Tried to kick and the fin hit exactly where the weight did. Went down and right back up.',
-			'38' => 'Terrible. No vis, under weighted, new gear, not fun.',
+			'38' => 'Terrible. No vis, under weighted, new gear, not fun. Second attempt with 5 lb more. Still no joy.',
 			'40' => 'First dry suit dive! And first accidental ascent of the day.',
 			'43' => 'Deep training dive. Dry suit. Second accidental ascent popped my left ear pretty badly.',
 			'44' => 'Attempt at buoyancy dive. Left ear super painful. Aborted.',
@@ -44,6 +43,8 @@ function dffl_ask_notes() {
 			'58' => 'Saw a spotted moray eel, crabs, squid, peacock flounder, all the other usual suspects: squirrel, puffer, grunts, sergeant major. Need a lighter light.',
 			'59' => 'Fireworms, lots of fish under things, huge sponge, so much life.',
 			'63' => 'Dry suit training. 3 piece thermal was chilly at 60.',
+			'70' => 'Dry suit with snow suit. Under weighted at 20 lb.',
+			'72' => 'Had to add 8 lb in pockets.',
 		),
 		'amy'  => array(
 			'1'    => 'Diving for turkeys attached to bottles, used compass for direction. Won dive computer!',
@@ -55,6 +56,48 @@ function dffl_ask_notes() {
 			'amy2' => 'Wreck and navigation dives, all in one. I passed!!',
 			'amy5' => 'Mostly just testing new equipment.',
 		),
+	);
+}
+
+/** The weight we wore, in pounds, where a log or a paper book has it. A blank stays a blank: never guess. */
+function dffl_ask_pounds() {
+	return array(
+		'18' => 'Amy 10',
+		'20' => 'Amy 12',
+		'23' => 'Josh 12, Amy 12',
+		'24' => 'Josh 14, Amy 12',
+		'25' => 'Josh 12, Amy 12',
+		'26' => 'Josh 12, Amy 12',
+		'27' => 'Amy 12',
+		'28' => 'Amy 12',
+		'29' => 'Josh 12, Amy 12',
+		'30' => 'Josh 12, Amy 12',
+		'34' => 'Amy 12',
+		'35' => 'Amy 12',
+		'36' => 'Josh 12, Amy 12',
+		'37' => 'Amy 12',
+		'38' => 'Josh 16 and 21',
+		'40' => 'Josh 22, Amy 18',
+		'43' => 'Josh 20, Amy 18',
+		'44' => 'Josh 20, Amy 18',
+		'46' => 'Josh 26',
+		'47' => 'Josh 24',
+		'48' => 'Amy 24 (18 in Amy’s book)',
+		'50' => 'Josh 12, Amy 12',
+		'51' => 'Josh 12, Amy 14',
+		'52' => 'Amy 12',
+		'53' => 'Amy 12',
+		'55' => 'Amy 12',
+		'56' => 'Amy 12',
+		'57' => 'Amy 12',
+		'58' => 'Josh 12',
+		'59' => 'Josh 12',
+		'63' => 'Josh 20',
+		'68' => 'Josh 20',
+		'70' => 'Josh 20',
+		'amy' => 'Amy 12',
+		'amy2' => 'Amy 18',
+		'amy5' => 'Amy 18',
 	);
 }
 
@@ -95,6 +138,8 @@ function dffl_ask_dives() {
 function dffl_ask_dive_list( $dives, $animals ) {
 	$places = array( 'roatan' => 'Roatán, Honduras', 'bayahibe' => 'Bayahibe, Dominican Republic', 'dominica' => 'Dominica', 'lakes' => 'Michigan and Ohio' );
 	$notes  = dffl_ask_notes();
+	$pounds = dffl_ask_pounds();
+	$differ = 'The right weight is different for every diver, so check your own.';
 	$met    = array();
 	$clips  = array();
 	foreach ( $animals as $animal ) {
@@ -155,12 +200,25 @@ function dffl_ask_dive_list( $dives, $animals ) {
 				'fact'  => implode( ' ', $records ) . ( $records && $water ? ' ' : '' ) . ( $water ? implode( ', ', $water ) . '.' : '' ),
 				'josh'  => $jo ? 'Josh’s log: ' . $jo : '',
 				'amy'   => $amy ? 'Amy’s log: ' . $amy : '',
+				'lb'    => isset( $pounds[ $id ] ) ? 'Weight in pounds: ' . $pounds[ $id ] . '. ' . $differ : '',
 			) ),
 			'met'   => $met[ $id ] ?? array(),
 			'pics'  => $pic,
 			'extra' => ( $places[ $dive['reg'] ?? '' ] ?? '' ) . ( empty( $dive['night'] ) ? '' : ' night dive' ) . ( 'snorkel' === ( $dive['kind'] ?? '' ) ? ' snorkel, not a scuba dive' : '' ) . ( 'amy' === ( $dive['kind'] ?? '' ) ? ' Amy without Josh' : '' ),
 			'go'    => '#dive/' . $id,
 			'map'   => isset( $places[ $dive['reg'] ?? '' ] ) ? '#map/' . $dive['reg'] . '/' . $id : '',
+		) );
+	}
+	if ( $list ) {
+		$list[] = dffl_ask_dive_item( array(
+			'title' => 'The weight we wear',
+			'where' => 'From our dive logs',
+			'parts' => array( 'line' => 'In the Caribbean, 12 to 14 pounds each. In dry suits in fresh water, Josh wore 20 to 22 pounds and Amy wore 18. ' . $differ ),
+			'met'   => array(),
+			'pics'  => array(),
+			'extra' => 'How much weight, lead, lb',
+			'go'    => '#log',
+			'map'   => '',
 		) );
 	}
 	foreach ( $animals as $animal ) {
@@ -196,6 +254,7 @@ function dffl_ask_dive_item( $item ) {
 /** Words visitors use, and the words the dive log uses. */
 function dffl_ask_same_dives() {
 	return array(
+		'pound' => 'weight', 'lb' => 'weight', 'lead' => 'weight',
 		'run' => 'ran', 'swap' => 'traded', 'trade' => 'traded', 'switch' => 'traded', 'deep' => 'deepest', 'cold' => 'coldest', 'long' => 'longest', 'recent' => 'latest', 'newest' => 'latest', 'last' => 'latest last',
 		'eel' => 'moray eel', 'ray' => 'stingray skates', 'puffer' => 'pufferfish porcupinefish puffer', 'pufferfish' => 'porcupinefish puffer', 'starfish' => 'star starfish', 'jellyfish' => 'jellyfish',
 		'ship' => 'wreck shipwreck', 'shipwreck' => 'wreck', 'boat' => 'boat', 'bad' => 'worst terrible', 'worst' => 'worst terrible', 'favorite' => 'best favorite', 'best' => 'best amazing', 'sick' => 'puked', 'vomit' => 'puked', 'threw' => 'puked',
@@ -214,7 +273,7 @@ function dffl_ask_advice( $question ) {
 
 /** True when the question sounds like one about a dive we made or an animal we met. */
 function dffl_ask_trip( $question ) {
-	return (bool) preg_match( '~\b(dives?|dived|dove|diving|snorkel\w*|see|saw|seen|spot(ted)?|meet|met|found|happen\w*|trips?|deepest|coldest|longest|when|where|map|josh|amy|photos?|pictures?|video of)\b~iu', $question );
+	return (bool) preg_match( '~\b(dives?|dived|dove|diving|snorkel\w*|see|saw|seen|spot(ted)?|meet|met|found|happen\w*|trips?|deepest|coldest|longest|when|where|map|josh|amy|photos?|pictures?|video of|weights?|pounds|lbs?|lead)\b~iu', $question );
 }
 
 /** One dive or animal as a result: the parts of its story that hold the question's words. */
