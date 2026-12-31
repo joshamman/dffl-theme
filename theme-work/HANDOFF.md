@@ -80,3 +80,11 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - A copy of the whole site that opens without WordPress: `node preview/export-site.mjs <address> <folder>`.
 - Dark is the default (Appearance, Customize, DFFL Tides, Header & navigation). A saved setting wins over the default.
 - Masters of the Deep has a stand-in poster. Not tried on a real phone.
+
+## Ads and speed (2.1.0)
+
+- `dffl/inc/ads.php`: four places (`front`, `list`, `article`, `log`), set under Appearance → Ads, saved in the option `dffl_ads`. `dffl_the_ad( place )` prints one, or nothing. The printable log at /log/ is not part of the theme: it reads `/wp-json/dffl/v1/ad`, which is `{}` while the place is empty.
+- `node ads-check.mjs <filled> <empty>` checks them. `ADS=1 node preview/start.mjs` starts a preview with made-up ads.
+- `dffl/inc/speed.php`: first photo asked for early, WebP copies of PNG posters (made in the background after the first visit), the old dry suit address.
+- The footer links to `/dives/places/…`. Those pages come from the dive site and must be uploaded before a theme that links to them is released.
+- `node --import ./offline.mjs <check>.mjs <address>` keeps a check away from dffl.com. The host blocks an address that opens many pages in a row, so do not run checks against the live site.

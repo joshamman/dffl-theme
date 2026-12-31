@@ -16,7 +16,7 @@ const swapText = b => {b.dataset.off ??= b.textContent; const on = b.getAttribut
 if (route === 'home') {try {if (localStorage.getItem('dffl-facts') === 'yes') root.classList.add('facts');} catch {}}
 
 /* ---- The water ---- */
-let R = null; const flat = () => {root.classList.remove('has-water'); R = null;};
+let R = null; const flat = () => {root.classList.remove('has-water'); root.classList.add('no-water'); R = null;};
 if (root.dataset.motion !== 'off' && !new URLSearchParams(location.search).has('flat')) try {R = Reef(sea, SCENES, {small, base, models: sea.dataset.models, fixed: window.FIXED, lost: flat});} catch (e) {console.info('The reef photos stand still here.', e.message);}
 if (R) root.classList.add('has-water'); else flat();
 try {JSON.parse(sea.dataset.lines).forEach((t, i) => {if (t) SCENES[7847].words[i].t = t;});} catch {}
@@ -35,7 +35,7 @@ async function count() {
 if (R) document.fonts.load("900 60px 'Barlow Condensed'").then(async () => {
   Object.values(SCENES).forEach(s => s.words?.forEach(w => {R.write(w.t); w.show = 0;})); const first = here(); await R.load(first); R.view.a = first; sea.classList.add('is-ready'); if (still()) R.fx.gain = 1; else gsap.from(R.fx, {gain: 0, duration: 1});
   if (route === 'home') enter(first);
-  if (route === 'home') for (const n of ORDER) await R.load(n).catch(() => {});
+  if (route === 'home') {await R.load(ORDER[1]).catch(() => {}); if (scrollY < 40) await new Promise(go => ['scroll', 'pointerdown', 'keydown'].forEach(t => addEventListener(t, go, {once: true, passive: true}))); for (const n of ORDER) await R.load(n).catch(() => {});}
 }).catch(flat);
 if (route === 'home') (window.requestIdleCallback || setTimeout)(count);
 // Letters come up like something let go underwater.

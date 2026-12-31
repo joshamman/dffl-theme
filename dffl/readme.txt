@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ An illustrated WordPress theme for Dive Far. Find Life.
 3. The cover belongs to page one of the posts index. Settings → Reading can put it on the homepage or on a page assigned as Posts page. A static front page keeps its own content.
 4. Check the site name, tagline, uploaded logo, site icon, existing menus, widgets and SEO sharing cards for old news branding. A Site Identity logo takes precedence over the built-in lockup. Pick Circular badge under Header & navigation to use the DFFL badge.
 5. Keep the public dive app at /dives/ or set its directory under Dive log & trips. Verify trip images and app links before launch.
+
+6. Appearance → Ads holds four ad places. Each takes a picture with a link, or ad code. Paid ads get the label "Ad" and links marked as sponsored. An empty place prints nothing.
 
 == Publishing ==
 
@@ -34,6 +36,8 @@ Pages can use the regular template or Full width for a page builder that supplie
 
 The theme includes local fonts and scripts. No tracking library, account or plugin is required. The light/dark and pause choices can be remembered in browser local storage (dffl-skin, dffl-still, dffl-facts, dffl-steve when a visitor sends Steve away, and dffl-log for the animals a visitor has found). The dive strip can request public dives.json from the same site. The depth chart plots samples from the log. The maximum recorded depth can exceed the deepest plotted sample. It is for storytelling only. Four sample profiles are bundled for slow or offline connections. The three trip stills come from film/ in your chosen dive directory. Links open the independent dive app.
 
+A click on an ad is sent to Google Analytics as ad_click, only when the site already runs it. Ad code from another company can add its own cookies and tracking, so review consent before you paste any. PNG pictures in posts get a WebP copy beside the original in uploads; the copy is deleted with the picture.
+
 Ask Steve is off until you save a Cloudflare account ID and a Workers AI key under Appearance → Ask Steve. When it is on, a question typed in the search box goes to Cloudflare with paragraphs from your published posts and entries from the dive log, and a model there picks the ones that answer it. Visitors only ever read text from your posts, the dive log and the sea life list. The dive log and the list are read from your dive directory once a day. They are left out when somebody asks what to do. Questions about health, gas and limits are stopped first and not sent. The search box says that Cloudflare is used. The key stays in the site database. Questions the posts don't answer are listed for you without names or addresses, and a shortened, scrambled form of each visitor's address is kept for ten minutes to limit how often one person can ask.
 
 Use a child theme for PHP overrides. Use Appearance → Customize → Additional CSS for small CSS changes. The dffl_art_url, dffl_card_text and dffl_trips filters are extension points. Recheck shortcodes, caching, consent, analytics, search previews, private plugins, form delivery and third-party connectors in staging. The theme leaves plugin installation and setup to the site owner.
@@ -42,7 +46,7 @@ To roll back, reactivate the previous theme, review menu assignments and widgets
 
 == Credits ==
 
-DFFL Tides 2.0.0. Theme code under the GNU GPL v2 or later. See license.txt.
+DFFL Tides 2.1.0. Theme code under the GNU GPL v2 or later. See license.txt.
 Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
 Reef photos by Gustavo Markiewicz, Deep Photos, https://www.instagram.com/deep.uw.photos/. Used with credit; not covered by the theme's license.
 3D models of Steve, the turtle, the whale shark and the sperm whale were made with Meshy.
@@ -50,6 +54,13 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.1.0 =
+* Four places for ads: the front page, topic pages, below articles and the printable log. Fill them under Appearance → Ads. An empty place takes no room.
+* The menu and footer link to the printable log, and the footer links to the pages about the places we dive.
+* The front page loads faster on phones, and PNG posters are served as WebP.
+* The end of an article no longer moves the page on phones.
+* The old dry suit topic address leads to Gear.
 
 = 2.0.0 =
 A new front page: swim down through real reef photos with Steve, a whale shark and a sperm whale, and look for the animals. Every post is below with topics and search. The Roatan story and the lighting guides have scenes of their own. Dark is the default until a visitor picks light. A plain view, no motion and slower computers all get still pictures.

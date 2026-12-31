@@ -123,7 +123,8 @@ const kinds = []; let schoolAsked = 0;
 const loadFish = () => schoolAsked ||= Promise.all(['tang2', 'tang3', 'tang2'].map(async (n, i) => {const m = await image(`${opt.base}c-${n}.webp`); kinds[i] = {tex: texture(m, 1), k: m.height / m.width};}));
 
 /* ---- The whales ---- */
-const whales = {};
+const whales = {}; let calm = false; // They are big files, so they wait until the page has settled.
+const settle = () => setTimeout(() => {calm = true; wake();}, 1500); if (document.readyState === 'complete') settle(); else addEventListener('load', settle, {once: true});
 function loadGiant(k) {
   return whales[k] ||= Promise.all([fetch(`${opt.models}${k}.json`).then(r => r.json()), image(`${opt.base}../${k}-3d.webp`)]).then(([j, img]) => {
     const raw = (s, T) => new T(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer), vao = gl.createVertexArray(); gl.bindVertexArray(vao);
@@ -135,7 +136,7 @@ function loadGiant(k) {
 // One pass across the photo, then a rest, then back the other way.
 function cruise(dt) {
   for (const n of [view.a, view.b]) {
-    const g = scenes[n]?.giant; if (!g) continue; if (!whales[g.k]?.shape) {if (store[n]) loadGiant(g.k); continue;}
+    const g = scenes[n]?.giant; if (!g) continue; if (!whales[g.k]?.shape) {if (calm && store[n]) loadGiant(g.k); continue;}
     const tall = W / H < 1, edge = .5 * 2 / frameFor(scenes[n]).view[0] + long(g) / g.z * .62;
     if (g.x == null) {g.dir = g.first || 1; g.x = -g.dir * edge * (tall ? .9 : .82); g.beat = 0; g.go = 1; g.rest = 0; g.roll = 0; g.tilt = 0; g.show = 0;}
     if (g.rest > 0) {g.rest -= dt; if (g.rest <= 0) {g.dir *= -1; g.x = -g.dir * edge; g.pass = (g.pass || 0) + 1;} continue;}

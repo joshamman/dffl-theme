@@ -203,3 +203,5 @@ document.addEventListener('click', event => {
   const ad = event.target.closest?.('.dffl-ad a[href]')?.closest('.dffl-ad'), send = window.gtag || window.__gtagTracker;
   if (ad && typeof send === 'function') send('event', 'ad_click', { ad_place: ad.dataset.ad, ad_name: ad.dataset.adName });
 });
+// If the water never came up, the still photos take over.
+addEventListener('load', () => { if (!document.documentElement.classList.contains('has-water')) document.documentElement.classList.add('no-water'); });

@@ -80,6 +80,7 @@ function dffl_settings_schema() {
 
 	$section = 'dives';
 	$add( 'dives_url', 'url', '', __( 'Dive log address', 'dffl' ), __( 'Leave blank for /dives/ on this site. Use a folder address without a query or anchor.', 'dffl' ), array( 'folder' => true ) );
+	$add( 'log_url', 'url', '', __( 'Printable log address', 'dffl' ), __( 'Leave blank for /log/ on this site. The menu and footer link to it.', 'dffl' ), array( 'folder' => true ) );
 	$add( 'show_dive_strip', 'checkbox', true, __( 'Show the dive statistics strip', 'dffl' ), __( 'Enable this to customize the depth profile and public log refresh.', 'dffl' ) );
 	$add( 'show_profile', 'checkbox', true, __( 'Interactive depth profile', 'dffl' ), __( 'Lets readers trace a dive on the statistics strip with a pointer or arrow keys.', 'dffl' ) );
 	$add( 'show_trips', 'checkbox', true, __( 'Show trips from the dive log', 'dffl' ) );

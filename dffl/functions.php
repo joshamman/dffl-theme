@@ -3,7 +3,7 @@
  * DFFL Tides. No activation writes, remote libraries or required plugins. Updates come from the Update URI.
  */
 defined( 'ABSPATH' ) || exit;
-define( 'DFFL_VERSION', '2.0.0' );
+define( 'DFFL_VERSION', '2.1.0' );
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );
@@ -11,6 +11,7 @@ require_once get_theme_file_path( 'inc/updates.php' );
 require_once get_theme_file_path( 'inc/ask.php' );
 require_once get_theme_file_path( 'inc/swim.php' );
 require_once get_theme_file_path( 'inc/ads.php' );
+require_once get_theme_file_path( 'inc/speed.php' );
 
 function dffl_setup() {
 	load_theme_textdomain( 'dffl', get_template_directory() . '/languages' );
@@ -167,6 +168,19 @@ function dffl_dives_url( $route = '' ) {
 	return trailingslashit( dffl_setting( 'dives_url' ) ?: home_url( '/dives/' ) ) . $route;
 }
 
+/** The page where you print your own dive log. */
+function dffl_log_url() {
+	return dffl_setting( 'log_url' ) ?: home_url( '/log/' );
+}
+
+/** Menus made in WordPress get the link too, unless they already have it. */
+add_filter( 'wp_nav_menu_items', static function ( $items, $args ) {
+	if ( in_array( $args->theme_location, array( 'primary', 'footer' ), true ) && false === strpos( $items, untrailingslashit( esc_url( dffl_log_url() ) ) ) ) {
+		$items .= '<li class="menu-item"><a href="' . esc_url( dffl_log_url() ) . '">' . esc_html__( 'Print your log', 'dffl' ) . '</a></li>';
+	}
+	return $items;
+}, 10, 2 );
+
 function dffl_journal_url() {
 	return ( get_option( 'page_for_posts' ) && 'page' === get_option( 'show_on_front' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' );
 }
@@ -178,6 +192,7 @@ function dffl_default_menu() {
 		$links[ $gear ] = __( 'Gear', 'dffl' );
 	}
 	$links[ dffl_dives_url( '#story' ) ] = __( 'Trip stories', 'dffl' );
+	$links[ dffl_log_url() ] = __( 'Print your log', 'dffl' );
 	echo '<ul class="tide-menu">';
 	foreach ( $links as $href => $text ) {
 		echo '<li><a href="' . esc_url( $href ) . '">' . esc_html( $text ) . '</a></li>';

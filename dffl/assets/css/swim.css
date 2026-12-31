@@ -4,6 +4,8 @@
 .flight,.window,.profile{position:relative;overflow-x:clip;color:var(--dffl-paper);--pad:max(5vw,18px);--dffl-focus:var(--dffl-parchment);background-color:#071f30}
 .stop,.window,.profile{background:linear-gradient(#071f3000,#071f3059),var(--photo) center/cover}
 .has-water :is(.flight,.stop,.window,.profile){background:none}
+/* Until the scripts know whether there is water, only the first photo loads. */
+.js:not(.has-water):not(.no-water) :is(.stop:not(.first),.window,.profile){background-image:none}
 .stop{position:relative;height:100svh}.has-water .stop{height:185svh}.has-water .stop.first{height:165svh}.has-water .stop.last{height:150svh}
 .hold{--top:calc(var(--dffl-header-height,0px) + var(--wp-admin--admin-bar--height,0px));position:sticky;top:var(--top);height:calc(100svh - var(--top));display:flex;align-items:flex-end;padding:1rem var(--pad) clamp(28px,7svh,76px);pointer-events:none}.right .hold{justify-content:flex-end}
 .first .hold{flex-direction:column;align-items:flex-end;justify-content:flex-end}

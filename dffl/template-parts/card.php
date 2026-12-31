@@ -8,7 +8,7 @@ $art = dffl_art_url( $entry->ID );
 <article <?php post_class( 'tide-card' ); ?> data-topics="<?php echo esc_attr( implode( ' ', array_keys( $topics ) ) ); ?>" data-slug="<?php echo esc_attr( $entry->post_name ); ?>" data-likes="<?php echo esc_attr( $protected ? '' : implode( ' ', dffl_likes( $entry->ID ) ) ); ?>">
 	<div class="tide-thumb">
 		<?php if ( ! $protected && has_post_thumbnail() ) : ?>
-			<?php the_post_thumbnail( 'large', array( 'sizes' => '(max-width: 640px) 90vw, (max-width: 940px) 44vw, 37vw' ) ); ?>
+			<?php the_post_thumbnail( 'large', ( 'home' === dffl_swim() ? array( 'loading' => 'lazy' ) : array() ) + array( 'sizes' => '(max-width: 640px) 90vw, (max-width: 940px) 44vw, 37vw' ) ); ?>
 		<?php elseif ( ! $protected && $art ) : ?>
 			<img loading="lazy" width="1536" height="1024" src="<?php echo esc_url( $art ); ?>" alt="">
 		<?php else : ?>

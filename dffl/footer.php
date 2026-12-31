@@ -49,7 +49,7 @@
 				<h2 id="foot-dive"><?php esc_html_e( 'Dive with us', 'dffl' ); ?></h2>
 				<ul>
 					<?php
-					foreach ( array( '#story/roatan' => 'Roatán', '#story/bayahibe' => 'Bayahibe', '#story/dominica' => 'Dominica', '#log' => __( 'The whole logbook', 'dffl' ) ) as $route => $label ) :
+					foreach ( array( 'places/roatan/' => 'Roatán', 'places/bayahibe/' => 'Bayahibe', 'places/dominica/' => 'Dominica', 'places/gilboa-quarry/' => 'Gilboa Quarry', 'places/baptist-lake/' => 'Baptist Lake', 'places/wildlife/' => __( 'Fish we’ve met', 'dffl' ), '#log' => __( 'The whole logbook', 'dffl' ) ) as $route => $label ) :
 						?>
 						<li><a href="<?php echo esc_url( dffl_dives_url( $route ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
 					<?php endforeach; ?>
