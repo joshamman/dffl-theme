@@ -29,7 +29,18 @@
       if (answer?.kind === 'ask') parts.push(box.querySelector('.ask-care').content.cloneNode(true));
       else if (answer?.found?.length) {
         parts.push(make('p', {className: 'ask-say', textContent: say.found}));
-        for (const item of answer.found) parts.push(make('a', {className: 'ask-hit', href: item.url}, make('small', {textContent: item.title}), make('span', {textContent: item.text})));
+        let map = '';
+        for (const item of answer.found) {
+          const words = make('span', {className: 'ask-words'}, make('small', {textContent: item.title}));
+          if (item.where) words.append(make('em', {textContent: item.where}));
+          words.append(make('span', {textContent: item.text}));
+          const hit = make('a', {className: 'ask-hit', href: item.url}, words);
+          if (item.img) { const img = make('img', {src: item.img, alt: '', decoding: 'async'}); img.onerror = () => img.remove(); hit.prepend(img); }
+          parts.push(hit);
+          map ||= item.map || '';
+        }
+        // One link is enough: the best dive, on the map.
+        if (map && answer.found[0].map) parts.push(make('p', {}, make('a', {className: 'text-link ask-map', href: map, textContent: say.map})));
       } else parts.push(make('p', {className: 'ask-say', textContent: answer ? say.none : say.lost}));
       out.replaceChildren(...parts, make('p', {}, every));
       out.removeAttribute('aria-busy');
@@ -72,7 +83,7 @@
       addEventListener('scroll', () => { if (!pop.hidden && Math.abs(scrollY - from) > 90) pop.hidden = true; }, {passive: true});
       pop.addEventListener('click', () => { pop.hidden = true; search.showModal(); field.focus(); });
     }
-    out.addEventListener('click', e => { if (e.target.closest('.ask-hit')) search.close(); });
+    out.addEventListener('click', e => { if (e.target.closest('.ask-hit,.ask-map')) search.close(); });
   }
 
   /* ---- In the article ---- */
