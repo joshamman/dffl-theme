@@ -24,7 +24,7 @@
   const mouse = {x:-999,y:-999,at:-1e5,type:'',free:false};
 
   /* ---- Finding room ---- */
-  const TEXT = 'h1,h2,h3,h4,h5,h6,p,li,dl,table,pre,blockquote,figcaption,summary,form,label,time,iframe,video,.eyebrow,.tide-meta,.tide-tail,.tide-row>a,.dffl-byline,.dffl-reading-tools,.tide-filters,.dive-strip,.colophon,.tide-credit,.wp-block-button,.trip-name,.torch-panel,.dffl-rail,.water-controls,.steve-keep,.about-link,.about-grip,.about-temp,.about-in,.about-log-say,.about-log-time,.about-parts,.dive-link,.reef-controls';
+  const TEXT = '.say,.fresh a,.read-out,.profile .wrap,.chart,.pile-part h2,.tide-tabs,.find,.banner-say,.dive-rows,.tide-found,.tide-worlds,h1,h2,h3,h4,h5,h6,p,li,dl,table,pre,blockquote,figcaption,summary,form,label,time,iframe,video,.eyebrow,.tide-meta,.tide-tail,.tide-row>a,.dffl-byline,.dffl-reading-tools,.tide-filters,.dive-strip,.colophon,.tide-credit,.wp-block-button,.trip-name,.torch-panel,.dffl-rail,.water-controls,.steve-keep,.about-link,.about-grip,.about-temp,.about-in,.about-log-say,.about-log-time,.about-parts,.dive-link,.reef-controls';
   let words=[], pictures=[], scanY=0, scanned=-9;
   function scan() {
     words=[]; pictures=[]; scanY=scrollY; scanned=clock;
@@ -96,7 +96,12 @@
       if (p.t<.9) {gx=p.x+s*400;gy=p.y+sin(p.t*7)*60;if (p.x<-W||p.x>vw+W) {p.x=s>0?-W:vw+W;p.t=.9;}} else {[gx,gy]=p.home;if (hypot(gx-p.x,gy-p.y)<40||p.t>4) p.trick='';}
     } else {
       if (clock>p.busy) choose(true);
-      if (seen && mouse.free && !p.trick) {
+      const lure=shared.lure;
+      if (lure && !p.trick) {
+        // A light! He races to the edge of the beam and circles in it.
+        const s=p.x<lure.x?-1:1, a=clock*1.3, d=min(lure.r*.75,W*1.1), x=clamp(lure.x+s*d+cos(a)*W*.25,W*.5,vw-W*.5), y=lure.y+sin(a*1.4)*W*.3;
+        if (cover(x,y)<.02) {gx=x;gy=y;cap=560;look=1;p.busy=clock+1;p.peek=false;if (abs(lure.x-p.x)>W*.25) p.want=s;}
+      } else if (seen && mouse.free && !p.trick) {
         // Come and look at the pointer, but only where he covers no text.
         const s=p.x<mouse.x?-1:1, x=mouse.x+s*W*.72, y=mouse.y+4;
         if (cover(x,y)<.001 && x>W*.4 && x<vw-W*.4) {gx=x;gy=y;cap=430;look=1;p.busy=clock+1.4;p.peek=false;if (abs(mouse.x-p.x)>W*.3) p.want=s;}
@@ -119,6 +124,8 @@
     p.beat+=dt*(4.6+min(1,v/300)*13)*(gentle?.6:1); p.fin+=dt*8.5; p.effort=.42+min(1,v/260)*.78;
     const big=(p.trick==='hello'?1+.75*step(0,.7,p.t)*(1-step(2,2.6,p.t)):1)*(mode==='homing'?(shared.cover?.size()||W)/W:1);
     p.size+=(big-p.size)*min(1,dt*(mode==='homing'?1.6:3.2));
+    // In a dive light's beam he shines. Outside it he is a shape in the dark.
+    const lit=shared.lure; p.lit=(p.lit??1)+((lit?.38+.77*(1-step(lit.r*.8,lit.r*1.7+W*.4,hypot(p.x-lit.x,p.y-lit.y))):1)-(p.lit??1))*min(1,dt*5); box.style.filter=p.lit<.985||p.lit>1.015?`brightness(${p.lit.toFixed(2)})`:'';
     // Fade right back whenever he has to cross text.
     const over=p.peek&&p.x>vw+W*.1?0:mode==='page'||mode==='leaving'?cover(p.x,p.y,.86*max(1,p.size)):0;
     p.alpha+=((over>.02?.16:1)-p.alpha)*min(1,dt*9);

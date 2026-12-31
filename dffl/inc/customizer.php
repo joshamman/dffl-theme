@@ -34,7 +34,7 @@ function dffl_settings_schema() {
 	$add( 'sticky_header', 'checkbox', true, __( 'Keep the header in view', 'dffl' ) );
 	$add( 'show_search', 'checkbox', true, __( 'Show search', 'dffl' ) );
 	$add( 'show_theme_switch', 'checkbox', true, __( 'Let readers switch light and dark modes', 'dffl' ) );
-	$add( 'default_theme', 'select', 'light', __( 'Initial color mode', 'dffl' ), __( 'Applies before a reader chooses a preference.', 'dffl' ), array(
+	$add( 'default_theme', 'select', 'dark', __( 'Initial color mode', 'dffl' ), __( 'Applies before a reader chooses a preference.', 'dffl' ), array(
 		'choices' => array(
 			'light'  => __( 'Light', 'dffl' ),
 			'dark'   => __( 'Dark', 'dffl' ),
@@ -53,6 +53,8 @@ function dffl_settings_schema() {
 			'off'   => __( 'Hide the cover', 'dffl' ),
 		),
 	) );
+	$add( 'show_picks', 'checkbox', true, __( 'Show “Start here” on the front page', 'dffl' ) );
+	$add( 'front_swim', 'checkbox', true, __( 'Open with the reef swim', 'dffl' ), __( 'Real reef photos to swim through, in place of the illustrated ocean. Turn it off to bring the illustrated ocean back.', 'dffl' ) );
 	$add( 'hero_image', 'image', 0, __( 'Custom cover', 'dffl' ), __( 'Choose Media Library image above to show this artwork. Preview it at phone and desktop widths.', 'dffl' ) );
 	$add( 'hero_eyebrow', 'text', __( 'An independent dive journal', 'dffl' ), __( 'Above the headline', 'dffl' ) );
 	$add( 'hero_line_1', 'text', __( 'Dive Far.', 'dffl' ), __( 'Headline, first line', 'dffl' ) );
@@ -128,6 +130,8 @@ function dffl_settings_schema() {
 	) );
 	$add( 'show_steve', 'checkbox', true, __( 'Steve the squirrelfish on every page', 'dffl' ), __( 'Visitors can send him away and call him back.', 'dffl' ) );
 	$add( 'show_reef', 'checkbox', true, __( 'Living reef above the footer', 'dffl' ) );
+
+	$add( 'story_swim', 'checkbox', true, __( 'Reef scenes in the Roatán story and the lights guide', 'dffl' ) );
 
 	$section = 'footer';
 	$add( 'footer_line', 'text', __( 'Dive Far. Find Life.', 'dffl' ), __( 'Footer tagline', 'dffl' ) );

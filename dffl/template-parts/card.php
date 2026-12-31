@@ -5,7 +5,7 @@ $heading = ( isset( $args['heading'] ) && 'h2' === $args['heading'] ) ? 'h2' : '
 $protected = post_password_required( $entry );
 $art = dffl_art_url( $entry->ID );
 ?>
-<article <?php post_class( 'tide-card' ); ?> data-topics="<?php echo esc_attr( implode( ' ', array_keys( $topics ) ) ); ?>">
+<article <?php post_class( 'tide-card' ); ?> data-topics="<?php echo esc_attr( implode( ' ', array_keys( $topics ) ) ); ?>" data-slug="<?php echo esc_attr( $entry->post_name ); ?>" data-likes="<?php echo esc_attr( $protected ? '' : implode( ' ', dffl_likes( $entry->ID ) ) ); ?>">
 	<div class="tide-thumb">
 		<?php if ( ! $protected && has_post_thumbnail() ) : ?>
 			<?php the_post_thumbnail( 'large', array( 'sizes' => '(max-width: 640px) 90vw, (max-width: 940px) 44vw, 37vw' ) ); ?>

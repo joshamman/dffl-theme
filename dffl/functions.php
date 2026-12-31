@@ -9,6 +9,7 @@ require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );
 require_once get_theme_file_path( 'inc/updates.php' );
 require_once get_theme_file_path( 'inc/ask.php' );
+require_once get_theme_file_path( 'inc/swim.php' );
 
 function dffl_setup() {
 	load_theme_textdomain( 'dffl', get_template_directory() . '/languages' );
@@ -49,6 +50,8 @@ function dffl_assets() {
 	wp_enqueue_style( 'dffl-tokens', get_theme_file_uri( 'assets/css/tokens.css' ), array(), DFFL_VERSION );
 	wp_enqueue_style( 'dffl-site', get_theme_file_uri( 'assets/css/site.css' ), array( 'dffl-tokens' ), DFFL_VERSION );
 	wp_enqueue_style( 'dffl-life', get_theme_file_uri( 'assets/css/life.css' ), array( 'dffl-site' ), DFFL_VERSION );
+	wp_enqueue_style( 'dffl-posters', get_theme_file_uri( 'assets/css/posters.css' ), array( 'dffl-life' ), DFFL_VERSION );
+	wp_enqueue_script( 'dffl-memory', get_theme_file_uri( 'assets/js/memory.js' ), array( 'dffl-site' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_enqueue_script( 'dffl-site', get_theme_file_uri( 'assets/js/site.js' ), array(), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	if ( is_page( 'about' ) ) {
 		wp_enqueue_style( 'dffl-about', get_theme_file_uri( 'assets/css/about.css' ), array( 'dffl-life' ), DFFL_VERSION );
@@ -62,7 +65,7 @@ function dffl_assets() {
 	}
 	if ( is_home() && ! is_paged() && ! dffl_is_gear_listing() ) {
 		wp_enqueue_style( 'dffl-ocean', get_theme_file_uri( 'assets/css/ocean.css' ), array( 'dffl-site' ), DFFL_VERSION );
-		if ( 'off' !== dffl_setting( 'motion' ) ) {
+		if ( 'off' !== dffl_setting( 'motion' ) && ! dffl_swim() ) {
 			wp_enqueue_script( 'dffl-cover', get_theme_file_uri( 'assets/js/cover.js' ), array( 'dffl-site' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		}
 		wp_enqueue_script( 'dffl-ocean', get_theme_file_uri( 'assets/js/ocean.js' ), array( 'dffl-site' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );

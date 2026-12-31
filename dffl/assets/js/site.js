@@ -111,19 +111,55 @@
     const rect = search.getBoundingClientRect();
     if (e.target === search && (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom)) search.close();
   });
+  // Topics and search work together on the posts in view. Enter searches every article.
   const feed = document.getElementById('articles');
   const filters = feed?.querySelectorAll('.tide-filters [data-topic]');
-  filters?.forEach(button => button.addEventListener('click', () => {
-    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    const topic = button.dataset.topic;
+  const finder = feed?.querySelector('.find'), field = finder?.querySelector('input');
+  const simple = text => String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let topic = '', dives = null;
+  function getDives() {
+    if (dives || !finder.dataset.dives) return;
+    dives = [];
+    const base = new URL(finder.dataset.dives, location.href);
+    if (base.origin !== location.origin) return;
+    fetch(new URL('dives.json', base), {credentials: 'omit'}).then(r => r.ok ? r.json() : []).then(list => {
+      if (!Array.isArray(list)) return;
+      dives = list.filter(d => d && /^[a-z0-9-]+$/i.test(String(d.id || '')) && typeof d.t === 'string').map(d => ({
+        href: new URL('#dive/' + d.id, base).href, t: d.t, facts: d.ft ? d.ft + ' ft, ' + d.min + ' min' : '',
+        words: simple([d.t, d.s, d.line, d.amy?.note, ...(d.media || []).map(m => m.t)].join(' ')),
+      }));
+      show();
+    }).catch(() => {});
+  }
+  function show() {
+    const words = simple(field?.value).split(/\s+/).filter(Boolean), hit = text => words.every(w => text.includes(w));
     let count = 0;
-    feed.querySelectorAll('[data-topics]').forEach(card => {
-      card.hidden = !!topic && !card.dataset.topics.split(' ').includes(topic);
+    feed.querySelectorAll('.tide-card').forEach(card => {
+      card.words ??= simple(card.textContent + ' ' + card.dataset.likes + ' ' + card.dataset.topics + ' ' + card.className.replace(/-/g, ' '));
+      card.hidden = words.length ? !hit(card.words) : !!topic && !card.dataset.topics.split(' ').includes(topic);
       if (!card.hidden) count++;
     });
-    const label = feed.querySelector('[data-count]');
-    label.textContent = label.dataset.count + ' · ' + count;
+    const rows = feed.querySelector('.dive-rows'), found = words.length ? (dives || []).filter(d => hit(d.words)).slice(0, 12) : [];
+    rows?.replaceChildren(...found.map(d => {
+      const row = document.createElement('li'), link = document.createElement('a');
+      link.href = d.href;
+      [['i', rows.dataset.from], ['b', d.t], ['em', d.facts]].forEach(([tag, text]) => link.appendChild(document.createElement(tag)).textContent = text);
+      row.append(link);
+      return row;
+    }));
+    filters.forEach(item => item.setAttribute('aria-pressed', String(!words.length && item.dataset.topic === topic)));
+    const label = feed.querySelector('[data-count]'), said = feed.querySelector('.find-count');
+    if (label && !words.length) label.textContent = label.dataset.count + ' · ' + count;
+    const some = (n, one, many) => n ? n + ' ' + (n === 1 ? one : many) : '';
+    if (said) said.textContent = !words.length ? '' : count + found.length ? 'Found ' + [some(count, 'post', 'posts'), some(found.length, 'dive', 'dives')].filter(Boolean).join(' and ') + '.' : said.dataset.none;
+  }
+  filters?.forEach(button => button.addEventListener('click', () => {
+    topic = button.dataset.topic;
+    if (field) field.value = '';
+    show();
   }));
+  field?.addEventListener('focus', getDives);
+  field?.addEventListener('input', () => { getDives(); show(); });
   // The last line of an article spells DFFL in a new way. The letters come first, then the words open.
   const end = document.querySelector('.dffl-prose > .dffl-signoff');
   const last = end?.lastChild;

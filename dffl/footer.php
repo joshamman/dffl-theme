@@ -1,6 +1,26 @@
 <?php get_template_part( 'template-parts/reef' ); ?>
 <footer class="tide-footer">
 	<div class="wrap">
+		<?php if ( dffl_setting( 'show_reef' ) ) : ?>
+		<section class="tide-found js-only" aria-labelledby="found-title">
+			<div>
+				<h2 id="found-title"><?php esc_html_e( 'Fill this reef', 'dffl' ); ?></h2>
+				<p id="found-how"></p>
+			</div>
+			<button type="button" id="forget"><?php esc_html_e( 'Forget my visit', 'dffl' ); ?></button>
+			<script type="application/json" id="found-list"><?php
+			$gear = dffl_gear_url();
+			echo wp_json_encode( array_filter( array(
+				'roatan' => dffl_swim_link( DFFL_SWIM_ROATAN ),
+				'lights' => dffl_setting( 'story_swim' ) ? dffl_swim_link( DFFL_SWIM_LIGHTS ) : '',
+				'canyon' => dffl_setting( 'story_swim' ) && dffl_swim_link( DFFL_SWIM_ROATAN ) ? dffl_swim_link( DFFL_SWIM_ROATAN ) . '#the-canyon' : '',
+				'hold'   => dffl_setting( 'front_swim' ) && 'ocean' === dffl_setting( 'hero_style' ) ? dffl_journal_url() . '#reef-stop' : '',
+				'gear'   => $gear,
+				'school' => dffl_setting( 'story_swim' ) ? dffl_swim_link( DFFL_SWIM_ROATAN ) : '',
+			) ), JSON_HEX_TAG );
+			?></script>
+		</section>
+		<?php endif; ?>
 		<section class="tide-shop" aria-labelledby="shop-title">
 			<?php echo dffl_flag( 'is-big' ); // phpcs:ignore ?>
 			<div>
@@ -63,6 +83,11 @@
 		</div>
 		<?php endif; ?>
 		</div>
+		<p class="tide-worlds"><span><?php esc_html_e( 'Also by Josh', 'dffl' ); ?></span> <a href="https://chakik.org/" target="_blank" rel="noopener">Chakik</a> <a href="https://hamman.org/" target="_blank" rel="noopener">Hamman.org</a> <a href="https://www.clothedeye.com/" target="_blank" rel="noopener">Clothed Eye</a></p>
+		<p class="tide-photos"><?php
+		/* translators: %s: link to the photographer. */
+		printf( esc_html__( 'Reef photos: Gustavo Markiewicz, %s.', 'dffl' ), '<a href="https://www.instagram.com/deep.uw.photos/" target="_blank" rel="noopener">Deep Photos</a>' );
+		?></p>
 		<div class="tide-row tide-credit">
 			<span>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( dffl_setting( 'footer_credit' ) ?: get_bloginfo( 'name' ) ) ); ?></span>
 			<?php the_privacy_policy_link(); ?>

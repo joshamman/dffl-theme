@@ -9,8 +9,8 @@ function dffl_reading_time( $id ) {
 
 function dffl_art_url( $id ) {
 	$url = '';
-	if ( 'masters-of-the-deep' === get_post_field( 'post_name', $id ) && is_readable( get_theme_file_path( 'assets/images/lighting.webp' ) ) ) {
-		$url = get_theme_file_uri( 'assets/images/lighting.webp' );
+	if ( 'masters-of-the-deep' === get_post_field( 'post_name', $id ) && is_readable( get_theme_file_path( 'assets/images/masters.webp' ) ) ) {
+		$url = get_theme_file_uri( 'assets/images/masters.webp' );
 	}
 	return apply_filters( 'dffl_art_url', $url, $id );
 }
@@ -54,6 +54,10 @@ function dffl_is_gear_listing() {
 function dffl_filter_home( $query ) {
 	if ( is_admin() || ! $query->is_main_query() || ! $query->is_home() || $query->is_feed() || $query->is_search() ) {
 		return;
+	}
+	// The front page shows every recent post at once, so its topics and search cover them all.
+	if ( dffl_setting( 'front_swim' ) && '1' !== $query->get( 'dffl_gear' ) ) {
+		$query->set( 'posts_per_page', max( 24, (int) get_option( 'posts_per_page' ) ) );
 	}
 	$category = absint( dffl_setting( 'home_category' ) );
 	if ( '1' === $query->get( 'dffl_gear' ) ) {
@@ -135,4 +139,16 @@ function dffl_topics( $id ) {
 		$topics['gear'] = __( 'Gear', 'dffl' );
 	}
 	return $topics;
+}
+
+/** The topics readers can choose from, with how many posts each one has. */
+function dffl_tabs() {
+	$tabs = array();
+	$hide = array( 'featured', 'general', 'uncategorized', 'lights', 'dry-suits', 'politics', 'rights', 'silver-lining', 'tomorrow', 'uplift', 'economy', 'music', 'opinion', 'security', 'tech' );
+	foreach ( get_categories( array( 'orderby' => 'count', 'order' => 'DESC' ) ) as $term ) {
+		if ( ! in_array( $term->slug, $hide, true ) ) {
+			$tabs[] = array( 'name' => $term->name, 'url' => get_category_link( $term ), 'count' => $term->count, 'here' => is_category( $term->term_id ) );
+		}
+	}
+	return array_slice( $tabs, 0, 7 );
 }

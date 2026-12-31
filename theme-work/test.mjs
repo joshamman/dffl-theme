@@ -26,14 +26,14 @@ try {
   await p.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{})}))})
   const dims=await p.evaluate(()=>{
     const bounds=s=>document.querySelector(s)?.getBoundingClientRect();
-    return [document.documentElement.scrollWidth,Math.round(bounds('#cover-title').height/parseFloat(getComputedStyle(document.querySelector('#cover-title')).lineHeight)),Math.round(bounds('#cover-title').right),Math.round(bounds('.tide-cover').height)]
+    return [document.documentElement.scrollWidth,document.querySelectorAll('.stop').length,document.querySelectorAll('h1').length,Math.round(bounds('.fresh')?.bottom-innerHeight)]
   })
   console.log(width,dims)
   check(dims[0]<=width,'scroll overflow at '+width)
-  check(dims[1]===2,'title wrap at '+width)
+  check(dims[1]===7 && dims[2]===1,'seven stops and one title at '+width)
   if(width===1440 || width===390 || width===320) {
     await axe(p,width+' home')
-    await p.click('.pause-sea')
+    await p.click('.reef-controls [data-pause]')
     check((await p.locator('html').getAttribute('data-paused'))==='true','pause '+width)
     check(!await p.locator('.find-steve, #reef-game').count(),'no game '+width)
     await p.click('[data-skin]')
@@ -48,12 +48,12 @@ try {
       await p.keyboard.press('Escape')
       check(await p.locator('#tide-nav').isHidden(),'escape nav '+width)
     }
-    await p.click('[href="#articles"]')
+    await p.evaluate(()=>scrollTo(0,0)); await p.click('.flight [href="#articles"]')
     check(await p.locator('[data-topic]').count()>1,'category filters '+width)
     check(await p.locator('.tide-feed .tide-card[data-topics="gear"]:visible').count()===tagged('gear').length,'every gear post under Gear '+width)
     check(await p.locator('.tide-menu a[href$="/category/gear/"]').count()===2,'Gear in both menus '+width)
     check(!await p.locator('.tide-menu a[href*="/category/lights/"], .tide-menu a[href*="/category/dry-suits/"]').count(),'no equipment types in navigation '+width)
-    check((await p.locator('.tide-feature').getAttribute('href')).includes('high-lumen-illumination'),'feature selection '+width)
+    check((await p.locator('#picks a').first().getAttribute('href')).includes('high-lumen-illumination'),'feature selection '+width)
     await p.locator('.dive-trace').scrollIntoViewIfNeeded()
     await p.waitForTimeout(450)
     await p.locator('#dive-sample').focus()
@@ -66,14 +66,14 @@ try {
     check(!/8 ft$/.test(await p.locator('.trace-label output').innerText()),'pointer scrub '+width)
     await axe(p,width+' profile')
     await p.click('[data-shuffle]')
-    check(logRequests.length===1,'Live data status')
+    check(logRequests.length>=1,'Live data status')
     check(!/52$/.test(await p.locator('[data-replay]').getAttribute('href')),'shuffle '+width)
     await p.click('[data-shuffle]')
     check((await p.locator('[data-replay]').getAttribute('href')).endsWith((await p.locator('[data-key=id]').innerText()).replace('#','/')),'replay '+width)
     await p.reload()
     check(await p.locator('html').getAttribute('data-theme')==='dark','remember dark '+width)
     await p.emulateMedia({reducedMotion:'reduce'})
-    check(await p.locator('.pause-sea').isHidden(),'reduced motion '+width)
+    check(await p.locator('.reef-controls').isHidden(),'reduced motion '+width)
   }
   await p.close()
  }

@@ -8,7 +8,8 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 ?>
-<main id="main" class="dffl-reading" tabindex="-1">
+<?php $swim = dffl_swim(); if ( $swim ) { dffl_swim_canvas(); } ?>
+<main id="main" class="dffl-reading<?php echo $swim ? ' has-swim' : ''; ?>" tabindex="-1">
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -18,7 +19,7 @@ get_header();
 		$comparison = '';
 		$deck       = '';
 		?>
-		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?><?php if ( $editorial ) : ?> data-read="<?php echo esc_attr( get_post_field( 'post_name', get_the_ID(), 'raw' ) ); ?>" data-likes="<?php echo esc_attr( implode( ' ', dffl_likes( get_the_ID() ) ) ); ?>" data-name="<?php echo esc_attr( dffl_card_text( get_post(), 'title' ) ); ?>"<?php endif; ?>>
 			<?php
 			if ( $editorial ) {
 				// Run normal shortcodes, plugins and embeds once before collecting headings.
@@ -95,6 +96,14 @@ get_header();
 			</div>
 			<?php edit_post_link( __( 'Edit article', 'dffl' ), '<div class="wrap dffl-edit">', '</div>' ); ?>
 		</article>
+		<?php
+		if ( 'roatan' === $swim ) {
+			get_template_part( 'template-parts/swim-roatan' );
+		}
+		if ( $swim ) {
+			echo '<div class="after-swim">';
+		}
+		?>
 
 		<?php if ( $editorial && is_active_sidebar( 'article-after' ) ) : ?>
 			<aside class="wrap dffl-article-widgets" aria-label="<?php esc_attr_e( 'After the article', 'dffl' ); ?>">
@@ -120,6 +129,9 @@ get_header();
 		}
 		if ( comments_open() || get_comments_number() ) {
 			comments_template();
+		}
+		if ( $swim ) {
+			echo '</div>';
 		}
 	endwhile;
 	?>

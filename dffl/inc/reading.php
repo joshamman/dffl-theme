@@ -290,12 +290,44 @@ function dffl_reading_header( $editorial, $comparison = false, $deck = '' ) {
 	$poster   = $show_art && $editorial && ! $featured ? dffl_art_url( get_the_ID() ) : '';
 	$basis    = $editorial ? dffl_reading_field( 'basis' ) : '';
 	$topics   = $editorial ? dffl_topics( get_the_ID() ) : array();
-	$length   = strlen( wp_strip_all_tags( get_the_title() ) );
+	$lab      = $editorial && 'lights' === dffl_swim();
+	$title    = get_the_title();
+	// The four original guides have headlines too long for a poster, so the poster carries their short title.
+	if ( $editorial && strlen( wp_strip_all_tags( $title ) ) > 68 ) {
+		$title = esc_html( dffl_card_text( get_post(), 'title' ) );
+	}
 	$classes  = $featured || $poster ? ' has-art' : '';
-	$classes .= $length > 68 ? ' long-title' : '';
+	$classes .= strlen( wp_strip_all_tags( $title ) ) > 68 ? ' long-title' : '';
 	?>
-	<header class="dffl-opener wrap<?php echo esc_attr( $classes ); ?>">
-		<div>
+	<header class="dffl-opener<?php echo esc_attr( $classes ); ?>">
+		<?php if ( $lab ) : ?>
+			<?php get_template_part( 'template-parts/swim-lights' ); ?>
+		<?php else : ?>
+		<div class="poster">
+			<?php if ( $featured || $poster ) : ?>
+			<figure class="dffl-story-art">
+				<?php
+				if ( $featured ) {
+					the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '100vw' ) );
+					if ( get_the_post_thumbnail_caption() ) {
+						echo '<figcaption>';
+						the_post_thumbnail_caption();
+						echo '</figcaption>';
+					}
+				} else {
+					?>
+					<img src="<?php echo esc_url( $poster ); ?>" alt="" width="1440" height="960" fetchpriority="high">
+					<?php
+				}
+				?>
+			</figure>
+			<?php else : ?>
+			<div class="rays" aria-hidden="true"></div><i class="sun" aria-hidden="true"></i>
+			<?php endif; ?>
+			<h1 class="entry-title slab"><span><?php echo $title ? wp_kses_post( $title ) : esc_html__( 'Untitled', 'dffl' ); ?></span></h1>
+		</div>
+		<?php endif; ?>
+		<div class="opener-facts cut"><div class="wrap">
 			<?php if ( $editorial ) : ?>
 				<div class="eyebrow">
 					<?php
@@ -312,7 +344,6 @@ function dffl_reading_header( $editorial, $comparison = false, $deck = '' ) {
 					?>
 				</div>
 			<?php endif; ?>
-			<h1 class="entry-title"><?php get_the_title() ? the_title() : esc_html_e( 'Untitled', 'dffl' ); ?></h1>
 			<?php if ( $deck ) : ?>
 				<p class="dffl-deck"><?php echo esc_html( $deck ); ?></p>
 			<?php endif; ?>
@@ -333,29 +364,10 @@ function dffl_reading_header( $editorial, $comparison = false, $deck = '' ) {
 				</div>
 				<?php dffl_reading_tools( $comparison ); ?>
 			<?php endif; ?>
-		</div>
-		<?php if ( $featured || $poster ) : ?>
-			<figure class="dffl-story-art">
-				<?php
-				if ( $featured ) {
-					the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(min-width: 900px) 48vw, 90vw' ) );
-					if ( get_the_post_thumbnail_caption() ) {
-						echo '<figcaption>';
-						the_post_thumbnail_caption();
-						echo '</figcaption>';
-					}
-				} else {
-					?>
-					<img src="<?php echo esc_url( $poster ); ?>" alt="" width="1440" height="960" fetchpriority="high">
-					<?php
-				}
-				?>
-			</figure>
-		<?php endif; ?>
+		</div></div>
 	</header>
 	<?php
 }
-
 function dffl_reading_related() {
 	$categories = array_keys( dffl_topics( get_the_ID() ) );
 	if ( ! $categories ) {
