@@ -17,8 +17,10 @@ if (!existsSync(cache+'/posts.json')) {
 }
 const blueprint={login:false,steps:[{step:'activateTheme',themeFolderName:'dffl'},{step:'runPHP',code:"<?php require '/preview/import.php';"},
  // ASK=1 shows Ask Steve with made-up keys, to try his button. It cannot answer.
- ...(process.env.ASK?[{step:'runPHP',code:"<?php require '/wordpress/wp-load.php'; update_option('dffl_ask',array('account'=>str_repeat('0',32),'token'=>'preview-only','show'=>'all'));"}]:[])]}
-writeFileSync(cache+'/blueprint.json',JSON.stringify(blueprint))
-const run=spawn(process.execPath,[fileURLToPath(new URL('../node_modules/@wp-playground/cli/wp-playground.js',import.meta.url)),'server','--port='+port,'--site-url=http://127.0.0.1:'+port,'--mount='+theme+':/wordpress/wp-content/themes/dffl','--mount='+here+':/preview','--blueprint='+cache+'/blueprint.json'],{stdio:'inherit'})
+ ...(process.env.ASK?[{step:'runPHP',code:"<?php require '/wordpress/wp-load.php'; update_option('dffl_ask',array('account'=>str_repeat('0',32),'token'=>'preview-only','show'=>'all'));"}]:[]),
+ // ADS=1 fills the ad places with made-up ads.
+ ...(process.env.ADS?[{step:'runPHP',code:"<?php require '/preview/ads.php';"}]:[])]}
+writeFileSync(cache+'/blueprint-'+port+'.json',JSON.stringify(blueprint))
+const run=spawn(process.execPath,[fileURLToPath(new URL('../node_modules/@wp-playground/cli/wp-playground.js',import.meta.url)),'server','--port='+port,'--site-url=http://127.0.0.1:'+port,'--mount='+theme+':/wordpress/wp-content/themes/dffl','--mount='+here+':/preview','--blueprint='+cache+'/blueprint-'+port+'.json'],{stdio:'inherit'})
 for (const s of ['SIGINT','SIGTERM']) process.on(s,()=>run.kill(s))
 run.on('exit',c=>process.exit(c||0))

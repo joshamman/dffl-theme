@@ -105,6 +105,7 @@ get_header();
 		}
 		?>
 
+		<?php if ( $editorial ) { dffl_the_ad( 'article' ); } ?>
 		<?php if ( $editorial && is_active_sidebar( 'article-after' ) ) : ?>
 			<aside class="wrap dffl-article-widgets" aria-label="<?php esc_attr_e( 'After the article', 'dffl' ); ?>">
 				<?php dynamic_sidebar( 'article-after' ); ?>

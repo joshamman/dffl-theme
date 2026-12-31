@@ -180,17 +180,26 @@
     });
     if (!wanted.length) {
       last.replaceWith(line);
+      // Shut, the words need fewer lines. Keep the open height, so nothing below moves.
+      const shut = () => { if (!end.classList.contains('is-shut')) end.style.minHeight = Math.ceil(end.getBoundingClientRect().height) + 'px'; end.classList.add('is-shut'); };
+      addEventListener('resize', () => { end.style.minHeight = ''; });
       const quiet = () => still() || document.documentElement.dataset.motion !== 'full';
       const open = () => {
         if (quiet()) return;
-        end.classList.add('is-shut');
+        shut();
         setTimeout(() => { end.classList.remove('is-shut'); window.dffl?.steve?.play?.('loop'); }, 750);
       };
       if (!quiet()) {
-        end.classList.add('is-shut');
+        shut();
         new IntersectionObserver((list, eye) => list.forEach(e => { if (e.isIntersecting) { eye.disconnect(); setTimeout(open, 1); } }), { threshold: .9 }).observe(end);
       }
       end.addEventListener('click', open);
     }
   }
 })();
+
+// A click on an ad goes to the analytics the site already has, if it has any. Nothing else is counted.
+document.addEventListener('click', event => {
+  const ad = event.target.closest?.('.dffl-ad a[href]')?.closest('.dffl-ad'), send = window.gtag || window.__gtagTracker;
+  if (ad && typeof send === 'function') send('event', 'ad_click', { ad_place: ad.dataset.ad, ad_name: ad.dataset.adName });
+});

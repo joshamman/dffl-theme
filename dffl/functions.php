@@ -10,6 +10,7 @@ require_once get_theme_file_path( 'inc/reading.php' );
 require_once get_theme_file_path( 'inc/updates.php' );
 require_once get_theme_file_path( 'inc/ask.php' );
 require_once get_theme_file_path( 'inc/swim.php' );
+require_once get_theme_file_path( 'inc/ads.php' );
 
 function dffl_setup() {
 	load_theme_textdomain( 'dffl', get_template_directory() . '/languages' );

@@ -146,3 +146,13 @@ main:has(> .tide-log:last-child) + .reef-buoy + .reef .reef-edge{fill:var(--dffl
 .dffl-signoff .word b{transition:transform .3s}
 .dffl-signoff .word:hover b{transform:translateY(-.12em) rotate(-8deg)}
 @media print{.reef-buoy,.tide-shop .dive-flag{display:none}}
+
+/* Ads: Appearance, Ads. The room is kept before the picture or the code arrives. */
+.dffl-ad{margin-block:clamp(3rem,6vw,5rem);text-align:center}
+.dffl-ad.is-list{margin-bottom:clamp(5rem,9vw,7rem)}
+.dffl-ad-label{margin:0 0 .6rem;font:var(--dffl-type-label);color:var(--dffl-muted)}
+.dffl-ad a{display:block;width:min(100%,var(--w));margin-inline:auto;outline-offset:4px}
+.dffl-ad img{display:block;width:100%;height:auto}
+.dffl-ad-code{width:min(100%,var(--w));min-height:var(--h);margin-inline:auto;overflow:hidden}
+@media(max-width:699px){.dffl-ad-code{min-height:var(--phone)}}
+@media print{.dffl-ad{display:none}}

@@ -73,6 +73,7 @@ if ( $picks ) :
 	</div>
 </section>
 <?php endif; ?>
+<?php if ( $cover ) { dffl_the_ad( 'front', 'wrap is-front' ); } ?>
 <section class="wrap tide-feed<?php echo $journal ? '' : ' cut'; ?>" id="articles" aria-labelledby="feed-title" tabindex="-1">
 	<div class="tide-row tide-feed-heading">
 		<?php if ( $journal ) : ?>
@@ -128,6 +129,7 @@ if ( $picks ) :
 		</div>
 		<ul class="dive-rows" data-from="<?php esc_attr_e( 'From the dive log', 'dffl' ); ?>"></ul>
 		<?php the_posts_pagination( array( 'prev_text' => __( '← Newer', 'dffl' ), 'next_text' => __( 'Older →', 'dffl' ) ) ); ?>
+		<?php if ( ! $journal ) { dffl_the_ad( 'list', 'is-list' ); } ?>
 	<?php else : ?>
 		<p><?php esc_html_e( 'No articles found. Try another search.', 'dffl' ); ?></p>
 		<?php get_search_form(); ?>
