@@ -51,6 +51,14 @@ fake({text:'I think you should breathe deeply!'}); await save('all'); r=await as
 await p.goto(base+'/'); await p.evaluate(()=>0); await p.locator('[data-search-open]').click(); await p.fill('#tide-search input[type=search]','can I fly after diving'); await p.keyboard.press('Enter'); await p.locator('.ask-care-title').waitFor(); await wait(300); await shot(p,'ask-care'); await axe(p,'care')
 ok((await p.locator('.ask-out .text-link').getAttribute('href')).endsWith('?s=can+I+fly+after+diving'),'the normal search is one tap away')
 fake({match:'spot'}); for (const q of ['is the CX3 worth the extra money over the BX2']) {r=await ask(q);await p.goto(r.found[0].url);await p.locator('.ask-lit').waitFor();ok(true,'deep link opens '+r.found[0].text.slice(0,50))}
+fake({match:'traded masks'}); r=await ask('Which dive did Josh swap masks on?'); ok(r.found[0]?.url.endsWith('/dives/#dive/30')&&/traded masks/.test(r.found[0].text)&&r.found[0].map.endsWith('#map/bayahibe/30'),'the mask swap opens dive 30')
+fake({code:429,text:'no'}); for(const [q,go] of [['Where did you see a turtle?','#dive/52'],['have you seen an octopus?','octopus'],['what was your deepest dive','#dive/50']]){r=await ask(q);ok(r.by==='words'&&r.found[0]?.url.includes(go),'words alone: '+q+' '+r.found[0]?.url)}
+await save('all'); fake({text:'{"ids":[],"kind":"ask"}'}); r=await ask('what should I do if my mask leaks'); ok(r.kind==='ask','a leaking mask is not for a fish')
+fake({match:'Hello, turtle'}); for (const [name,o] of [['wide',{}],['phone',{viewport:{width:390,height:844},isMobile:true,hasTouch:true}],['small',{viewport:{width:320,height:640},isMobile:true,hasTouch:true}]]) {
+ const p=await open(o); await p.goto(base+'/'); await p.locator('[data-search-open]').click(); await wait(400); await p.fill('#tide-search input[type=search]','Where did you see the turtle '+name); await p.keyboard.press('Enter'); await p.locator('.ask-hit img').first().waitFor(); await wait(900); await shot(p,'ask-dive-'+name)
+ ok(await p.locator('.ask-map').count()===1,'one map link '+name); ok(await p.evaluate(()=>{const d=document.getElementById('tide-search');return d.scrollWidth<=d.clientWidth+1}),'dives fit '+name); await axe(p,'dives '+name); await p.context().close()
+}
+await admin.goto(base+'/wp-admin/themes.php?page=dffl-ask'); ok(/58 dives and 72 animals/.test(await admin.content()),'the settings page counts them')
 await p.goto('about:blank');await p.goto(base+'/?p=534#find='+encodeURIComponent('Dive Rite CX3+')); await wait(3000); await shot(p,'ask-row'); ok(await p.locator('tr.ask-lit').count()===1,'a table row lights up'); await axe(p,'lit row')
 await save('off'); await p.goto(base+'/?a'); ok(await p.locator('.ask').count()===0,'off means off')
 console.log(bad.length?bad:'all good'); await b.close(); process.exit(bad.length?1:0)

@@ -67,4 +67,7 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - Tapping Steve plays a trick and shows a button that opens the question box (`ask.js`). On the homepage header `cover.js` sends the event `dffl:tap`.
 - The model is Gemma 4 on Cloudflare's free plan. It picks paragraph numbers and never writes to visitors. Keep it that way: made-up dive advice can hurt someone.
 - Off until the owner saves a key in WordPress. Never put a key or an account ID in this public repository.
-- `ask-check.mjs` checks it with a stand-in for Cloudflare. Not tested yet: Cloudflare's own reply, Safari and a real phone.
+- `ask-check.mjs` checks it with a stand-in for Cloudflare. Not tested yet: Safari and a real phone. Josh's key works; on Dec 31, 2026 the live site picked right first on 28 of 30 questions and turned down 14 of 14.
+- Since 1.3.0 Steve also searches the dive log and the wildlife list (`dffl/inc/ask-dives.php`). It reads `dives.json` and the `window.WILD=[...]` line of `app.js` in the dive directory once a day, so new dives need no theme update. Keep that line on one line. Links: `#dive/<id>`, `#wild/<id>`, `#map/<region>/<id>`.
+- Josh's and Amy's own notes that the dive site doesn't show are in `dffl_ask_notes()`. If a dive in `dives.json` gets `"josh":{"note":"..."}`, that one wins. Remarks about other divers and shops, and amounts of weight, were left out on purpose.
+- The dive log is never advice. `dffl_ask_advice()` keeps it away from questions about what somebody should do.

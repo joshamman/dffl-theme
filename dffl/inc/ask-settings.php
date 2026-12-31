@@ -37,6 +37,7 @@ add_action( 'admin_post_dffl_ask', static function () {
 	);
 	update_option( 'dffl_ask', $new, false );
 	delete_transient( 'dffl_ask_wait' );
+	delete_option( 'dffl_ask_dives' ); // Read the dive log again now.
 	delete_option( 'dffl_ask_error' );
 	$result = array( 'ok' => false, 'say' => '' );
 	if ( '' !== $token && $token !== $new['token'] && ! isset( $sent['forget'] ) ) {
@@ -82,7 +83,7 @@ function dffl_ask_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'Ask Steve', 'dffl' ); ?></h1>
-		<p><?php esc_html_e( 'Visitors ask a question in the search box, and Steve shows them the paragraph in your posts that answers it.', 'dffl' ); ?></p>
+		<p><?php esc_html_e( 'Visitors ask a question in the search box, and Steve shows them the paragraph, the dive or the animal that answers it.', 'dffl' ); ?></p>
 		<?php if ( is_array( $result ) && $result['say'] ) : ?>
 			<div class="notice inline <?php echo $result['ok'] ? 'notice-success' : 'notice-warning'; ?>"><p><?php echo esc_html( $result['say'] ); ?></p></div>
 		<?php endif; ?>
@@ -116,6 +117,12 @@ function dffl_ask_page() {
 			/* translators: 1: questions sent today, 2: daily limit. */
 			echo esc_html( sprintf( __( '%1$d of %2$d questions sent to Cloudflare. The count starts again at midnight UTC. After the last one, a plain word match answers until then.', 'dffl' ), is_array( $day ) && gmdate( 'Y-m-d' ) === $day[0] ? $day[1] : 0, DFFL_ASK_DAILY ) );
 		?></p>
+		<p><?php
+			$dives = dffl_ask_dives();
+			$maps  = count( array_filter( array_column( $dives, 'map' ) ) );
+			/* translators: 1: paragraphs, 2: dives, 3: animals. */
+			echo esc_html( sprintf( __( 'Steve can search %1$d paragraphs from your posts, %2$d dives and %3$d animals. New dives on the dive site join within a day.', 'dffl' ), count( dffl_ask_passages()['list'] ), $maps, count( $dives ) - $maps ) );
+		?></p>
 		<?php if ( is_array( $error ) ) : ?>
 			<p><?php
 				/* translators: 1: time since, 2: error message. */
@@ -124,7 +131,7 @@ function dffl_ask_page() {
 		<?php endif; ?>
 		<h2><?php esc_html_e( 'What to write next', 'dffl' ); ?></h2>
 		<?php if ( $missed && is_array( $missed ) ) : ?>
-			<p><?php esc_html_e( 'Visitors asked these, and your posts had no answer. Newest first.', 'dffl' ); ?></p>
+			<p><?php esc_html_e( 'Visitors asked these, and nothing on the site had an answer. Newest first.', 'dffl' ); ?></p>
 			<ul class="ul-disc">
 				<?php foreach ( $missed as $question => $times ) : ?>
 					<li><?php echo esc_html( $question . ( $times > 1 ? ' (' . $times . ')' : '' ) ); ?></li>
@@ -135,7 +142,7 @@ function dffl_ask_page() {
 				<?php wp_nonce_field( 'dffl_ask' ); submit_button( __( 'Clear the list', 'dffl' ), 'secondary', 'submit', false ); ?>
 			</form>
 		<?php else : ?>
-			<p><?php esc_html_e( 'Questions your posts don’t answer will show up here.', 'dffl' ); ?></p>
+			<p><?php esc_html_e( 'Questions the site doesn’t answer will show up here.', 'dffl' ); ?></p>
 		<?php endif; ?>
 	</div>
 	<?php
