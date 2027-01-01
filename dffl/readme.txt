@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,9 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.4.0 =
+* The menus link to the packing list at /pack, as soon as its folder is on the server.
 
 = 2.3.0 =
 * Every button, link, filter, slider and video has its own plain name in Google Analytics, such as site_menu_gear or home_trips_dives_roatan. What visitors type, comments and pokes at Steve are never counted.

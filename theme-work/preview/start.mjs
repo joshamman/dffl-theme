@@ -20,6 +20,8 @@ const blueprint={login:false,steps:[{step:'activateTheme',themeFolderName:'dffl'
  ...(process.env.ASK?[{step:'runPHP',code:"<?php require '/wordpress/wp-load.php'; update_option('dffl_ask',array('account'=>str_repeat('0',32),'token'=>'preview-only','show'=>'all'));"}]:[]),
  // COUNT=1 adds a stand-in for the Analytics plugin.
  ...(process.env.COUNT?[{step:'runPHP',code:"<?php require '/preview/analytics.php';"}]:[]),
+ // PACK=1 puts a stand-in for the packing list at /pack.
+ ...(process.env.PACK?[{step:'runPHP',code:"<?php @mkdir('/wordpress/pack'); file_put_contents('/wordpress/pack/index.html','<h1>Packing list</h1>');"}]:[]),
  // ADS=1 fills the ad places with made-up ads.
  ...(process.env.ADS?[{step:'runPHP',code:"<?php require '/preview/ads.php';"}]:[])]}
 writeFileSync(cache+'/blueprint-'+port+'.json',JSON.stringify(blueprint))

@@ -3,7 +3,7 @@
  * DFFL Tides. It writes to the site once, to put up the privacy page. No remote libraries or required plugins. Updates come from the Update URI.
  */
 defined( 'ABSPATH' ) || exit;
-define( 'DFFL_VERSION', '2.3.0' );
+define( 'DFFL_VERSION', '2.4.0' );
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );
@@ -177,10 +177,28 @@ function dffl_log_url() {
 	return dffl_setting( 'log_url' ) ?: home_url( '/log/' );
 }
 
-/** Menus made in WordPress get the link too, unless they already have it. */
+/** The packing list, or nothing until its folder is on the server beside /log and /dives. */
+function dffl_pack_url() {
+	static $there = null;
+	if ( null === $there ) {
+		$there = is_file( ABSPATH . 'pack/index.html' );
+	}
+	return $there ? home_url( '/pack/' ) : '';
+}
+
+/** Our own pages with something to print: address, then words. */
+function dffl_print_links() {
+	return array_diff_key( array( dffl_log_url() => __( 'Print your log', 'dffl' ), dffl_pack_url() => __( 'Packing list', 'dffl' ) ), array( '' => 1 ) );
+}
+
+/** Menus made in WordPress get these links too, unless they already have them. */
 add_filter( 'wp_nav_menu_items', static function ( $items, $args ) {
-	if ( in_array( $args->theme_location, array( 'primary', 'footer' ), true ) && false === strpos( $items, untrailingslashit( esc_url( dffl_log_url() ) ) ) ) {
-		$items .= '<li class="menu-item"><a href="' . esc_url( dffl_log_url() ) . '">' . esc_html__( 'Print your log', 'dffl' ) . '</a></li>';
+	if ( in_array( $args->theme_location, array( 'primary', 'footer' ), true ) ) {
+		foreach ( dffl_print_links() as $href => $text ) {
+			if ( false === strpos( $items, untrailingslashit( esc_url( $href ) ) ) ) {
+				$items .= '<li class="menu-item"><a href="' . esc_url( $href ) . '">' . esc_html( $text ) . '</a></li>';
+			}
+		}
 	}
 	return $items;
 }, 10, 2 );
@@ -196,7 +214,7 @@ function dffl_default_menu() {
 		$links[ $gear ] = __( 'Gear', 'dffl' );
 	}
 	$links[ dffl_dives_url( '#story' ) ] = __( 'Trip stories', 'dffl' );
-	$links[ dffl_log_url() ] = __( 'Print your log', 'dffl' );
+	$links += dffl_print_links();
 	echo '<ul class="tide-menu">';
 	foreach ( $links as $href => $text ) {
 		echo '<li><a href="' . esc_url( $href ) . '">' . esc_html( $text ) . '</a></li>';
