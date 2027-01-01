@@ -100,3 +100,12 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - `count.js` is the same file as `src/count.js` in joshamman/scuba (the dive site). Change both. `localStorage['dffl-count']` is 'yes' or 'no', `dffl-count-day` is when.
 - `COUNT=1 node preview/start.mjs` adds a stand-in for MonsterInsights. `node count-check.mjs <theme address> <dive site address>` checks both. `sh log-check.sh <address>` tries the log page's three addresses.
 - `dffl/inc/log-prompt.txt` and `log-words.json` are made in joshamman/scuba (log-pages). Don't edit them here. `DFFL_LOG_PAGES` in `log.php` must list every ready page.
+
+## Names in Google Analytics (2.3.0)
+
+- `dffl/assets/js/press.js` names every press: `<page>_<part>_<what was pressed>`, at most 40 letters, such as `site_menu_gear` or `home_trips_dives_story_roatan`. /dives has the same file (`src/press.js` there). /log has its own. Ads keep `ad_click`.
+- Never counted: what people type, comments, the cookie question, pokes at Steve, and any press before a yes.
+- A button whose words change, or don't say enough, gets its words in `WORDS`. A new part of a page goes in `PARTS`.
+- `press-check.mjs <theme address> <dive address> [names.json]` (COUNT=1 preview) presses everything on 24 pages and can write the list of names.
+- `dffl_privacy_changes()` in `inc/privacy.php` changes a sentence on the live privacy page with an update, only while that paragraph is still the one we wrote. If we start counting something new, check the page still tells the truth.
+- Run checks with `node --import ./offline.mjs`. It keeps them away from dffl.com and Google Analytics.

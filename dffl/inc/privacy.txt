@@ -46,7 +46,7 @@
 <!-- /wp:heading -->
 <!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
 <div class="wp-block-group priv-say"><!-- wp:paragraph -->
-<p>Some things are saved in your browser and never sent to us: dark or light mode, whether you sent Steve away, the fish you’ve found, how many times you’ve poked Steve, your answer about counting, and the log pages you make. “Forget this visit” at the bottom of the page clears the fish, the pokes and what you’ve read. To clear the rest, delete this site’s data in your browser.</p>
+<p>Some things are saved in your browser: dark or light mode, whether you sent Steve away, the fish you’ve found, how many times you’ve poked Steve, your answer about counting, and the log pages you make. We never get that list. If we count your visit, Google does hear which buttons you press to change it, except pokes at Steve. “Forget this visit” at the bottom of the page clears the fish, the pokes and what you’ve read. To clear the rest, delete this site’s data in your browser.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->

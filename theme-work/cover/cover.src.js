@@ -407,6 +407,7 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
     point(e); splash(mouse.x,mouse.y);
     const who=under();
     if (who==='steve') dispatchEvent(new CustomEvent('dffl:tap',{detail:{x:e.clientX,y:e.clientY}}));
+    if (who && who!=='steve') dispatchEvent(new CustomEvent('dffl:met',{detail:who}));
     if (who==='steve' && !steve.roll) steve.roll=1;
     else if (who==='turtle' && !turtle.roll) turtle.roll=1;
     else if (who==='shark') {gulp();shark.kick=1;for (let i=0;i<4;i++) splash(...toSea(...bend(1290+i*32,390+i*6)),5);}

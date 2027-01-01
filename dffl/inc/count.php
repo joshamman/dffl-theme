@@ -29,6 +29,7 @@ add_filter( 'monsterinsights_frontend_output_gtag_src', static function ( $src )
 
 add_action( 'wp_enqueue_scripts', static function () {
 	wp_enqueue_script( 'dffl-count', get_theme_file_uri( 'assets/js/count.js' ), array(), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_enqueue_script( 'dffl-press', get_theme_file_uri( 'assets/js/press.js' ), array( 'dffl-count' ), DFFL_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) ); // Names every press. The same file runs on /dives.
 }, 30 );
 
 // The head has run by now, so the address is known.

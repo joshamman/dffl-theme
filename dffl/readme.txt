@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.2.0
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.3.0 =
+* Every button, link, filter, slider and video has its own plain name in Google Analytics, such as site_menu_gear or home_trips_dives_roatan. What visitors type, comments and pokes at Steve are never counted.
+* The privacy page says more clearly what stays in the browser. Only that paragraph changes, and only if it has not been edited.
 
 = 2.2.0 =
 * Google Analytics waits for a yes from visitors in Europe, and from anyone whose browser doesn't say where it is. "Cookie settings" in the footer changes the answer. Works with MonsterInsights; its settings stay as they are.
