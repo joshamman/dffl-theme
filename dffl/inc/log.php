@@ -307,6 +307,12 @@ function dffl_log_screen() {
 			?></p>
 			<p><button class="button button-primary" name="dffl_log" value="1"><?php esc_html_e( 'Save', 'dffl' ); ?></button></p>
 		</form>
+		<h2><?php esc_html_e( 'Visitor limits', 'dffl' ); ?></h2>
+		<p><?php
+			/* translators: %s: an internet address. */
+			printf( esc_html__( 'This site sees your address as %s.', 'dffl' ), '<code>' . esc_html( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ?? '' ) ) ) . '</code>' );
+			echo ' ' . esc_html__( 'Open this screen on Wi-Fi, then on your phone with Wi-Fi off. The two addresses should differ. If they are the same, all visitors share one limit, and Steve may turn people away too soon.', 'dffl' );
+		?></p>
 		<h2><?php esc_html_e( 'Pages people made into a PDF', 'dffl' ); ?></h2>
 		<p><?php esc_html_e( 'Most made first. “…” stands for words a visitor wrote. Those never reach us.', 'dffl' ); ?></p>
 		<table class="widefat striped"><thead><tr><th><?php esc_html_e( 'Times', 'dffl' ); ?></th><th><?php esc_html_e( 'Started from', 'dffl' ); ?></th><th><?php esc_html_e( 'Pieces', 'dffl' ); ?></th><th><?php esc_html_e( 'Sliders', 'dffl' ); ?></th><th><?php esc_html_e( 'Last made', 'dffl' ); ?></th><th></th></tr></thead><tbody>
