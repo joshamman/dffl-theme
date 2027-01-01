@@ -161,7 +161,7 @@ function dffl_log_table() {
 /** Keeps a page's design if every word in it is ours. Anything else becomes "…". */
 function dffl_log_recipe( $lay ) {
 	static $ours;
-	$ours = $ours ?? array_flip( (array) json_decode( file_get_contents( __DIR__ . '/log-words.json' ), true ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$ours = $ours ?? array_flip( (array) json_decode( file_get_contents( __DIR__ . '/log-words.json' ), true ) ) + array( 'cells' => 1, 'more' => 1 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	$word = static function ( $v ) use ( $ours ) {
 		return is_string( $v ) && isset( $ours[ $v ] ) ? $v : '…';
 	};
@@ -191,7 +191,16 @@ function dffl_log_recipe( $lay ) {
 			}
 			foreach ( array( 'o', 'q', 's' ) as $k ) {
 				if ( isset( $b[ $k ] ) && is_array( $b[ $k ] ) ) {
-					$piece[ $k ] = array_map( static function ( $v ) use ( $word, $b ) {
+					$piece[ $k ] = array_map( static function ( $v ) use ( $word, $b, $ours, $k ) {
+						if ( 'cells' === $b['t'] && 'q' === $k ) {
+							return is_string( $v ) && preg_match( '~^\d{1,4}$~D', $v ) ? $v : '10'; // How wide a box is.
+						}
+						if ( 'cells' === $b['t'] && 'o' === $k && is_string( $v ) ) { // "what it holds~its name|unit". The unit is left out.
+							$at   = strpos( $v, '~' );
+							$key  = false === $at ? '' : substr( $v, 0, $at );
+							$name = explode( '|', false === $at ? $v : substr( $v, $at + 1 ) )[0];
+							return ( isset( $ours[ $key ] ) ? $key : '' ) . '~' . ( '' === $name ? '' : $word( $name ) );
+						}
 						return 'nums' === $b['t'] && '…' === $word( $v ) ? '…|' : $word( $v ); // A number needs its "|".
 					}, array_values( array_slice( $b[ $k ], 0, 40 ) ) );
 				}
