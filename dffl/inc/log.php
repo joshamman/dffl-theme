@@ -20,8 +20,8 @@ defined( 'ABSPATH' ) || exit;
 const DFFL_LOG_DAILY = 200; // Model calls a day, out of DFFL_ASK_DAILY.
 const DFFL_LOG_ROWS  = 5000; // Different pages to remember.
 const DFFL_LOG_SIZE  = 12000; // Longest recipe to keep, in bytes. The largest ready page is well under this.
-// The ready pages in layouts.js. Only these names are counted and shown to everyone.
-const DFFL_LOG_PAGES = array( 'cave', 'ccr', 'dffl', 'easy', 'empty', 'fish', 'four', 'free', 'kids', 'list', 'memory', 'notes', 'photo', 'simple', 'student', 'teach', 'tech', 'two', 'work' );
+// The ready pages in layouts.js, and "paper": built from a photo of a paper page. Only these names are counted.
+const DFFL_LOG_PAGES = array( 'cave', 'ccr', 'dffl', 'easy', 'empty', 'fish', 'four', 'free', 'kids', 'list', 'memory', 'notes', 'paper', 'photo', 'simple', 'student', 'teach', 'tech', 'two', 'work' );
 
 function dffl_log_ready() {
 	$key = dffl_ask_options();

@@ -8,6 +8,7 @@ post 'too long, 400' log-steve "{\"q\":\"$(printf 'a%.0s' $(seq 1 301))\"}"
 post 'other site, 403' log-steve '{"q":"big weight box"}' 'Origin: https://example.com'
 post 'bad key or no network, 503' log-steve '{"q":"big weight box","now":["no","date",{"x":1}]}'
 post 'page kept' log-made '{"from":"dffl","levels":"who2 weight4 gas0","lay":{"p":[[{"t":"line","k":"Date","x":0,"w":3,"h":9}],[]]}}'
+post 'from a photo of a paper page' log-made '{"from":"paper","lay":{"p":[[{"t":"line","k":"Date","x":0,"w":3,"h":9}],[]]}}'
 post 'own words become dots' log-made '{"from":"evilword","levels":"who9 <b>","lay":{"per":"9","p":[[{"t":"line","l":"My secret","x":999}],[]]}}'
 post 'nothing of ours' log-made '{"lay":{"p":[[{"t":"<script>"}],[]]}}'
 post 'not a page' log-made '{"lay":"x"}'
