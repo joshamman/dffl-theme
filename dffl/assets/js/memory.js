@@ -43,7 +43,7 @@
     const next = all.find(k => !log.found[k]), how = $('#found-how');
     $('#found-title').textContent = !got.length ? 'Fill this reef' : next ? `Your reef: ${got.length} of ${all.length}` : 'Your reef is full';
     how.replaceChildren(...(next ? [el('a', {href: where[next], textContent: ANIMALS[next][3]}), ' and something new moves in. '] : ['You found everything. ']), 'This browser remembers it, and nobody else can see\u00a0it.');
-    $('#forget').hidden = !got.length && !Object.keys(log.seen).length;
+    $('#forget').hidden = !got.length && !log.pokes && !Object.keys(log.seen).length;
   }
   const find = k => {
     if (log.found[k] || !ANIMALS[k]) return;
@@ -51,7 +51,13 @@
     note(`You found ${ANIMALS[k][2]}. It lives at the bottom of the page now.`);
     shared.steve?.play?.('loop');
   };
-  $('#forget')?.addEventListener('click', () => { log = shared.log.data = fresh(); log.visits = 1; try { localStorage.removeItem(KEY); } catch {} tank(); picks(); marks(); note('Done. This browser has forgotten your visit.'); });
+  $('#forget')?.addEventListener('click', () => { log = shared.log.data = fresh(); log.visits = 1; try { localStorage.removeItem(KEY); } catch {} tank(); picks(); marks(); pokes(); note('Done. This browser has forgotten your visit.'); });
+
+  /* Pokes at Steve, on the page and on the cover. The privacy page shows the number. It never leaves this browser. */
+  function pokes() { $$('[data-pokes]').forEach(e => { e.textContent = (log.pokes || 0).toLocaleString('en-US'); }); }
+  const poke = () => { log.pokes = (log.pokes || 0) + 1; save(); pokes(); $('#forget') && ($('#forget').hidden = false); };
+  document.addEventListener('click', e => { if (e.target.closest?.('.steve-play')) poke(); else if (e.target.closest?.('[data-poke]')) { poke(); shared.steve?.play?.(); } });
+  addEventListener('dffl:tap', poke); pokes();
 
   /* Reading counts. So does time spent. */
   const article = $('[data-read]');

@@ -288,6 +288,9 @@ function dffl_reading_header( $editorial, $comparison = false, $deck = '' ) {
 	$show_art = ! post_password_required() && ! is_attachment() && dffl_setting( 'show_hero_image' );
 	$featured = $show_art && has_post_thumbnail();
 	$poster   = $show_art && $editorial && ! $featured ? dffl_art_url( get_the_ID() ) : '';
+	if ( $show_art && ! $featured && is_privacy_policy() ) {
+		$poster = get_theme_file_uri( 'assets/images/privacy.svg' );
+	}
 	$basis    = $editorial ? dffl_reading_field( 'basis' ) : '';
 	$topics   = $editorial ? dffl_topics( get_the_ID() ) : array();
 	$lab      = $editorial && 'lights' === dffl_swim();

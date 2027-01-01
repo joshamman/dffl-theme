@@ -1,0 +1,146 @@
+<!-- wp:paragraph {"className":"priv-first"} -->
+<p class="priv-first">This is the dive site of Amy and Josh. There are no accounts here, and we don’t sell what we know about you. This page says what we collect, and why.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:group {"className":"priv-short","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-short"><!-- wp:paragraph -->
+<p>Turn off counting any time.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>We never get your dives.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Ask us to delete what we have.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-count","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-count"><!-- wp:heading -->
+<h2 class="wp-block-heading">Counting visits</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>We use Google Analytics to see which pages people read and how they found us. It sets cookies in your browser. It sends Google the page you’re on, what you press there, your kind of device and browser, and your rough location.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>If you seem to be in Europe, we ask first, and nothing goes to Google until you say yes. Elsewhere, counting is on until you turn it off. We guess where you are from your device’s time zone. If it doesn’t say, we ask.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>If your browser sends the Global Privacy Control signal, we never count you.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>You can change your mind any time with “Cookie settings” at the bottom of the page, or in the menu on our dive map. If you say no, the Google Analytics cookies are deleted from your browser. We ask again after a year.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Google deletes the details of your visits after 14 months at most, and that clock can start over each time you come back. Totals, such as how many people read a page, are kept longer. Google explains what it does with it in <a href="https://policies.google.com/privacy">its own privacy policy</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:html -->
+<p class="priv-do js-only"><button type="button" data-count-ask>Change your answer</button></p>
+<!-- /wp:html --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-browser","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-browser"><!-- wp:heading -->
+<h2 class="wp-block-heading">What your browser&nbsp;remembers</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Some things are saved in your browser and never sent to us: dark or light mode, whether you sent Steve away, the fish you’ve found, how many times you’ve poked Steve, your answer about counting, and the log pages you make. “Forget this visit” at the bottom of the page clears the fish, the pokes and what you’ve read. To clear the rest, delete this site’s data in your browser.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-steve","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-steve"><!-- wp:heading -->
+<h2 class="wp-block-heading">Asking Steve</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Steve is a fish with an AI. What you type to him goes to our site and then to Cloudflare, which runs the AI. Please leave out names and anything private.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>In the search box, we keep questions we couldn’t answer, so we know what to write next. We don’t keep who asked. On the log page, we don’t keep what you type.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>To stop one person from using up the AI, we keep a scrambled form of your internet address for about ten minutes.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-pokes","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-pokes"><!-- wp:heading -->
+<h2 class="wp-block-heading">Times you’ve poked Steve</h2>
+<!-- /wp:heading -->
+<!-- wp:html -->
+<p class="priv-score js-only"><b data-pokes aria-live="polite">0</b> <button type="button" data-poke>Poke Steve</button></p>
+<!-- /wp:html -->
+<!-- wp:paragraph -->
+<p>Your browser keeps this number, and nobody else can see it. Yes, we’d love to know.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-logs","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-logs"><!-- wp:heading -->
+<h2 class="wp-block-heading">Your dive logs</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Dive files you open on the log page stay on your device. We never get your dives. When you make a PDF, we keep which of our pieces were on the page and where, without any words you wrote. To stop people from running up the numbers, we keep a scrambled form of your internet address for about an hour.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>If you show Steve a photo of your paper log page, your browser reads it. The photo never leaves your device.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The code on a printed page holds that dive. Anyone who scans it can read it.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-video","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-video"><!-- wp:heading -->
+<h2 class="wp-block-heading">Videos and links</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Our dive map can play videos from YouTube. Nothing loads from YouTube until you press play. After that, YouTube’s own rules apply, and the same goes for any site we link to.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-paid","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-paid"><!-- wp:heading -->
+<h2 class="wp-block-heading">Paid links</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Some links to gear on dffl.com may be paid links to Dive Right In Scuba. If you buy something after using one, we may earn a commission. The shop tracks visits that come through those links, and its own privacy rules apply there.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-host","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-host"><!-- wp:heading -->
+<h2 class="wp-block-heading">Our web host</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Like almost every website, ours runs on a hosting company’s computers. They may keep a log of visits, including internet addresses, to keep the site safe and running.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"priv-part is-rights","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-rights"><!-- wp:heading -->
+<h2 class="wp-block-heading">Your rights</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>You can ask what we have about you, ask us to delete it, or complain to the privacy office in your country. Write to <a href="mailto:privacy@dffl.com">privacy@dffl.com</a>.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"priv-date"} -->
+<p class="priv-date">Last changed: [date]</p>
+<!-- /wp:paragraph -->

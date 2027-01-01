@@ -34,7 +34,7 @@ Pages can use the regular template or Full width for a page builder that supplie
 
 == Integrations and privacy ==
 
-The theme includes local fonts and scripts. No tracking library, account or plugin is required. The light/dark and pause choices can be remembered in browser local storage (dffl-skin, dffl-still, dffl-facts, dffl-steve when a visitor sends Steve away, and dffl-log for the animals a visitor has found). The dive strip can request public dives.json from the same site. The depth chart plots samples from the log. The maximum recorded depth can exceed the deepest plotted sample. It is for storytelling only. Four sample profiles are bundled for slow or offline connections. The three trip stills come from film/ in your chosen dive directory. Links open the independent dive app.
+The theme includes local fonts and scripts. No tracking library, account or plugin is required. The light/dark and pause choices can be remembered in browser local storage (dffl-skin, dffl-still, dffl-facts, dffl-steve when a visitor sends Steve away, and dffl-log for the animals a visitor has found and how often they poked Steve). The dive strip can request public dives.json from the same site. The depth chart plots samples from the log. The maximum recorded depth can exceed the deepest plotted sample. It is for storytelling only. Four sample profiles are bundled for slow or offline connections. The three trip stills come from film/ in your chosen dive directory. Links open the independent dive app.
 
 A click on an ad is sent to Google Analytics as ad_click, only when the site already runs it. Ad code from another company can add its own cookies and tracking, so review consent before you paste any. PNG pictures in posts get a WebP copy beside the original in uploads; the copy is deleted with the picture.
 
@@ -62,6 +62,8 @@ Fonts are distributed under their respective SIL Open Font Licenses in assets/fo
 = 2.2.0 =
 * Google Analytics waits for a yes from visitors in Europe, and from anyone whose browser doesn't say where it is. "Cookie settings" in the footer changes the answer. Works with MonsterInsights; its settings stay as they are.
 * Steve can set up dive log pages at /log. Appearance, Log pages has his switch and the pages people made.
+* A privacy page, with its own look. The first time this version runs it puts the page up at /privacy-policy/ and picks it under Settings, Privacy, unless the site already has one. It is an ordinary page after that, and updates leave it alone.
+* The privacy page shows how many times you have poked Steve. Only your browser knows.
 
 = 2.1.1 =
 * Topic pages are headed with just their name, and have a title, words and a picture when shared, unless an SEO plugin already adds them.

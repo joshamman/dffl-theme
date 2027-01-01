@@ -1,6 +1,6 @@
 <?php
 /**
- * DFFL Tides. No activation writes, remote libraries or required plugins. Updates come from the Update URI.
+ * DFFL Tides. It writes to the site once, to put up the privacy page. No remote libraries or required plugins. Updates come from the Update URI.
  */
 defined( 'ABSPATH' ) || exit;
 define( 'DFFL_VERSION', '2.2.0' );
@@ -14,6 +14,7 @@ require_once get_theme_file_path( 'inc/ads.php' );
 require_once get_theme_file_path( 'inc/speed.php' );
 require_once get_theme_file_path( 'inc/share.php' );
 require_once get_theme_file_path( 'inc/count.php' );
+require_once get_theme_file_path( 'inc/privacy.php' );
 require_once get_theme_file_path( 'inc/log.php' );
 
 function dffl_setup() {
