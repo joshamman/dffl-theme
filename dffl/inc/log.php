@@ -193,7 +193,7 @@ function dffl_log_recipe( $lay ) {
 				if ( isset( $b[ $k ] ) && is_array( $b[ $k ] ) ) {
 					$piece[ $k ] = array_map( static function ( $v ) use ( $word, $b, $ours, $k ) {
 						if ( 'cells' === $b['t'] && 'q' === $k ) {
-							return is_string( $v ) && preg_match( '~^\d{1,4}$~D', $v ) ? $v : '10'; // How wide a box is.
+							return is_numeric( $v ) ? max( 1, min( 9999, (int) $v ) ) : 10; // How wide a box is.
 						}
 						if ( 'cells' === $b['t'] && 'o' === $k && is_string( $v ) ) { // "what it holds~its name|unit". The unit is left out.
 							$at   = strpos( $v, '~' );

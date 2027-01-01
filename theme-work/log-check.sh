@@ -9,7 +9,7 @@ post 'other site, 403' log-steve '{"q":"big weight box"}' 'Origin: https://examp
 post 'bad key or no network, 503' log-steve '{"q":"big weight box","now":["no","date",{"x":1}]}'
 post 'page kept' log-made '{"from":"dffl","levels":"who2 weight4 gas0","lay":{"p":[[{"t":"line","k":"Date","x":0,"w":3,"h":9}],[]]}}'
 post 'from a photo of a paper page' log-made '{"from":"paper","lay":{"p":[[{"t":"line","k":"Date","x":0,"w":3,"h":9}],[]]}}'
-post 'a row of boxes' log-made '{"from":"paper","lay":{"p":[[{"t":"cells","l":"Mine","o":["date~Date","depth~Max depth|ft","bad~My secret"],"q":["10","20","x"],"x":0,"w":12,"h":7},{"t":"notes","k":"more","x":0,"w":12,"h":9},{"t":"box","s":"plan","x":0,"w":6,"h":20}],[]]}}'
+post 'a row of boxes' log-made '{"from":"paper","lay":{"p":[[{"t":"cells","l":"Mine","o":["date~Date","depth~Max depth|ft","bad~My secret"],"q":[10,20,"x"],"x":0,"w":12,"h":7},{"t":"notes","k":"more","x":0,"w":12,"h":9},{"t":"box","s":"plan","x":0,"w":6,"h":20}],[]]}}'
 post 'own words become dots' log-made '{"from":"evilword","levels":"who9 <b>","lay":{"per":"9","p":[[{"t":"line","l":"My secret","x":999}],[]]}}'
 post 'nothing of ours' log-made '{"lay":{"p":[[{"t":"<script>"}],[]]}}'
 post 'not a page' log-made '{"lay":"x"}'
