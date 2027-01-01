@@ -60,7 +60,8 @@ Fonts are distributed under their respective SIL Open Font Licenses in assets/fo
 == Changelog ==
 
 = 2.4.0 =
-* The menus link to the packing list at /pack, as soon as its folder is on the server.
+* One menu on the whole site: Our Dives, Trip Stories, Gear, Dive Log, Packing List and About, with icons. /dives, /log and /pack have the same one.
+* The packing list shows up as soon as its folder is on the server. Menus made in WordPress are no longer used.
 
 = 2.3.0 =
 * Every button, link, filter, slider and video has its own plain name in Google Analytics, such as site_menu_gear or home_trips_dives_roatan. What visitors type, comments and pokes at Steve are never counted.

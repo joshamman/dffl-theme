@@ -61,8 +61,8 @@ function dffl_guide() {
 				<p><?php esc_html_e( 'Review the site title, tagline, uploaded logo and browser icon. Check the organization logo and social previews separately in your SEO plugin.', 'dffl' ); ?></p>
 				<h3><a href="<?php echo esc_url( dffl_journal_url() ); ?>"><?php esc_html_e( 'Preview the posts page', 'dffl' ); ?></a></h3>
 				<p><?php echo 'page' === get_option( 'show_on_front' ) ? esc_html__( 'You have a static homepage. Pick a posts page under Settings → Reading to display the magazine there.', 'dffl' ) : esc_html__( 'Your homepage shows the latest posts. The interactive cover appears on the first page. Choose a story in Magazine cover to feature an older post.', 'dffl' ); ?></p>
-				<h3><a href="<?php echo esc_url( admin_url( 'nav-menus.php' ) ); ?>"><?php esc_html_e( 'Review both menus', 'dffl' ); ?></a></h3>
-				<p><?php esc_html_e( 'Check for links left over from the news site. The default menu links to Journal, Gear and Trip stories. File equipment posts under Gear and use tags for product types.', 'dffl' ); ?></p>
+				<h3><?php esc_html_e( 'The menu', 'dffl' ); ?></h3>
+				<p><?php esc_html_e( 'The blog, the dives, the dive log and the packing list share one menu, so its links are part of the theme. File equipment posts under Gear and trips under Trip Stories, and they show up behind those links.', 'dffl' ); ?></p>
 				<h3><a href="<?php echo esc_url( admin_url( 'widgets.php' ) ); ?>"><?php esc_html_e( 'Place widgets and forms', 'dffl' ); ?></a></h3>
 				<p><?php esc_html_e( 'Choose before or after the journal feed, after an article or in the footer. Check Inactive Widgets for blocks from a previous theme. Test a form in both modes.', 'dffl' ); ?></p>
 				<h3><a href="<?php echo esc_url( dffl_dives_url( '#dive/52' ) ); ?>"><?php esc_html_e( 'Check the dive log connection', 'dffl' ); ?></a></h3>

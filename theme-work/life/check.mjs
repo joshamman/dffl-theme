@@ -15,7 +15,7 @@ const card=p.locator('.tide-card a').first(); const pre=await state(p); await ca
 await p.locator('.steve-play').evaluate(e=>e.click()); ok(await p.evaluate(()=>!!dffl.steve.state.trick),'a tap starts a trick'); await wait(500); await shot(p,'c4')
 await p.locator('.steve-bye').evaluate(e=>e.click()); await wait(1800); s=await state(p); ok(s[0]==='away'&&s[2],'the cross sends him away'); await shot(p,'c5')
 await p.goto(base+'/'); await wait(2500); s=await state(p); ok(s[0]==='away','gone on the homepage as well'); await shot(p,'c6')
-await p.locator('.tide-header [data-steve-call]').click(); await wait(2500); ok((await state(p))[0]!=='away','the header fish calls him back'); await shot(p,'c7')
+await p.locator('.dm-tools [data-steve-call]').click(); await wait(2500); ok((await state(p))[0]!=='away','the header fish calls him back'); await shot(p,'c7')
 await p.locator('.tide-trips').scrollIntoViewIfNeeded(); await wait(700); await p.locator('.tide-trips a[data-clip]').first().hover(); await wait(2500); await shot(p,'c8'); console.log('clip',await p.evaluate(()=>[document.querySelector('.tide-trips a')?.className,document.querySelector('.tide-trips video')?.src]))
 await p.evaluate(()=>scrollTo(0,1e6)); await wait(2500); await shot(p,'c9'); ok(await p.evaluate(()=>document.querySelector('.reef').classList.contains('is-live')),'the reef is alive')
 await p.locator('.reef-controls [data-pause]').click(); await wait(700); ok(await p.evaluate(()=>document.documentElement.dataset.paused==='true'&&document.querySelector('.steve').hidden),'pause stops everything'); await shot(p,'c10')

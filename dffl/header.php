@@ -16,36 +16,8 @@ addEventListener('pagereveal',function(e){var t=e.viewTransition,d=document.docu
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'dffl' ); ?></a>
-<header class="tide-header<?php echo dffl_setting( 'sticky_header' ) ? ' is-sticky' : ''; ?>">
-<?php
-$button_text = dffl_setting( 'show_nav_cta' ) ? dffl_setting( 'nav_cta' ) : '';
-$button_href = dffl_setting( 'nav_cta_url' ) ?: dffl_dives_url();
-?>
-<div class="wrap tide-bar">
-	<?php dffl_brand(); ?>
-	<nav class="tide-nav" id="tide-nav" aria-label="<?php esc_attr_e( 'Main menu', 'dffl' ); ?>">
-		<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'tide-menu', 'fallback_cb' => 'dffl_default_menu' ) ); ?>
-		<?php if ( $button_text ) : ?>
-			<a class="dive-link compact-link" href="<?php echo esc_url( $button_href ); ?>"><?php echo dffl_icon( 'mask' ) . esc_html( $button_text ); ?></a>
-		<?php endif; ?>
-	</nav>
-	<div class="tide-actions">
-		<?php if ( dffl_setting( 'show_search' ) ) : ?>
-			<button class="icon-button js-only" data-search-open aria-haspopup="dialog" aria-label="<?php esc_attr_e( 'Search articles', 'dffl' ); ?>"><?php echo dffl_icon( 'search' ); ?></button>
-			<noscript><?php get_search_form(); ?></noscript>
-		<?php endif; ?>
-			<?php if ( dffl_has_steve() ) : ?>
-				<button class="icon-button js-only steve-switch" data-steve-call aria-pressed="true" data-send="<?php esc_attr_e( 'Send Steve away', 'dffl' ); ?>" data-call="<?php esc_attr_e( 'Call Steve back', 'dffl' ); ?>"><?php echo dffl_icon( 'fish' ); ?></button>
-			<?php endif; ?>
-			<?php if ( dffl_setting( 'show_theme_switch' ) ) : ?>
-			<button class="icon-button js-only" data-skin aria-label="<?php esc_attr_e( 'Dark mode', 'dffl' ); ?>" aria-pressed="false"><?php echo dffl_icon( 'moon' ) . dffl_icon( 'sun' ); ?></button>
-		<?php endif; ?>
-		<?php if ( $button_text ) : ?>
-			<a class="dive-link" href="<?php echo esc_url( $button_href ); ?>"><?php echo dffl_icon( 'mask' ) . esc_html( $button_text ); ?></a>
-		<?php endif; ?>
-		<button class="icon-button js-only" data-menu aria-expanded="false" aria-controls="tide-nav" aria-label="<?php esc_attr_e( 'Menu', 'dffl' ); ?>"><?php echo dffl_icon( 'menu' ) . dffl_icon( 'close' ); ?></button>
-	</div>
-</div>
+<header class="tide-header dm<?php echo dffl_setting( 'sticky_header' ) ? ' is-sticky' : ''; ?>" id="site-menu">
+<?php dffl_menu(); ?>
 </header>
 <?php if ( dffl_setting( 'show_search' ) ) : ?>
 <dialog id="tide-search" aria-labelledby="search-title">

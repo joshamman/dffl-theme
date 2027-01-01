@@ -109,3 +109,7 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - `press-check.mjs <theme address> <dive address> [names.json]` (COUNT=1 preview) presses everything on 24 pages and can write the list of names.
 - `dffl_privacy_changes()` in `inc/privacy.php` changes a sentence on the live privacy page with an update, only while that paragraph is still the one we wrote. If we start counting something new, check the page still tells the truth.
 - Run checks with `node --import ./offline.mjs`. It keeps them away from dffl.com and Google Analytics.
+
+## The shared menu (2.4.0)
+
+The blog, /dives, /log and /pack show one menu. Its names, order, addresses and icons are in `site-menu/menu.json` in the private repo joshamman/scuba. Never edit `dffl/assets/menu/` by hand. To change a name: edit menu.json, run `python3 site-menu/build.py --theme <this repo>` there, then make a theme release here and upload /dives, /log and /pack. `inc/menu.php` prints it, marks the current page and leaves out Packing List until /pack exists. WordPress menus are not used any more.

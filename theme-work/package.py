@@ -14,7 +14,7 @@ archive=root/('dffl-'+name+'.zip')
 assert "'"+name+"'" in (source/'functions.php').read_text() and '\nStable tag: '+name+'\n' in (source/'readme.txt').read_text()
 files=sorted(p for p in source.rglob('*') if p.is_file() and not any(x.startswith('.') for x in p.relative_to(root).parts))
 for f in files:
-    assert f.suffix in ['.txt','.webp','.woff2','.svg','.png','.php','.css','.js','.json'] and not f.is_symlink()
+    assert f.suffix in ['.txt','.webp','.woff2','.svg','.png','.php','.css','.js','.json','.html'] and not f.is_symlink()
     if f.suffix=='.php':
         for ext in ('php7.4.33','php'):
             subprocess.run(['/Applications/MAMP/bin/php/'+ext+'/bin/php','-l',str(f)],stdout=subprocess.DEVNULL,check=True)

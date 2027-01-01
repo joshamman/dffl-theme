@@ -31,25 +31,18 @@
 		</section>
 		<div class="tide-map">
 			<nav aria-labelledby="foot-read">
-				<h2 id="foot-read"><?php esc_html_e( 'Read', 'dffl' ); ?></h2>
-				<?php
-				ob_start();
-				wp_nav_menu( array( 'theme_location' => 'footer', 'container' => false, 'menu_class' => 'tide-menu', 'depth' => 1, 'fallback_cb' => 'dffl_default_menu' ) );
-				$menu = ob_get_clean();
-				echo $menu; // phpcs:ignore
-				?>
-				<?php
-				$about = get_page_by_path( 'about' );
-				if ( $about && 'publish' === $about->post_status && false === strpos( $menu, esc_url( get_permalink( $about ) ) ) ) :
-					?>
-					<ul><li><a href="<?php echo esc_url( get_permalink( $about ) ); ?>"><?php esc_html_e( 'About us', 'dffl' ); ?></a></li></ul>
-				<?php endif; ?>
+				<h2 id="foot-read"><?php esc_html_e( 'On DFFL', 'dffl' ); ?></h2>
+				<ul>
+					<?php foreach ( dffl_menu_list() as $href => $label ) : ?>
+						<li><a href="<?php echo esc_url( $href ); ?>"><?php echo esc_html( $label ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
 			</nav>
 			<nav aria-labelledby="foot-dive">
 				<h2 id="foot-dive"><?php esc_html_e( 'Dive with us', 'dffl' ); ?></h2>
 				<ul>
 					<?php
-					foreach ( array( 'places/roatan/' => 'Roatán', 'places/bayahibe/' => 'Bayahibe', 'places/dominica/' => 'Dominica', 'places/gilboa-quarry/' => 'Gilboa Quarry', 'places/baptist-lake/' => 'Baptist Lake', 'places/wildlife/' => __( 'Fish we’ve met', 'dffl' ), '#log' => __( 'The whole logbook', 'dffl' ) ) as $route => $label ) :
+					foreach ( array( 'places/roatan/' => 'Roatán', 'places/bayahibe/' => 'Bayahibe', 'places/dominica/' => 'Dominica', 'places/gilboa-quarry/' => 'Gilboa Quarry', 'places/baptist-lake/' => 'Baptist Lake', 'places/wildlife/' => __( 'Fish we’ve met', 'dffl' ), '#log' => __( 'Every Dive', 'dffl' ) ) as $route => $label ) :
 						?>
 						<li><a href="<?php echo esc_url( dffl_dives_url( $route ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
 					<?php endforeach; ?>

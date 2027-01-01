@@ -14,6 +14,7 @@ require_once get_theme_file_path( 'inc/ads.php' );
 require_once get_theme_file_path( 'inc/speed.php' );
 require_once get_theme_file_path( 'inc/share.php' );
 require_once get_theme_file_path( 'inc/count.php' );
+require_once get_theme_file_path( 'inc/menu.php' );
 require_once get_theme_file_path( 'inc/privacy.php' );
 require_once get_theme_file_path( 'inc/log.php' );
 
@@ -29,10 +30,6 @@ function dffl_setup() {
 	add_theme_support( 'wc-product-gallery-lightbox' );
 	add_theme_support( 'wc-product-gallery-slider' );
 	add_editor_style( 'assets/css/editor.css' );
-	register_nav_menus( array(
-		'primary' => __( 'Main navigation', 'dffl' ),
-		'footer' => __( 'Footer navigation', 'dffl' ),
-	) );
 }
 add_action( 'after_setup_theme', 'dffl_setup' );
 
@@ -147,79 +144,12 @@ function dffl_has_footer_widgets() {
 	return false;
 }
 
-function dffl_brand() {
-	$style = dffl_setting( 'brand_style' );
-	if ( 'lockup' === $style && has_custom_logo() ) {
-		the_custom_logo();
-		return;
-	}
-	$logo = array( 'lockup' => 'header', 'wordmark' => 'type-header', 'badge' => 'primary' );
-	?>
-	<a class="tide-brand is-<?php echo esc_attr( $style ); ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) . ' • ' . __( 'Home', 'dffl' ) ); ?>">
-		<?php if ( ! isset( $logo[ $style ] ) ) : ?>
-			<?php bloginfo( 'name' ); ?>
-		<?php else : ?>
-			<img alt="DFFL" src="<?php echo esc_url( get_theme_file_uri( 'assets/logos/' . $logo[ $style ] . '.svg' ) ); ?>">
-			<?php if ( 'badge' !== $style ) : ?>
-				<img class="reverse" alt="DFFL" src="<?php echo esc_url( get_theme_file_uri( 'assets/logos/' . $logo[ $style ] . '-dark.svg' ) ); ?>">
-			<?php endif; ?>
-		<?php endif; ?>
-	</a>
-	<?php
-}
-
 function dffl_dives_url( $route = '' ) {
 	return trailingslashit( dffl_setting( 'dives_url' ) ?: home_url( '/dives/' ) ) . $route;
 }
 
-/** The page where you print your own dive log. */
-function dffl_log_url() {
-	return dffl_setting( 'log_url' ) ?: home_url( '/log/' );
-}
-
-/** The packing list, or nothing until its folder is on the server beside /log and /dives. */
-function dffl_pack_url() {
-	static $there = null;
-	if ( null === $there ) {
-		$there = is_file( ABSPATH . 'pack/index.html' );
-	}
-	return $there ? home_url( '/pack/' ) : '';
-}
-
-/** Our own pages with something to print: address, then words. */
-function dffl_print_links() {
-	return array_diff_key( array( dffl_log_url() => __( 'Print your log', 'dffl' ), dffl_pack_url() => __( 'Packing list', 'dffl' ) ), array( '' => 1 ) );
-}
-
-/** Menus made in WordPress get these links too, unless they already have them. */
-add_filter( 'wp_nav_menu_items', static function ( $items, $args ) {
-	if ( in_array( $args->theme_location, array( 'primary', 'footer' ), true ) ) {
-		foreach ( dffl_print_links() as $href => $text ) {
-			if ( false === strpos( $items, untrailingslashit( esc_url( $href ) ) ) ) {
-				$items .= '<li class="menu-item"><a href="' . esc_url( $href ) . '">' . esc_html( $text ) . '</a></li>';
-			}
-		}
-	}
-	return $items;
-}, 10, 2 );
-
 function dffl_journal_url() {
 	return ( get_option( 'page_for_posts' ) && 'page' === get_option( 'show_on_front' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' );
-}
-
-function dffl_default_menu() {
-	$links = array( dffl_journal_url() . '#articles' => __( 'Journal', 'dffl' ) );
-	$gear = dffl_gear_url();
-	if ( $gear ) {
-		$links[ $gear ] = __( 'Gear', 'dffl' );
-	}
-	$links[ dffl_dives_url( '#story' ) ] = __( 'Trip stories', 'dffl' );
-	$links += dffl_print_links();
-	echo '<ul class="tide-menu">';
-	foreach ( $links as $href => $text ) {
-		echo '<li><a href="' . esc_url( $href ) . '">' . esc_html( $text ) . '</a></li>';
-	}
-	echo '</ul>';
 }
 
 if ( is_admin() ) {

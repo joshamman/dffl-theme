@@ -1,5 +1,5 @@
 /* Tides • Shared rhythm and controls. Leave plugin and block class APIs intact. */
-:root{--dffl-header-height:0px;--rule:color-mix(in srgb,var(--dffl-text) 21%,transparent);--bar:clamp(4.25rem,5.9vw,5.5rem);--dffl-logo-width:174px;--gutter:5vw;scroll-padding-top:calc(var(--dffl-header-height) + var(--wp-admin--admin-bar--height,0px) + 1rem)}
+:root{--dffl-header-height:0px;--rule:color-mix(in srgb,var(--dffl-text) 21%,transparent);--bar:65px;--gutter:5vw;scroll-padding-top:calc(var(--dffl-header-height) + var(--wp-admin--admin-bar--height,0px) + 1rem)}
 :root:has(.tide-header.is-sticky){--dffl-header-height:var(--bar)}
 body{margin:0;font:var(--dffl-type-body);background:var(--dffl-bg);color:var(--dffl-text);-webkit-font-smoothing:antialiased}
 body :where(*, *::before, *::after){box-sizing:border-box}
@@ -34,26 +34,7 @@ svg.icon{display:inline-block;width:1.38rem;height:1.38rem;vertical-align:middle
 .tide-header.is-sticky{position:sticky;top:var(--wp-admin--admin-bar--height,0px)}
 .tide-bar,.tide-actions,.tide-menu,.tide-menu li,.tide-menu a{display:flex;align-items:center}
 .tide-bar{min-height:var(--bar);justify-content:space-between;gap:clamp(.5rem,2vw,2.3rem);padding-block:.6rem}
-.tide-brand,.tide-bar .custom-logo-link{display:block;flex:none;width:var(--dffl-logo-width);max-width:42vw;text-transform:uppercase;font:900 1.55rem/1 var(--dffl-display);color:inherit;text-decoration:none;overflow-wrap:anywhere}
-.tide-brand img,.tide-bar .custom-logo{width:100%;height:auto;display:block;max-height:calc(var(--bar) - 1.25rem);object-fit:contain;object-position:left}
-.tide-brand.is-badge{width:min(var(--bar) - 1.25rem,var(--dffl-logo-width))}
-.tide-brand .reverse,[data-theme=dark] .tide-brand:has(.reverse) img:first-child,[data-theme=dark] [data-skin] .icon:first-child,[data-theme=light] [data-skin] .icon:last-child,.icon-button[data-menu],[data-menu][aria-expanded=false] .icon:last-child,[data-menu][aria-expanded=true] .icon:first-child{display:none}
-[data-theme=dark] .tide-brand .reverse{display:block}
-.tide-menu,.tide-nav ul{padding:0;list-style:none;margin:0}
-.tide-menu{gap:.25rem clamp(.8rem,2.3vw,2.5rem);flex-wrap:wrap}
-.tide-menu li{position:relative}
-.tide-menu a{font:700 .94rem/1.2 var(--dffl-body);color:inherit;min-height:44px;text-decoration:none;overflow-wrap:anywhere}
-.tide-menu a:hover,.tide-menu .current-menu-item>a,.tide-credit :is(a,button):hover{text-decoration:underline;text-decoration-color:var(--dffl-signal);text-decoration-thickness:3px;text-underline-offset:6px}
-.tide-nav .sub-menu{background:var(--dffl-bg);box-shadow:0 12px 32px #001d3128;min-width:13rem;max-width:85vw;padding:.5rem 1.25rem;border-top:3px solid var(--dffl-signal)}
-.tide-nav .sub-menu li{display:block}
-.tide-nav .sub-menu .sub-menu{border:0;box-shadow:none;padding:0 .75rem;min-width:0}
-.tide-nav .sub-menu a{font-size:.94rem}
-.tide-nav .menu-item-has-children>a::after{content:"";width:.42rem;height:.42rem;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:-.14rem 0 0 .65rem}
-@media(min-width:1051px){
- .tide-nav .tide-menu>li>.sub-menu{display:none;position:absolute;top:100%;inset-inline-start:-1rem;max-height:75vh;overflow:auto}
- .tide-nav .tide-menu>li:is(:focus-within,:hover)>.sub-menu{display:block}
-}
-.tide-actions{gap:3px}
+[data-theme=dark] [data-skin] .icon:first-child,[data-theme=light] [data-skin] .icon:last-child,.icon-button[data-menu],[data-menu][aria-expanded=false] .icon:last-child,[data-menu][aria-expanded=true] .icon:first-child{display:none}
 .dive-link{color:var(--dffl-bg);background:var(--dffl-text);margin-inline-start:.8rem;padding:.7rem 1.12rem}
 .dive-link:hover{background:var(--dffl-link)}
 .dive-link .icon{width:1.5rem;height:1.5rem}
@@ -109,29 +90,15 @@ svg.icon{display:inline-block;width:1.38rem;height:1.38rem;vertical-align:middle
 .colophon{color:var(--dffl-parchment);font:900 clamp(1.7rem,3vw,3.4rem)/1 var(--dffl-display);letter-spacing:-.01em;text-transform:uppercase;text-decoration:none}
 .tide-credit{padding:1.35rem 0;justify-content:start;gap:1rem 2rem;font-size:.765rem;color:var(--dffl-mist);border-top:1px solid #82d9a450}
 .tide-credit :is(a,button){color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.tide-credit button{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.tide-credit :is(a,button):hover{text-decoration:underline;text-decoration-color:var(--dffl-signal);text-decoration-thickness:3px;text-underline-offset:6px}
 .tide-credit span{margin-inline-end:auto}
 .woocommerce-page #container{width:min(90%,var(--dffl-container));margin:3rem auto}
 
 @media(max-width:1050px){
  .tide-header.is-sticky{top:var(--wp-admin--admin-bar--height,0px)}
- .js [data-menu]{display:flex}
- .tide-bar{flex-wrap:wrap}
- .tide-nav{order:3;width:100%}
- .js .tide-nav{display:none;position:absolute;inset:100% 0 auto;padding:1rem 5% 2rem;background:var(--dffl-bg);max-height:75dvh;overflow:auto;border-top:1px solid var(--rule);box-shadow:0 12px 30px #001d3133}
- .js .tide-nav.open{display:block}
- .tide-nav .tide-menu,.tide-nav .tide-menu li{display:block}
- .tide-nav .tide-menu a{font:800 1.55rem/1.2 var(--dffl-display);padding:.65rem 0}
- .tide-nav .tide-menu .sub-menu a{font:650 1rem/1.3 var(--dffl-body)}
- .tide-nav .tide-menu .sub-menu{box-shadow:none;border-top:0;padding:0 1.2rem}
- .tide-nav .menu-item-has-children>a:after{display:none}
  .dffl-grid:not(.layout-list){--cols:2}
 }
 @media(max-width:640px){
- .tide-brand,.tide-bar .custom-logo-link{max-width:min(41vw,9.375rem)}
- .tide-actions{gap:0}
- .tide-actions .dive-link{display:none}
- .tide-menu{column-gap:1.1rem}
- .tide-bar{gap:0}
  .dffl-grid:not(.layout-list){--cols:1;gap:2.3rem}
  .layout-list .tide-card{flex-direction:column;gap:1rem}
  .layout-list .tide-thumb{max-width:none}
@@ -173,12 +140,3 @@ html[data-motion=off] .tide-card:is(:hover,:focus-within) img,html[data-motion=o
 .tide-footer .wpcf7-form { color-scheme: dark }
 :where([data-theme=dark],.tide-footer) :where(.wpforms-container) { --wpforms-label-color:var(--dffl-paper); --wpforms-label-sublabel-color:var(--dffl-mist); --wpforms-label-error-color:#ffad86 }
 .dive-link{overflow-wrap:anywhere}
-.tide-actions .dive-link{max-width:16rem}
-.dive-link.compact-link{display:none}
-@media(max-width:640px){.dive-link.compact-link{display:inline-flex;margin:1rem 0 .4rem}}
-@media(min-width:1051px) and (pointer:coarse){
- .tide-nav .tide-menu>li:is(:focus-within,:hover)>.sub-menu{display:block}
-}
-html:not(.js) .tide-actions{flex-wrap:wrap;max-width:100%}
-html:not(.js) .tide-actions noscript{max-width:100%}
-html:not(.js) .tide-actions form{margin:.75rem 0}

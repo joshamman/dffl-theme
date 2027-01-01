@@ -1,0 +1,60 @@
+[
+ {
+  "at": "dives",
+  "name": "Our Dives",
+  "url": "https://dffl.com/dives/"
+ },
+ {
+  "at": "stories",
+  "name": "Trip Stories",
+  "url": "https://dffl.com/category/trip-stories/"
+ },
+ {
+  "at": "gear",
+  "name": "Gear",
+  "url": "https://dffl.com/category/gear/"
+ },
+ {
+  "at": "log",
+  "name": "Dive Log",
+  "url": "https://dffl.com/log/"
+ },
+ {
+  "at": "pack",
+  "name": "Packing List",
+  "url": "https://dffl.com/pack/"
+ },
+ {
+  "at": "about",
+  "name": "About",
+  "url": "https://dffl.com/about/"
+ },
+ {
+  "go": "map",
+  "name": "Map",
+  "icon": "",
+  "at": "dives-map",
+  "url": "https://dffl.com/dives/#map"
+ },
+ {
+  "go": "story",
+  "name": "Trips",
+  "icon": "",
+  "at": "dives-story",
+  "url": "https://dffl.com/dives/#story"
+ },
+ {
+  "go": "log",
+  "name": "Every Dive",
+  "icon": "",
+  "at": "dives-log",
+  "url": "https://dffl.com/dives/#log"
+ },
+ {
+  "go": "wild",
+  "name": "Wildlife",
+  "icon": "",
+  "at": "dives-wild",
+  "url": "https://dffl.com/dives/#wild"
+ }
+]

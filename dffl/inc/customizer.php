@@ -22,15 +22,6 @@ function dffl_settings_schema() {
 		$fields[ $key ] = compact( 'section', 'type', 'default', 'label', 'description' ) + $args;
 	};
 
-	$add( 'brand_style', 'select', 'lockup', __( 'Header identity', 'dffl' ), __( 'The full logo uses your Site Identity upload when available.', 'dffl' ), array(
-		'choices' => array(
-			'lockup'   => __( 'Full logo', 'dffl' ),
-			'wordmark' => __( 'Wordmark', 'dffl' ),
-			'badge'    => __( 'Circular badge', 'dffl' ),
-			'title'    => __( 'Site title', 'dffl' ),
-		),
-	) );
-	$add( 'logo_width', 'number', 174, __( 'Logo width (px)', 'dffl' ), '', array( 'min' => 110, 'max' => 260, 'unit' => 'px' ) );
 	$add( 'sticky_header', 'checkbox', true, __( 'Keep the header in view', 'dffl' ) );
 	$add( 'show_search', 'checkbox', true, __( 'Show search', 'dffl' ) );
 	$add( 'show_theme_switch', 'checkbox', true, __( 'Let readers switch light and dark modes', 'dffl' ) );
@@ -41,9 +32,6 @@ function dffl_settings_schema() {
 			'system' => __( 'Follow device', 'dffl' ),
 		),
 	) );
-	$add( 'show_nav_cta', 'checkbox', true, __( 'Show the header button', 'dffl' ) );
-	$add( 'nav_cta', 'text', __( 'Dive in', 'dffl' ), __( 'Button label', 'dffl' ) );
-	$add( 'nav_cta_url', 'url', '', __( 'Button link', 'dffl' ), __( 'Leave blank to use the dive log address.', 'dffl' ) );
 
 	$section = 'cover';
 	$add( 'hero_style', 'select', 'ocean', __( 'Cover artwork', 'dffl' ), '', array(
@@ -372,7 +360,7 @@ function dffl_customize_register( $manager ) {
 	) );
 
 	$sections = array(
-		'header'   => array( __( 'Header & navigation', 'dffl' ), __( 'Use Site Identity to upload a logo or change the site title. Assign your links in Menus.', 'dffl' ) ),
+		'header'   => array( __( 'Header & navigation', 'dffl' ), __( 'The menu is the same on the whole site, so its links are set in the theme and not here.', 'dffl' ) ),
 		'cover'    => array( __( 'Magazine cover', 'dffl' ), __( 'Visit the first page of your journal in the preview to see the cover and featured story.', 'dffl' ) ),
 		'journal'  => array( __( 'Stories & archives', 'dffl' ), __( 'A single category selection takes priority over the legacy news filter.', 'dffl' ) ),
 		'dives'    => array( __( 'Dive log & trips', 'dffl' ), __( 'Connect the journal to the Amy + Josh dive log. These settings leave the separate log untouched.', 'dffl' ) ),
@@ -380,7 +368,7 @@ function dffl_customize_register( $manager ) {
 		'colors'   => array( __( 'Color palette', 'dffl' ), __( 'Preview both light and dark modes. The badge and illustrations retain their original inks.', 'dffl' ) ),
 		'layout'   => array( __( 'Typography & spacing', 'dffl' ), __( 'Headlines, body text and layout update as you edit. Check an article to preview the reading width and size.', 'dffl' ) ),
 		'motion'   => array( __( 'Motion', 'dffl' ), __( 'Choose how much movement appears on the journal.', 'dffl' ) ),
-		'footer'   => array( __( 'Footer', 'dffl' ), __( 'Use Widgets for blocks and forms, and Menus for the footer navigation.', 'dffl' ) ),
+		'footer'   => array( __( 'Footer', 'dffl' ), __( 'Use Widgets for blocks and forms. The links are the same as in the menu.', 'dffl' ) ),
 	);
 	$priority = 0;
 	foreach ( $sections as $key => $section ) {

@@ -1,42 +1,20 @@
 /* DFFL navigation and current-page filters. Real links and the search form remain native. */
 (() => {
   const root = document.documentElement;
-  const menu = document.querySelector('.tide-actions [data-menu]');
-  const nav = document.getElementById('tide-nav');
-  function toggleMenu(open) {
-    nav.classList.toggle('open', open);
-    menu.setAttribute('aria-expanded', String(open));
-  }
-  menu?.addEventListener('click', () => {
-    toggleMenu(!nav.classList.contains('open'));
-    if (nav.classList.contains('open')) nav.querySelector('a')?.focus();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav?.classList.contains('open')) {
-      toggleMenu(false);
-      menu.focus();
-    }
-  });
-  document.addEventListener('click', e => {
-    if (menu && !menu.contains(e.target) && (!nav.contains(e.target) || e.target.closest('a'))) toggleMenu(false);
-  });
-  document.addEventListener('focusin', e => {
-    if (menu && !menu.contains(e.target) && !nav.contains(e.target)) toggleMenu(false);
-  });
   const sticky = document.querySelector('.tide-header.is-sticky');
   if (sticky && 'ResizeObserver' in window) {
     new ResizeObserver(() => root.style.setProperty('--dffl-header-height', sticky.offsetHeight + 'px')).observe(sticky);
   }
-  const skin = document.querySelector('.tide-actions [data-skin]');
-  skin?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  const skins = document.querySelectorAll('.dm [data-skin]'), pressed = () => skins.forEach(b => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
+  pressed();
   const still = () => root.dataset.motion !== 'full' || root.dataset.paused === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  skin?.addEventListener('click', () => {
+  skins.forEach(skin => skin.addEventListener('click', () => {
     // Saved first: the page itself may change a moment later, during the transition.
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('dffl-skin', next); } catch {}
     const change = () => {
       root.dataset.theme = next;
-      skin.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+      pressed();
     };
     // Night falls from the button outward.
     if (document.startViewTransition && !still()) {
@@ -45,14 +23,14 @@
       root.classList.add('is-changing-light');
       document.startViewTransition(change).finished.finally(() => root.classList.remove('is-changing-light'));
     } else change();
-  });
+  }));
   // A page kept open in another tab, or brought back with the Back button, takes over the newest choice.
   const keepSkin = () => {
     let saved = null;
     try { saved = localStorage.getItem('dffl-skin'); } catch {}
-    if (!skin || (saved !== 'dark' && saved !== 'light')) return;
+    if (!skins.length || (saved !== 'dark' && saved !== 'light')) return;
     root.dataset.theme = saved;
-    skin.setAttribute('aria-pressed', String(saved === 'dark'));
+    pressed();
   };
   addEventListener('pageshow', event => { if (event.persisted) keepSkin(); });
   addEventListener('storage', event => { if (event.key === 'dffl-skin') keepSkin(); });
@@ -103,7 +81,7 @@
     e.viewTransition.finished.finally(() => { if (picture) picture.style.viewTransitionName = ''; }).catch(() => {});
   });
   const search = document.getElementById('tide-search');
-  document.querySelector('.tide-actions [data-search-open]')?.addEventListener('click', () => {
+  document.querySelector('.dm [data-search-open]')?.addEventListener('click', () => {
     search.showModal();
     search.querySelector('input[type=search]')?.focus();
   });
