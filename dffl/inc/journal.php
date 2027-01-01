@@ -15,6 +15,23 @@ function dffl_art_url( $id ) {
 	return apply_filters( 'dffl_art_url', $url, $id );
 }
 
+// A topic page says "Trip stories", not "Category: Trip stories".
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+/** The words under a topic's name: its description, or ours. Also used when the page is shared. */
+function dffl_topic_words() {
+	$about = is_archive() ? get_the_archive_description() : '';
+	if ( 0 === strcasecmp( trim( wp_strip_all_tags( $about ) ), single_term_title( '', false ) ?: '' ) ) {
+		$about = ''; // A description that only repeats the name.
+	}
+	if ( ! $about && ( is_category( 'gear' ) || dffl_is_gear_listing() ) ) {
+		$about = __( 'What we bought, what we looked at, and what it costs.', 'dffl' );
+	} elseif ( ! $about && is_category( 'trip-stories' ) ) {
+		$about = __( 'Where we went and what we found there.', 'dffl' );
+	}
+	return $about;
+}
+
 // Compatibility for the original site, where the Gear category does not yet
 // exist. The real category archive takes over as soon as editors populate it.
 function dffl_gear_url() {

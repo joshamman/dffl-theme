@@ -12,7 +12,7 @@ $pups = array(
 	<h2 class="wrap" id="pile-title"><?php esc_html_e( 'The rest of the family', 'dffl' ); ?></h2>
 	<div class="pile" id="pile">
 		<?php foreach ( $pups as $name => $pup ) : ?>
-			<figure><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/pups/' . $name . '.webp' ) ); ?>" alt="<?php echo esc_attr( $pup[0] ); ?>" loading="lazy" width="760" height="760"><figcaption><?php echo esc_html( $pup[1] ); ?></figcaption></figure>
+			<button type="button"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/pups/' . $name . '.webp' ) ); ?>" alt="<?php echo esc_attr( $pup[0] ); ?>" loading="lazy" width="760" height="760"><span><?php echo esc_html( $pup[1] ); ?></span></button>
 		<?php endforeach; ?>
 	</div>
 </section>

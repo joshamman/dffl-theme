@@ -214,7 +214,7 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
     sync();
     if (navigator.connection?.saveData) return;
     const go=async()=>{
-      const c=document.createElement('canvas'), gl=c.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,failIfMajorPerformanceCaveat:true}); if (!gl) return;
+      const c=document.createElement('canvas'), gl=c.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,failIfMajorPerformanceCaveat:true}); if (!gl) return; c.setAttribute('aria-hidden','true');
       const [j,img]=await Promise.all([fetch(base+'models/steve.json'+v).then(r=>r.json()),picture('steve')]);
       const flat=painter, made=solid(gl,j,img); canvas.after(c); fit(); painter=made; made.draw(); canvas.hidden=true; view=c;
       made.leave=()=>{painter=flat;c.remove();canvas.hidden=false;view=canvas;}; c.addEventListener('webglcontextlost',made.leave);

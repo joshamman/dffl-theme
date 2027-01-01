@@ -40,9 +40,9 @@ html:not(.has-water) #reef-stop{filter:saturate(calc(1 - var(--pale,0)*.85))}
 .window{overflow:clip;height:112svh;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(60px,12svh,120px)}
 .pile-part{padding:clamp(1.5rem,4vw,3rem) 0 0}.pile-part h2.wrap{margin-inline:auto}
 .pile{position:relative;height:clamp(430px,62vw,760px);margin:20px 0 0;padding-bottom:30px;overflow:hidden}
-.pile figure{position:absolute;margin:0;padding:10px 10px 34px;background:#fff;box-shadow:0 14px 34px #071f3047;width:clamp(170px,25vw,330px);cursor:grab;touch-action:none}.pile img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;pointer-events:none}.pile img[src*=thenerd3]{object-position:50% 0}
-.pile figcaption{position:absolute;left:10px;right:10px;bottom:5px;margin:0;text-align:center;font:800 1.2rem/1.2 var(--dffl-display);color:var(--dffl-abyss)}.pile figure.up{box-shadow:0 30px 70px #071f3080}
-html:not(.js) .pile{height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}html:not(.js) .pile figure{position:relative}
+.pile button{position:absolute;display:block;margin:0;border:0;border-radius:0;padding:10px 10px 34px;background:#fff;box-shadow:0 14px 34px #071f3047;width:clamp(170px,25vw,330px);cursor:grab;touch-action:none}.pile img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;pointer-events:none}.pile img[src*=thenerd3]{object-position:50% 0}
+.pile span{position:absolute;left:10px;right:10px;bottom:5px;margin:0;text-align:center;font:800 1.2rem/1.2 var(--dffl-display);color:var(--dffl-abyss)}.pile button.up{box-shadow:0 30px 70px #071f3080}
+html:not(.js) .pile{height:auto;display:flex;flex-wrap:wrap;gap:16px;justify-content:center}html:not(.js) .pile button{position:relative}
 
 /* The dive line */
 .profile{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:52svh 0 clamp(64px,7vw,96px);scroll-margin-top:0}

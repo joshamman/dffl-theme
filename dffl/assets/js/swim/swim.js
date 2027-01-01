@@ -152,7 +152,7 @@ $$('.dffl-prose p').forEach(e => {
 
 if (route === 'roatan') {
 /* ---- The puppy pile: throw them ---- */
-const pile = $('#pile'), cards = $$('figure', pile); cards.forEach(c => {c.tabIndex = 0; c.setAttribute('role', 'button');});
+const pile = $('#pile'), cards = $$('button', pile);
 let laid = false, top = 5; cards.forEach((c, i) => c.style.zIndex = i === 4 ? 1 : 2);
 function lay() {
   if (facts()) return; const W = pile.clientWidth, H = pile.clientHeight, w = cards[0].offsetWidth || 250, n = innerWidth < 700 ? 2 : 3;
@@ -161,9 +161,9 @@ function lay() {
 }
 new IntersectionObserver(([e], o) => {if (e.isIntersecting) {o.disconnect(); lay();}}, {threshold: .3}).observe(pile); addEventListener('resize', () => laid && lay());
 // Tap one and it comes up close. Tap again and it goes back. Or throw it.
-let near1 = null; function putBack() {const c = near1; near1 = null; if (!c) return; c.classList.remove('up'); move(c, c.spot, {duration: .7, ease: 'back.out(1.5)'});}
-function lift1(c) {if (near1 === c) return putBack(); putBack(); if (facts()) return; near1 = c; c.spot = {x: gsap.getProperty(c, 'x'), y: gsap.getProperty(c, 'y'), rotation: gsap.getProperty(c, 'rotation'), scale: 1}; const W = pile.clientWidth, H = pile.clientHeight, k = min((W - 24) / c.offsetWidth, (H - 24) / c.offsetHeight, 2.1); gsap.set(c, {zIndex: ++Draggable.zIndex}); c.classList.add('up'); move(c, {x: (W - c.offsetWidth) / 2, y: (H - c.offsetHeight) / 2, rotation: 0, scale: k}, {duration: .8, ease: 'back.out(1.4)'}); like('dogs', 2); save();}
-cards.forEach(c => {c.addEventListener('keydown', e => {if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); lift1(c);} if (e.key === 'Escape') putBack();}); let vx = 0, vy = 0, lx = 0, ly = 0, t = 0; Draggable.create(c, {type: 'x,y', zIndexBoost: true, onClick() {lift1(c);}, onPress() {if (near1 === c) return; gsap.killTweensOf(c); move(c, {scale: 1.09, rotation: '+=4'}, {duration: .3, ease: 'back.out(3)'}); lx = this.x; ly = this.y; t = Date.now(); vx = vy = 0;}, onDrag() {if (near1 === c) {near1 = null; c.classList.remove('up');} const n = Date.now(), d = max(8, n - t); vx = (this.x - lx) / d; vy = (this.y - ly) / d; lx = this.x; ly = this.y; t = n;},
+let near1 = null; function putBack() {const c = near1; near1 = null; if (!c) return; c.classList.remove('up'); gsap.killTweensOf(c); move(c, c.spot, {duration: .7, ease: 'back.out(1.5)'});}
+function lift1(c) {if (near1 === c) return putBack(); putBack(); if (facts()) return; near1 = c; c.spot = {x: gsap.getProperty(c, 'x'), y: gsap.getProperty(c, 'y'), rotation: gsap.getProperty(c, 'rotation'), scale: 1}; const W = pile.clientWidth, H = pile.clientHeight, k = min((W - 24) / c.offsetWidth, (H - 24) / c.offsetHeight, 2.1); gsap.set(c, {zIndex: ++Draggable.zIndex}); c.classList.add('up'); gsap.killTweensOf(c); move(c, {x: (W - c.offsetWidth) / 2, y: (H - c.offsetHeight) / 2, rotation: 0, scale: k}, {duration: .8, ease: 'back.out(1.4)'}); like('dogs', 2); save();}
+cards.forEach(c => {c.addEventListener('keydown', e => {if (e.key === 'Escape') putBack();}); let vx = 0, vy = 0, lx = 0, ly = 0, t = 0; Draggable.create(c, {type: 'x,y', zIndexBoost: true, onClick() {lift1(c);}, onPress() {if (near1 === c) return; gsap.killTweensOf(c); move(c, {scale: 1.09, rotation: '+=4'}, {duration: .3, ease: 'back.out(3)'}); lx = this.x; ly = this.y; t = Date.now(); vx = vy = 0;}, onDrag() {if (near1 === c) {near1 = null; c.classList.remove('up');} const n = Date.now(), d = max(8, n - t); vx = (this.x - lx) / d; vy = (this.y - ly) / d; lx = this.x; ly = this.y; t = n;},
   onRelease() {if (near1 === c) return; if (!this.isDragging && !vx && !vy) {move(c, {scale: 1}, {duration: .3}); return;} const W = pile.clientWidth - c.offsetWidth, H = pile.clientHeight - c.offsetHeight; move(c, {scale: 1, x: clamp(this.x + vx * 260, 0, W), y: clamp(this.y + vy * 260, 0, H), rotation: gsap.utils.random(-11, 11)}, {duration: 1, ease: 'elastic.out(1,.6)'}); like('dogs', 2); save();}});});
 
 /* ---- The dive line ---- */

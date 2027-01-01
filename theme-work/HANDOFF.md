@@ -88,3 +88,9 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - `dffl/inc/speed.php`: first photo asked for early, WebP copies of PNG posters (made in the background after the first visit), the old dry suit address.
 - The footer links to `/dives/places/…`. Those pages come from the dive site and must be uploaded before a theme that links to them is released.
 - `node --import ./offline.mjs <check>.mjs <address>` keeps a check away from dffl.com. The host blocks an address that opens many pages in a row, so do not run checks against the live site.
+
+## After the site sweep (2.1.1)
+- `dffl/inc/share.php` adds sharing tags to category pages only, and only when nothing else in the head printed any.
+- `dffl_topic_words()` in `inc/journal.php` is the line under a topic's name, on the page and when shared.
+- The Roatán puppy pictures are `<button>`s. Draggable already answers Enter and Space, so don't add a click listener.
+- `node theme-work/squeeze.mjs <file.webp> <quality>` makes a theme picture smaller.

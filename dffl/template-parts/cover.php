@@ -12,7 +12,7 @@ $second = dffl_setting( 'hero_line_2' );
 		<?php else : ?>
 			<img class="cover-art" width="2042" height="770" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/cover.webp' ) ); ?>" alt="" fetchpriority="high">
 		<?php endif; ?>
-		<?php if ( $motion ) : ?><canvas class="plankton"></canvas><?php endif; ?>
+		<?php if ( $motion ) : ?><canvas class="plankton" aria-hidden="true"></canvas><?php endif; ?>
 	</div>
 	<div class="wrap cover-inner">
 		<div class="cover-copy">
