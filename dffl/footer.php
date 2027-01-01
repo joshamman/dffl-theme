@@ -91,6 +91,7 @@
 		<div class="tide-row tide-credit">
 			<span>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . ( dffl_setting( 'footer_credit' ) ?: get_bloginfo( 'name' ) ) ); ?></span>
 			<?php the_privacy_policy_link(); ?>
+			<button type="button" class="js-only" data-count-ask><?php esc_html_e( 'Cookie settings', 'dffl' ); ?></button>
 			<a href="<?php echo esc_url( get_feed_link() ); ?>"><?php esc_html_e( 'RSS', 'dffl' ); ?></a>
 			<?php if ( dffl_setting( 'show_back_top' ) ) : ?>
 				<a href="#main"><?php esc_html_e( 'Back to top', 'dffl' ); ?> ↑</a>

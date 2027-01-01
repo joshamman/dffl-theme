@@ -43,7 +43,7 @@ svg.icon{display:inline-block;width:1.38rem;height:1.38rem;vertical-align:middle
 .tide-menu{gap:.25rem clamp(.8rem,2.3vw,2.5rem);flex-wrap:wrap}
 .tide-menu li{position:relative}
 .tide-menu a{font:700 .94rem/1.2 var(--dffl-body);color:inherit;min-height:44px;text-decoration:none;overflow-wrap:anywhere}
-.tide-menu a:hover,.tide-menu .current-menu-item>a,.tide-credit a:hover{text-decoration:underline;text-decoration-color:var(--dffl-signal);text-decoration-thickness:3px;text-underline-offset:6px}
+.tide-menu a:hover,.tide-menu .current-menu-item>a,.tide-credit :is(a,button):hover{text-decoration:underline;text-decoration-color:var(--dffl-signal);text-decoration-thickness:3px;text-underline-offset:6px}
 .tide-nav .sub-menu{background:var(--dffl-bg);box-shadow:0 12px 32px #001d3128;min-width:13rem;max-width:85vw;padding:.5rem 1.25rem;border-top:3px solid var(--dffl-signal)}
 .tide-nav .sub-menu li{display:block}
 .tide-nav .sub-menu .sub-menu{border:0;box-shadow:none;padding:0 .75rem;min-width:0}
@@ -108,7 +108,7 @@ svg.icon{display:inline-block;width:1.38rem;height:1.38rem;vertical-align:middle
 .tide-bottom{padding:3.25rem 0;justify-content:space-between}
 .colophon{color:var(--dffl-parchment);font:900 clamp(1.7rem,3vw,3.4rem)/1 var(--dffl-display);letter-spacing:-.01em;text-transform:uppercase;text-decoration:none}
 .tide-credit{padding:1.35rem 0;justify-content:start;gap:1rem 2rem;font-size:.765rem;color:var(--dffl-mist);border-top:1px solid #82d9a450}
-.tide-credit a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.tide-credit :is(a,button){color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.tide-credit button{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
 .tide-credit span{margin-inline-end:auto}
 .woocommerce-page #container{width:min(90%,var(--dffl-container));margin:3rem auto}
 

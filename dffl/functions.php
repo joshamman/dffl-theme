@@ -3,7 +3,7 @@
  * DFFL Tides. No activation writes, remote libraries or required plugins. Updates come from the Update URI.
  */
 defined( 'ABSPATH' ) || exit;
-define( 'DFFL_VERSION', '2.1.1' );
+define( 'DFFL_VERSION', '2.2.0' );
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );
@@ -13,6 +13,8 @@ require_once get_theme_file_path( 'inc/swim.php' );
 require_once get_theme_file_path( 'inc/ads.php' );
 require_once get_theme_file_path( 'inc/speed.php' );
 require_once get_theme_file_path( 'inc/share.php' );
+require_once get_theme_file_path( 'inc/count.php' );
+require_once get_theme_file_path( 'inc/log.php' );
 
 function dffl_setup() {
 	load_theme_textdomain( 'dffl', get_template_directory() . '/languages' );

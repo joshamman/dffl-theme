@@ -94,3 +94,9 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 - `dffl_topic_words()` in `inc/journal.php` is the line under a topic's name, on the page and when shared.
 - The Roatán puppy pictures are `<button>`s. Draggable already answers Enter and Space, so don't add a click listener.
 - `node theme-work/squeeze.mjs <file.webp> <quality>` makes a theme picture smaller.
+
+## Cookie notice and the log page (2.2.0)
+- `dffl/inc/count.php` takes the address of Google's script away from MonsterInsights (filter `monsterinsights_frontend_output_gtag_src`, checked in 11.3.1) and gives it to `dffl/assets/js/count.js`, which loads it when the visitor may be counted. MonsterInsights still prints its settings. If a later version drops that filter, Analytics loads for everyone again: run the check on the live page after a big MonsterInsights update (the first script tag after its comment must have an empty src).
+- `count.js` is the same file as `src/count.js` in joshamman/scuba (the dive site). Change both. `localStorage['dffl-count']` is 'yes' or 'no', `dffl-count-day` is when.
+- `COUNT=1 node preview/start.mjs` adds a stand-in for MonsterInsights. `node count-check.mjs <theme address> <dive site address>` checks both. `sh log-check.sh <address>` tries the log page's three addresses.
+- `dffl/inc/log-prompt.txt` and `log-words.json` are made in joshamman/scuba (log-pages). Don't edit them here. `DFFL_LOG_PAGES` in `log.php` must list every ready page.

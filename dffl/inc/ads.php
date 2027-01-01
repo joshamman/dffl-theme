@@ -188,7 +188,7 @@ function dffl_ads_page() {
 					<div data-for="code">
 						<p><label for="<?php echo esc_attr( $id ); ?>-code"><strong><?php esc_html_e( 'Ad code', 'dffl' ); ?></strong></label><br>
 						<textarea class="large-text code" rows="5" id="<?php echo esc_attr( $id ); ?>-code" name="<?php echo esc_attr( $name ); ?>[code]" <?php disabled( ! current_user_can( 'unfiltered_html' ) ); ?>><?php echo esc_textarea( $ad['code'] ); ?></textarea>
-						<span class="description"><?php esc_html_e( 'Paste it as the network gives it to you, and only from a network you trust: it runs on your pages. Most networks use cookies, so you may also need a consent notice.', 'dffl' ); ?></span></p>
+						<span class="description"><?php esc_html_e( 'Paste it as the network gives it to you, and only from a network you trust: it runs on your pages. Most networks use cookies, and the site’s cookie notice covers only Google Analytics, so the network’s own notice has to be on too.', 'dffl' ); ?></span></p>
 						<p><label for="<?php echo esc_attr( $id ); ?>-size"><strong><?php esc_html_e( 'Size', 'dffl' ); ?></strong></label><br>
 						<select id="<?php echo esc_attr( $id ); ?>-size" name="<?php echo esc_attr( $name ); ?>[size]">
 							<?php foreach ( dffl_ad_sizes() as $size => $room ) : ?>

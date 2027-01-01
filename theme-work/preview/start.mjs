@@ -18,6 +18,8 @@ if (!existsSync(cache+'/posts.json')) {
 const blueprint={login:false,steps:[{step:'activateTheme',themeFolderName:'dffl'},{step:'runPHP',code:"<?php require '/preview/import.php';"},
  // ASK=1 shows Ask Steve with made-up keys, to try his button. It cannot answer.
  ...(process.env.ASK?[{step:'runPHP',code:"<?php require '/wordpress/wp-load.php'; update_option('dffl_ask',array('account'=>str_repeat('0',32),'token'=>'preview-only','show'=>'all'));"}]:[]),
+ // COUNT=1 adds a stand-in for the Analytics plugin.
+ ...(process.env.COUNT?[{step:'runPHP',code:"<?php require '/preview/analytics.php';"}]:[]),
  // ADS=1 fills the ad places with made-up ads.
  ...(process.env.ADS?[{step:'runPHP',code:"<?php require '/preview/ads.php';"}]:[])]}
 writeFileSync(cache+'/blueprint-'+port+'.json',JSON.stringify(blueprint))

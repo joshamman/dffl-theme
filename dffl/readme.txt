@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,13 +40,17 @@ A click on an ad is sent to Google Analytics as ad_click, only when the site alr
 
 Ask Steve is off until you save a Cloudflare account ID and a Workers AI key under Appearance → Ask Steve. When it is on, a question typed in the search box goes to Cloudflare with paragraphs from your published posts and entries from the dive log, and a model there picks the ones that answer it. Visitors only ever read text from your posts, the dive log and the sea life list. The dive log and the list are read from your dive directory once a day. They are left out when somebody asks what to do. Questions about health, gas and limits are stopped first and not sent. The search box says that Cloudflare is used. The key stays in the site database. Questions the posts don't answer are listed for you without names or addresses, and a shortened, scrambled form of each visitor's address is kept for ten minutes to limit how often one person can ask.
 
+Google Analytics through MonsterInsights waits for a yes in Europe, and wherever the browser doesn't say where it is. The theme goes by the device's time zone, so nobody is looked up. The answer is kept in the browser as dffl-count, and dffl-count-day is when it was given. Without MonsterInsights there is no Analytics and no question. Other plugins and pasted ad code are not covered.
+
+Steve on the log page uses the Ask Steve key but has his own switch under Appearance → Log pages, and it starts on. What a visitor types goes to Cloudflare and is not kept. When somebody makes a PDF, the design is kept in the table dffl_log_pages without the visitor's own words, and a scrambled form of the address is kept for an hour.
+
 Use a child theme for PHP overrides. Use Appearance → Customize → Additional CSS for small CSS changes. The dffl_art_url, dffl_card_text and dffl_trips filters are extension points. Recheck shortcodes, caching, consent, analytics, search previews, private plugins, form delivery and third-party connectors in staging. The theme leaves plugin installation and setup to the site owner.
 
 To roll back, reactivate the previous theme, review menu assignments and widgets and clear caches. WordPress settings and article changes you made separately will remain.
 
 == Credits ==
 
-DFFL Tides 2.1.1. Theme code under the GNU GPL v2 or later. See license.txt.
+DFFL Tides 2.2.0. Theme code under the GNU GPL v2 or later. See license.txt.
 Brand and icons from the DFFL design system. The original DFFL badge is the identity reference. Header and badge SVGs are its vector renditions. The new whale shark cover and lighting plate were developed for DFFL with OpenAI image generation. Screenshot includes existing DFFL editorial media. The DFFL name and marks identify this publication.
 Reef photos by Gustavo Markiewicz, Deep Photos, https://www.instagram.com/deep.uw.photos/. Used with credit; not covered by the theme's license.
 3D models of Steve, the turtle, the whale shark and the sperm whale were made with Meshy.
@@ -54,6 +58,10 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.2.0 =
+* Google Analytics waits for a yes from visitors in Europe, and from anyone whose browser doesn't say where it is. "Cookie settings" in the footer changes the answer. Works with MonsterInsights; its settings stay as they are.
+* Steve can set up dive log pages at /log. Appearance, Log pages has his switch and the pages people made.
 
 = 2.1.1 =
 * Topic pages are headed with just their name, and have a title, words and a picture when shared, unless an SEO plugin already adds them.
