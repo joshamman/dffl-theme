@@ -146,7 +146,7 @@ light();
 // The guide can work the simulator: "go narrow" shows you why.
 $$('.dffl-prose p').forEach(e => {
   const t = e.textContent.trim(), set = /^Go narrow/.test(t) ? {a: 2, b: 6, two: true, murk: 1} : /^Go wide/.test(t) ? {a: 1, b: 7, two: true, murk: 0} : null; if (!set) return;
-  const b = el('button', {type: 'button', className: 'go show', text: set.murk ? 'Show me in murky water' : 'Show me in clear water'}); b.addEventListener('click', () => {Object.assign(lab, set); light(true); $('.lab').scrollIntoView({behavior: still() ? 'auto' : 'smooth'});}); e.after(b);
+  const b = el('button', {type: 'button', className: 'go show', text: set.murk ? 'See it in murky water' : 'See it in clear water'}); b.addEventListener('click', () => {Object.assign(lab, set); light(true); $('.lab').scrollIntoView({behavior: still() ? 'auto' : 'smooth'});}); e.after(b);
 });
 }
 

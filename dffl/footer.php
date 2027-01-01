@@ -7,7 +7,7 @@
 				<h2 id="found-title"><?php esc_html_e( 'Fill this reef', 'dffl' ); ?></h2>
 				<p id="found-how"></p>
 			</div>
-			<button type="button" id="forget"><?php esc_html_e( 'Forget my visit', 'dffl' ); ?></button>
+			<button type="button" id="forget"><?php esc_html_e( 'Forget this visit', 'dffl' ); ?></button>
 			<script type="application/json" id="found-list"><?php
 			$gear = dffl_gear_url();
 			echo wp_json_encode( array_filter( array(

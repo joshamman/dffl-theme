@@ -45,7 +45,7 @@ add_action( 'admin_post_dffl_ask', static function () {
 	} elseif ( ! $new['account'] || ! $new['token'] ) {
 		$result['say'] = __( 'Saved. Ask Steve stays off until both the account ID and the key are here.', 'dffl' );
 	} else {
-		$question = __( 'What light should I get for murky lake water?', 'dffl' );
+		$question = __( 'Which light suits murky lake water?', 'dffl' );
 		$list     = dffl_ask_passages()['list'];
 		$ranked   = dffl_ask_rank( $question, $list )[0];
 		$pick     = dffl_ask_model( $question, $list, array_slice( array_keys( $ranked ), 0, 16 ) );
@@ -77,7 +77,7 @@ function dffl_ask_page() {
 	$missed = get_option( 'dffl_ask_missed', array() );
 	$who    = array(
 		'off' => __( 'Nobody', 'dffl' ),
-		'me'  => __( 'Only me, while I’m signed in', 'dffl' ),
+		'me'  => __( 'Only you, while you’re signed in', 'dffl' ),
 		'all' => __( 'Everyone', 'dffl' ),
 	);
 	?>

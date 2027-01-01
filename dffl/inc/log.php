@@ -10,7 +10,7 @@
  * Dives are never sent here. What people type to Steve is passed on and not kept.
  *
  * It uses the Cloudflare key saved under Appearance, Ask Steve, but has its own switch and
- * its own share of the free daily calls, so "Only me" there doesn't turn this off.
+ * its own share of the free daily calls, so "Only you" there doesn't turn this off.
  *
  * @package DFFL
  */
@@ -297,7 +297,7 @@ function dffl_log_screen() {
 		<h1><?php esc_html_e( 'Log pages', 'dffl' ); ?></h1>
 		<form method="post">
 			<?php wp_nonce_field( 'dffl_log' ); ?>
-			<p><label><input type="checkbox" name="steve" value="1" <?php checked( 'off' !== get_option( 'dffl_log_steve', 'on' ) ); ?>> <?php esc_html_e( 'Let everyone ask Steve for a log page. This works even when Ask Steve is on “Only me”.', 'dffl' ); ?></label></p>
+			<p><label><input type="checkbox" name="steve" value="1" <?php checked( 'off' !== get_option( 'dffl_log_steve', 'on' ) ); ?>> <?php esc_html_e( 'Let everyone ask Steve for a log page. This works even when Ask Steve is on “Only you”.', 'dffl' ); ?></label></p>
 			<p><?php
 				/* translators: 1: calls used, 2: calls allowed. */
 				printf( esc_html__( 'Steve’s AI built %1$d of %2$d pages today. Past that, a simple word match takes over.', 'dffl' ), (int) $used, (int) DFFL_LOG_DAILY );

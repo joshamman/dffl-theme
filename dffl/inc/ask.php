@@ -425,8 +425,8 @@ add_action( 'wp_enqueue_scripts', static function () {
 /** What goes under the search box: examples, the answers and a note. ask.js fills it. */
 function dffl_ask_box() {
 	$examples = array(
-		__( 'What light do I need for murky water?', 'dffl' ),
-		__( 'My buddy gets cold faster than me', 'dffl' ),
+		__( 'Which light works in murky water?', 'dffl' ),
+		__( 'What helps a buddy who gets cold fast?', 'dffl' ),
 		__( 'Where did you see a turtle?', 'dffl' ),
 	);
 	?>
