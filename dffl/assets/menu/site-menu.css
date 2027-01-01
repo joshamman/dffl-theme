@@ -12,10 +12,16 @@
 .dm .dm-item{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 9px;color:#fff;font:650 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-shadow:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dm .dm-item span{display:inline;position:static;font:inherit;color:inherit}
 .dm .dm-item svg{display:block;flex:none;width:21px;height:21px;margin:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:bevel}
-.dm .dm-item:hover{color:var(--dm-foam)}
-.dm .dm-item[aria-current],.dm .dm-item[data-here],.dm .dm-item[aria-expanded=true]{box-shadow:inset 0 -3px var(--dm-coral)}
+/* Each link has a color of its own, from menu.json. The line under the current page shows it without color too. */
+.dm :is(.dm-nav,.dm-sheet) [data-at=dives]{--at:#66C4E6;--on:#086B94}.dm :is(.dm-nav,.dm-sheet) [data-at=stories]{--at:#FF8C49;--on:#A33F0B}.dm :is(.dm-nav,.dm-sheet) [data-at=gear]{--at:#F5C451;--on:#784300}.dm :is(.dm-nav,.dm-sheet) [data-at=log]{--at:#82D9A4;--on:#145C45}.dm :is(.dm-nav,.dm-sheet) [data-at=pack]{--at:#FFAC9E;--on:#A42929}.dm :is(.dm-nav,.dm-sheet) [data-at=about]{--at:#B6CDD1;--on:#405968}.dm .dm-row{--at:#66C4E6}
+.dm .dm-item svg{color:var(--at,currentColor)}.dm .dm-item:hover{color:var(--at,var(--dm-foam))}
+.dm .dm-item[aria-current],.dm .dm-item[data-here],.dm .dm-item[aria-expanded=true]{box-shadow:inset 0 -3px var(--at,var(--dm-coral))}
 .dm .dm-item:focus-visible,.dm .dm-logo:focus-visible{outline:3px solid var(--dm-sun);outline-offset:-3px}
 .dm .dm-item[hidden],.dm .dm-more{display:none}
+/* Steve: orange when he is here, grey and struck through when he is away */
+.dm .dm-tools [data-steve-call]{--at:var(--dm-coral);position:relative}.dm .dm-tools [data-steve-call][aria-pressed=false]{--at:#92abb4}.dm .dm-tools [data-steve-call][aria-pressed=false]::after{content:"";position:absolute;inset:auto;width:28px;height:2.5px;background:#92abb4;transform:rotate(-42deg);border-radius:2px}
+/* A skip link, when it has the focus, shows above the menu */
+body>a[href^="#"]:focus{z-index:1001!important}
 /* This page's own buttons: only the icon where there is room beside the names */
 @media(min-width:1181px){.dm .dm-tools .dm-item{padding:0;width:44px}.dm .dm-tools .dm-item span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 /* Parts of Our Dives, one row lower */
@@ -29,6 +35,7 @@
 .dm .dm-sheet li+li{border-top:2px solid var(--dm-sea)}
 .dm .dm-sheet li a{display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center;margin:0;padding:9px 6px;color:inherit;text-decoration:none;white-space:normal;min-height:44px}
 .dm .dm-sheet li svg{grid-row:1/3;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:bevel}
+.dm .dm-sheet li svg{color:var(--on)}.dm .dm-sheet li a:is(:hover,[aria-current]) svg{color:var(--at)}
 .dm .dm-sheet li b{font:700 17px/1.25 Inter,system-ui,sans-serif;color:inherit;text-transform:none}
 .dm .dm-sheet li span{font:500 15px/1.35 Inter,system-ui,sans-serif;color:inherit;text-wrap:balance}
 .dm .dm-sheet li a:is(:hover,[aria-current]){background:var(--dm-sea);color:var(--dm-sun)}

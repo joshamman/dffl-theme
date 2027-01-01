@@ -3,6 +3,7 @@
   const menu = document.querySelector('.dm'), more = menu?.querySelector('.dm-more'), sheet = menu?.querySelector('.dm-sheet'); if (!more || !sheet) return;
   const say = open => more.setAttribute('aria-expanded', String(open)), hidden = menu.querySelector('.dm-nav li:not(.dm-first) a[aria-current]'); say(false);
   more.toggleAttribute('data-here', !!hidden); // On a phone this page's own link is inside Menu, so Menu gets the line.
+  if (hidden) more.style.setProperty('--at', getComputedStyle(hidden).getPropertyValue('--at'));
   if ('popover' in sheet) sheet.addEventListener('toggle', e => say(e.newState === 'open'));
   else { // Browsers from before 2024.
     sheet.dataset.old = '';

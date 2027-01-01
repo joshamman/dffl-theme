@@ -37,7 +37,7 @@
 
   /* ---- Which part of it: [where, first word, part]. An empty first word is the page's own. ---- */
   const PARTS = DIVES ? [['.dm-sheet', 'site', 'menu'], ['#dive-row,.dm-row', 'dives', 'top'], ['.dm', 'site', 'menu'], ['#big', 'dives', 'photo'], ['#cave', 'dives', 'cave'], ['#pal', 'dives', 'name'], ['#done', 'dives', 'after dive'], ['#intro', 'dives', 'before dive'], ['#strip,#comp,#card', 'dives', 'dive'], ['#pins,#panel,#mapui,#sail,#mh', 'dives', 'map open'], ['footer', 'dives', 'footer']]
-    : [['#tide-search', 'site', 'search'], ['.dm-nav,.dm-sheet ul', 'site', 'menu'], ['.dm', 'site', 'top'], ['.tide-footer', 'site', 'footer'], ['.steve', 'site', 'steve'],
+    : [['#tide-search', 'site', 'search'], ['.dm', 'site', 'menu'], ['.tide-footer', 'site', 'footer'], ['.steve', 'site', 'steve'],
       ['.picks', '', 'start here'], ['.tide-trips', '', 'trips'], ['.dive-strip', '', 'dive strip'], ['.tide-log', '', 'trips'], ['.tide-tabs', '', 'topic'], ['.tide-filters', '', 'show'], ['.dive-rows', '', 'found dive'], ['.pagination', '', 'more'], ['.dffl-grid', '', 'story'],
       ['#sections,.dffl-contents,[aria-controls="dffl-sections"],#dffl-sections', '', 'contents'], ['.lab,.torch,.torch-view', '', 'lights'], ['.pile', '', 'puppies'], ['.profile', '', 'canyon'], ['.about-log', '', 'dive log'], ['.dffl-table-tools', '', 'table'], ['#hello,.tide-cover', '', 'cover']];
   const area = e => { const p = PARTS.find(([s]) => e.closest(s)); return p ? [p[1] || page(), p[2]] : [page(), DIVES ? screen() : '']; };
@@ -48,9 +48,9 @@
   const WORDS = DIVES ? {
     '#brand': 'front', '#film': null, '#snd': e => 'sound ' + (on(e) ? 'off' : 'on'), '#visit': 'visit the cave', '#auto': e => 'drift ' + (on(e) ? 'off' : 'on'), '#up': 'surface',
     '#cname': 'change the name', '#again': 'hide again', '#pcave': 'see its cave', '#prev': 'back', '#yt': 'youtube', '#scrub': null,
-    '.dm-more': e => open(e) ? null : 'menu open', '.dm-logo': 'logo',
+    '.dm-more': e => open(e) ? null : '', '.dm-logo': 'logo',
   } : {
-    '.dm-more': e => open(e) ? 'menu close' : 'menu open', '.dm-logo': 'logo',
+    '.dm-more': e => open(e) ? null : '', '.dm-logo': 'logo', '.dm [data-steve-call]': 'steve', // The same names on /log and /pack.
     '.steve-play,[data-poke]': null, '.steve-bye': 'send away', '.steve-ask': 'ask', '[data-search-open]': 'search open', '[data-skin]': () => root.dataset.theme === 'dark' ? 'light mode' : 'dark mode', '[data-menu]': e => open(e) ? 'menu close' : 'menu open',
     '[data-steve-call]': e => on(e) ? 'send steve away' : 'call steve back', '[data-pause]': e => on(e) ? 'resume motion' : 'pause motion', '.tide-brand,.colophon,.custom-logo-link': 'logo', '[data-shuffle]': 'random', '[data-replay]': 'replay', '#forget': 'forget this visit',
     '[data-copy]': 'copy link', '[data-share]': 'share', '#two': e => 'compare two ' + (on(e) ? 'off' : 'on'), '#remote': e => 'remote lights ' + (on(e) ? 'off' : 'on'), '#facts': e => 'just the facts ' + (on(e) ? 'off' : 'on'), '#hold': 'bring the reef back',
