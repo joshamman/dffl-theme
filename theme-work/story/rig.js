@@ -53,7 +53,7 @@ export function*buildRig(screenMap){
     // front (-z): lens block, glass, front screen
     g.add(mesh(new RoundedBoxGeometry(.35,.35,.1,5,.05),M.black,V(-.17,.07,-.16)),mesh(new RoundedBoxGeometry(.29,.29,.03,4,.03),M.glass,V(-.17,.07,-.205)));
     g.add(mesh(new T.TorusGeometry(.095,.016,12,48),M.black,V(-.17,.07,-.222)),mesh(new T.SphereGeometry(.085,32,16,0,7,0,1.1),new T.MeshPhysicalMaterial({color:0x0b1026,roughness:.03,metalness:.5,clearcoat:1,iridescence:.6}),V(-.17,.07,-.165),[-Math.PI/2,0,0]));
-    const face=tex(256,256,(c,w,h)=>{c.fillStyle='#050709';c.fillRect(0,0,w,h);const gr=c.createLinearGradient(0,30,0,190);gr.addColorStop(0,'#0a4a66');gr.addColorStop(1,'#26b0c4');c.fillStyle=gr;c.fillRect(24,24,208,160);c.fillStyle='#e33';c.beginPath();c.arc(52,52,10,0,7);c.fill();c.fillStyle='#fff';c.font='800 30px Barlow Condensed,sans-serif';c.fillText('00:13',72,63);c.fillStyle='#22a7f0';for(let i=0;i<4;i++)c.fillRect(66+i*32,208,26,22)},1,1,1);
+    const face=tex(256,256,(c,w,h)=>{c.fillStyle='#050709';c.fillRect(0,0,w,h);const gr=c.createLinearGradient(0,30,0,190);gr.addColorStop(0,'#0a4a66');gr.addColorStop(1,'#26b0c4');c.fillStyle=gr;c.fillRect(24,24,208,160);c.fillStyle='#e33';c.beginPath();c.arc(52,52,10,0,7);c.fill();c.fillStyle='#fff';c.font='800 30px Barlow Condensed,sans-serif';c.fillText('00:13',72,63);c.fillStyle='#8fa3ad';c.fillRect(98,216,60,7)},1,1,1);
     g.add(mesh(new T.PlaneGeometry(.27,.37),new T.MeshStandardMaterial({map:face,emissiveMap:face,emissive:0xffffff,emissiveIntensity:.55,roughness:.25}),V(.185,0,-.1362),[0,Math.PI,0]));
     for(let i=0;i<7;i++)g.add(mesh(new T.BoxGeometry(.012,.1,.02),M.rubber,V(-.28+i*.035,-.175,-.136)));
     // fingers and thumbscrew

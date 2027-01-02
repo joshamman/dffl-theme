@@ -12,6 +12,8 @@ window.SHOTS={
  b4:{...bare,parts:['tray','handleL','handleR','gopro','armL','armR','floatL','floatR','lampL','lampR']},b5:{...bare,parts:ALL,pL:.5,pR:.5},
  low:{parts:ALL,cam:{...pov,y:.62,sx:.2,sy:0,ty:0,tall:1.5,d:9.8},spread:.8,amb:.4,pL:1,pR:1,pw:.3,scrim:[-1,0,.72]},
  full:{parts:ALL,cam:{...pov,y:.62,sx:.2,sy:0,ty:0,tall:1.5,d:9.8},spread:.8,amb:.4,pL:1,pR:1,pw:1.3,fish:'gone',scrim:[-1,0,.3]},
+ camB:{reef:0,bg:['#000000','#000000','#000000'],parts:['gopro'],spread:.62,amb:.9,cam:{az:3.14+.42,el:.14,d:2.35,x:.02,y:-.52,sx:0,sy:0,ty:0,tall:1}},
+ camW:{reef:0,bg:['#FFFFFF','#FFFFFF','#FFFFFF'],parts:['gopro'],spread:.62,amb:.9,cam:{az:3.14+.42,el:.14,d:2.35,x:.02,y:-.52,sx:0,sy:0,ty:0,tall:1}},
  end:{amb:.5,pL:1,pR:1,pw:.35,scrim:[-1,-.3,.7],lamps:[-.35,-.35,.5,-.42]}
 };
 const stage=window.stage=makeStage(document.querySelector('canvas'),{still:()=>true,base:'/img/',quality:1.15,busy:()=>false,later(s){(async()=>{for(let n=s.next();!n.done;n=s.next())await(n.value||new Promise(r=>setTimeout(r)));})()},onrig(){window.ready=true}});
