@@ -35,7 +35,7 @@ $lab = 'lights' === dffl_swim();
 			<?php if ( $lab ) : ?>
 				<header class="s-lab"><?php get_template_part( 'template-parts/swim-lights', null, array( 'deck' => $deck ) ); ?></header>
 			<?php else : ?>
-			<header class="s-hero">
+			<header class="s-hero"><?php echo 'compare' === $kind ? '<div class="s-pin">' : ''; ?>
 				<div class="s-say">
 					<h1 class="entry-title"><?php echo wp_kses_post( preg_replace( '~[^\s<>]+-[^\s<>]+~u', '<span class="s-nb">$0</span>', get_the_title() ) ); ?></h1>
 					<?php if ( $deck ) : ?>
@@ -44,7 +44,7 @@ $lab = 'lights' === dffl_swim();
 					<?php dffl_story_choice(); ?>
 				</div>
 				<?php echo $open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</header>
+			<?php echo 'compare' === $kind ? '</div>' : ''; ?></header>
 			<?php endif; ?>
 			<div class="entry-content dffl-prose">
 				<?php echo $rest; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

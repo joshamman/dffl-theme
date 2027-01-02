@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,7 +30,7 @@ If the original assignments remain, the theme groups the old categories and Mast
 
 Use two or more H2 headings to create the contents list. Use Table blocks and supply headings. The theme improves the six legacy comparison tables only when their original structure is detected. Store product data and sources in WordPress. Review factual claims and links before reissuing a story.
 
-Posts can use two more templates, under Template in the editor's Post panel. Story fills the screen with a picture behind each part. Gear comparison has big cut-out pictures and a table that reads at a glance. Both have a "Just read it" button for the plain post, and the browser remembers that choice (dffl-facts, the same one as "Just the facts" on the front page). The block patterns Story post and Gear comparison post are starters. Whatever is above the Read more block goes next to the title.
+Posts can use two more templates, under Template in the editor's Post panel. Story is one big picture after the other, with the words on or under it. Gear comparison has big cut-out pictures and a table that reads at a glance. Both have a "Just read it" button for the plain post, and the browser remembers that choice (dffl-facts, the same one as "Just the facts" on the front page). The block patterns Story post and Gear comparison post are starters. Whatever is above the Read more block goes next to the title.
 
 Pages can use the regular template or Full width for a page builder that supplies its own heading. Main navigation and Footer navigation accept WordPress menus. Block widget locations are available before and after the journal feed, below articles, and in the footer.
 
@@ -57,11 +57,14 @@ Brand and icons from the DFFL design system. The original DFFL badge is the iden
 Reef photos by Gustavo Markiewicz, Deep Photos, https://www.instagram.com/deep.uw.photos/. Used with credit; not covered by the theme's license.
 3D models of Steve, the turtle, the whale shark and the sperm whale were made with Meshy.
 Product pictures in assets/images/story and assets/images/compare belong to their makers (Kraken Sports, Ultralight, GoPro, Bigblue, OrcaTorch). Used with credit and a link; not covered by the theme's license.
-The 3D camera rig in the GoPro story uses three.js, under the MIT license.
 Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, under the GSAP standard license, https://gsap.com/standard-license.
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.6.0 =
+* Two new post templates, Story and Gear comparison: big pictures, labels and a few moments that move, with ordinary scrolling. "Just read it" shows the same post as plain words and pictures, and the browser remembers the choice.
+* Posts that don't pick one of them stay as they are.
 
 = 2.5.1 =
 * Works with the Cache Enabler plugin: the pages it keeps are cleared when an ad or Steve's settings change. With an ad network's code on the site, no page is kept.

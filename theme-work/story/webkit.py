@@ -15,12 +15,12 @@ try:
     call('POST',s+'/window/rect',{'width':w,'height':h+60})
     call('POST',s+'/url',{'url':url});time.sleep(3);iw,ih=js('return [innerWidth,innerHeight]');call('POST',s+'/window/rect',{'width':2*w-iw,'height':h+60+h-ih})
     print('engine',js('return navigator.userAgent')[-60:],js('return [innerWidth,innerHeight]'),js('return document.documentElement.className'))
-    r=aj('''const done=arguments[0],end=document.querySelector('.s-facts,.c-board').getBoundingClientRect().top+scrollY,g=[];let l=0,y=0;const f=t=>{if(l)g.push(t-l);l=t;y+=14;scrollTo({top:y,behavior:'instant'});if(y<end)requestAnimationFrame(f);else{g.sort((a,b)=>a-b);done({frames:g.length,typical:Math.round(g[g.length>>1]),slow:Math.round(g[Math.floor(g.length*.99)]),longest:Math.round(g.at(-1)),over50:g.filter(x=>x>50).length})}};requestAnimationFrame(f)''');print(r)
+    r=aj('''const done=arguments[0],end=document.querySelector('.s-facts').getBoundingClientRect().top+scrollY,g=[];let l=0,y=0;const f=t=>{if(l)g.push(t-l);l=t;y+=14;scrollTo({top:y,behavior:'instant'});if(y<end)requestAnimationFrame(f);else{g.sort((a,b)=>a-b);done({frames:g.length,typical:Math.round(g[g.length>>1]),slow:Math.round(g[Math.floor(g.length*.99)]),longest:Math.round(g.at(-1)),over50:g.filter(x=>x>50).length})}};requestAnimationFrame(f)''');print(r)
     js("sessionStorage.clear();scrollTo({top:0,behavior:'instant'});location.reload()");time.sleep(3)
-    end=js("return document.querySelector('.s-facts,.c-board').getBoundingClientRect().top+scrollY");y=n=0
+    end=js("return document.querySelector('.s-facts').getBoundingClientRect().top+scrollY");y=n=0
     while y<end:
         js("scrollTo({top:arguments[0],behavior:'instant'})",y);time.sleep(.7);(out/f'{n:02}.png').write_bytes(base64.b64decode(call('GET',s+'/screenshot')));y+=h*.8;n+=1
     time.sleep(3)
-    print('sticks out:',js('''const o=[];document.querySelectorAll('.story .dffl-prose>section').forEach((s,i)=>{const a=s.getBoundingClientRect();s.querySelectorAll('img,.s-tag,p,h2').forEach(e=>{const b=e.getBoundingClientRect();if(b.width&&(b.left<a.left-1||b.right>a.right+1||b.top<a.top-1||b.bottom>a.bottom+1))o.push(i+' '+(e.className||e.currentSrc||e.textContent).slice(-40))})});return o'''),'side scroll:',js('return document.documentElement.scrollWidth-innerWidth'),n,'pictures')
+    print('sticks out:',js('''const o=[];document.querySelectorAll(':is(.story,.compare) .dffl-prose>*').forEach((s,i)=>{const a=s.getBoundingClientRect();s.querySelectorAll('img,.s-tag,p,h2').forEach(e=>{const b=e.getBoundingClientRect();if(b.width&&(b.left<a.left-1||b.right>a.right+1||b.top<a.top-1||b.bottom>a.bottom+1))o.push(i+' '+(e.className||e.currentSrc||e.textContent).slice(-40))})});return o'''),'side scroll:',js('return document.documentElement.scrollWidth-innerWidth'),n,'pictures')
     call('DELETE',s)
 finally:d.terminate()

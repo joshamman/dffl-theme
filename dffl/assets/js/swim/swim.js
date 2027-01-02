@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger); if (window.Draggable) gsap.registerPlugin(Dr
 const calmMQ = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches, small = innerWidth < 820, base = sea.dataset.base;
 const el = (t, a = {}, ...kids) => {const e = document.createElement(t); for (const k in a) k === 'text' ? e.textContent = a[k] : k in e && k !== 'list' ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...kids); return e;};
 const noLonely = t => t.replace(/ (\S+)$/, '\u00a0$1');
-const memory = dffl.log, {like, save, find, still} = memory, facts = () => root.classList.contains('facts') ;
+const memory = dffl.log, {like, save, find, still} = memory, facts = () => root.classList.contains('facts');
 const route = $('.flight') ? 'home' : $('.lab') ? 'lights' : 'roatan';
 const move = (t, v, o) => still() ? gsap.set(t, {...v, duration: 0, delay: 0, stagger: 0}) : gsap.to(t, {...v, ...o});
 const swapText = b => {b.dataset.off ??= b.textContent; const on = b.getAttribute('aria-pressed') === 'true'; b.textContent = on ? b.dataset.on : b.dataset.off;};
