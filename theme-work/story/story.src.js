@@ -16,8 +16,6 @@
   choice.addEventListener('click', () => {
     root.classList.toggle('story-live');
     try { localStorage.setItem('dffl-facts', live() ? 'no' : 'yes'); } catch {}
-    // The reef at the top of the lights guide only starts with the page.
-    if (live() && story.querySelector('.lab') && !root.classList.contains('has-water')) { location.reload(); return; }
     show(); scrollTo(0, 0); choice.focus({preventScroll: true});
   });
 

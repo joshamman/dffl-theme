@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger); if (window.Draggable) gsap.registerPlugin(Dr
 const calmMQ = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover:hover) and (pointer:fine)').matches, small = innerWidth < 820, base = sea.dataset.base;
 const el = (t, a = {}, ...kids) => {const e = document.createElement(t); for (const k in a) k === 'text' ? e.textContent = a[k] : k in e && k !== 'list' ? e[k] = a[k] : e.setAttribute(k, a[k]); e.append(...kids); return e;};
 const noLonely = t => t.replace(/ (\S+)$/, '\u00a0$1');
-const memory = dffl.log, {like, save, find, still} = memory, facts = () => root.classList.contains('facts') || !!$('.compare') && !root.classList.contains('story-live');
+const memory = dffl.log, {like, save, find, still} = memory, facts = () => root.classList.contains('facts') ;
 const route = $('.flight') ? 'home' : $('.lab') ? 'lights' : 'roatan';
 const move = (t, v, o) => still() ? gsap.set(t, {...v, duration: 0, delay: 0, stagger: 0}) : gsap.to(t, {...v, ...o});
 const swapText = b => {b.dataset.off ??= b.textContent; const on = b.getAttribute('aria-pressed') === 'true'; b.textContent = on ? b.dataset.on : b.dataset.off;};
@@ -25,7 +25,6 @@ const flight = $('.flight'), stops = $$('.stop'), ORDER = stops.map(s => s.datas
 const measure = () => {tops = stops.map(s => s.getBoundingClientRect().top + scrollY - sea.offsetTop);}; measure(); addEventListener('resize', measure);
 const here = () => {if (route !== 'home') return spots[0].dataset.photo; let i = 0; while (i < tops.length - 1 && scrollY >= tops[i + 1]) i++; return ORDER[i];};
 
-if ($('.compare')) addEventListener('dffl:story', () => R?.run(!facts()));
 
 /* The numbers on the last stop come from the live dive log when this page is on the same site. */
 async function count() {

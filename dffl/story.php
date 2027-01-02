@@ -10,9 +10,6 @@ defined( 'ABSPATH' ) || exit;
 $kind = dffl_story_kind();
 get_header();
 $lab = 'lights' === dffl_swim();
-if ( $lab ) {
-	dffl_swim_canvas();
-}
 ?>
 <main id="main" class="dffl-reading <?php echo esc_attr( $kind ); ?>" tabindex="-1">
 	<?php
