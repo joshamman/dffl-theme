@@ -29,18 +29,16 @@ if ( $lab ) {
 		$open  = isset( $parts[1] ) ? $parts[0] : '';
 		$rest  = $parts[1] ?? $parts[0];
 		$deck  = dffl_reading_field( 'deck' ) ?: ( has_excerpt() ? get_the_excerpt() : '' );
-		$stage = dffl_story_stage();
 		?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?> data-read="<?php echo esc_attr( get_post_field( 'post_name', get_the_ID(), 'raw' ) ); ?>" data-likes="<?php echo esc_attr( implode( ' ', dffl_likes( get_the_ID() ) ) ); ?>" data-name="<?php echo esc_attr( dffl_card_text( get_post(), 'title' ) ); ?>">
 			<div class="s-scene">
-			<div class="s-back" aria-hidden="true"><div class="s-stage"<?php echo $stage ? ' style="--first:url(' . esc_url( dffl_story_first( $stage )[0] ) . ')"' : ''; // phpcs:ignore ?>><?php if ( $stage ) : ?><canvas data-base="<?php echo esc_url( get_theme_file_uri( 'assets/images/story/' . $stage . '/' ) ); ?>"></canvas><?php endif; ?></div></div>
 			<?php if ( has_post_thumbnail() && dffl_setting( 'show_hero_image' ) ) : ?>
 				<figure class="s-poster"><?php echo str_replace( 'sizes="auto, ', 'sizes="', get_the_post_thumbnail( null, 'full', array( 'loading' => 'lazy', 'sizes' => DFFL_POSTER_SIZES, 'alt' => '' ) ) ); // phpcs:ignore -- The same size as the early fetch in inc/story.php. ?></figure>
 			<?php endif; ?>
 			<?php if ( $lab ) : ?>
 				<header class="s-lab"><?php get_template_part( 'template-parts/swim-lights', null, array( 'deck' => $deck ) ); ?></header>
 			<?php else : ?>
-			<header class="s-hero" data-st="start"><div class="s-pin">
+			<header class="s-hero">
 				<div class="s-say">
 					<h1 class="entry-title"><?php echo wp_kses_post( preg_replace( '~[^\s<>]+-[^\s<>]+~u', '<span class="s-nb">$0</span>', get_the_title() ) ); ?></h1>
 					<?php if ( $deck ) : ?>
@@ -49,16 +47,11 @@ if ( $lab ) {
 					<?php dffl_story_choice(); ?>
 				</div>
 				<?php echo $open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</div></header>
+			</header>
 			<?php endif; ?>
 			<div class="entry-content dffl-prose">
 				<?php echo $rest; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
-			<?php
-			if ( $stage ) {
-				get_template_part( 'template-parts/story-' . $stage );
-			}
-			?>
 			</div>
 			<footer class="s-facts"><div class="wrap">
 				<div class="dffl-byline">

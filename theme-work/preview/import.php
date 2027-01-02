@@ -36,6 +36,9 @@ foreach ( json_decode( file_get_contents( '/preview/.cache/posts.json' ), true )
 		set_post_thumbnail( $id, $at );
 	}
 }
+// Saved as the site's owner would: without that, WordPress strips <picture>.
+wp_set_current_user( 1 );
+kses_init();
 // Posts waiting to go live in a post template of their own: story/<name>.html, or compare/<name>.html.
 foreach ( array( 599 => array( 'story/gopro.html', 'story.php' ), 544 => array( 'compare/masters.html', 'compare.php' ), 529 => array( 'compare/suits.html', 'compare.php' ), 534 => array( 'compare/lights.html', 'compare.php' ), 527 => array( 'compare/layers.html', 'compare.php' ) ) as $id => $new ) {
 	if ( get_post( $id ) && is_file( '/work/' . $new[0] ) ) {
