@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.2
+Stable tag: 2.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,10 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.6.3 =
+* Story and Gear comparison: a credit beside every picture, in the full post and in "Just read it".
+* The GoPro post: our own drawing of the camera in place of the maker's photo.
 
 = 2.6.2 =
 * Gear comparison: table rows stay in order on iPads, and on upright screens the suits sit beside their facts.

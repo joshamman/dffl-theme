@@ -13,5 +13,7 @@
 	</div>
 	<div class="halves" id="halves" aria-hidden="true" hidden><b></b><b></b></div>
 	<div class="read-out js-only" id="readout" aria-live="polite"></div>
+	<?php if ( is_page_template( 'compare.php' ) ) : ?>
 	<span class="p-by by-lab"><?php esc_html_e( 'Photo:', 'dffl' ); ?> <a href="https://www.instagram.com/deep.uw.photos/" target="_blank" rel="noopener">Gustavo Markiewicz, Deep Photos</a>. <?php esc_html_e( 'We drew the light.', 'dffl' ); ?></span>
+	<?php endif; ?>
 </div>
