@@ -1,6 +1,8 @@
 """Writes masters.html, the post "Masters of the Deep" for the Gear comparison template: python3 compare/masters.py"""
 import math
 from pathlib import Path
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from credits import add
 U='utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=masters-of-the-deep'
 G='/wp-content/themes/dffl/assets/images/compare/lights/'
 from PIL import Image
@@ -56,8 +58,8 @@ S.append(f'''<section class="c-ours"><h2>Our three picks</h2>
 <div class="c-pick"><div class="c-shot" data-n="$129.95">{im('d710','OrcaTorch D710')}</div><div><h3>For the money: {l('d710')}</h3><p>The headline number is 3,000 lumens, and it lasts one minute. After that you have 1,700 lumens in a tight beam for an hour and 40 minutes. At this price, that is still a lot of light.</p></div></div></section>''')
 S.append(f'''<section class="c-say"><div><h2>Do you need this much light?</h2><p><span class="c-pull">Probably not.</span> In murky water a wide, bright beam lights up every speck between you and the fish. A smaller light with a narrow beam can show you more. We explain how to choose in <a href="https://dffl.com/the-divers-guide-to-high-lumen-illumination-a-comprehensive-analysis-of-premium-handheld-dive-lights/" target="_blank" rel="noopener">the diver’s guide to high-lumen lights</a>.</p>
 <p>If you do want one, ask your local dive shop first. They can often order it, and they can tell you if it’s overkill. We dive with <a href="https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop" target="_blank" rel="noopener">American Dive Zone</a> in Kentwood, Michigan.</p></div></section>''')
-S.append(f'''<p class="c-small"><em>Updated December 29, 2026. We rechecked every number. The first version of this article named a 40,000-lumen Bigblue. We can’t find that light for sale anywhere, so we removed it. We also removed two lights that have been discontinued.</em> Product pictures: {a('https://bigbluedivelights.com/','Bigblue')}, {a('https://krakensports.ca/','Kraken Sports')} and {a('https://www.orcatorch.com/','OrcaTorch')}.</p>''')
+S.append(f'''<p class="c-small"><em>Updated December 29, 2026. We rechecked every number. The first version of this article named a 40,000-lumen Bigblue. We can’t find that light for sale anywhere, so we removed it. We also removed two lights that have been discontinued.</em></p>''')
 S.append('<p class="dffl-signoff"><strong>DFFL:</strong> Dazzled Fish File Lawsuits.</p>')
 # The last two words of every cell and short paragraph stay together.
 S=[re.sub(r' ([^ <>]+)(</span></td>|</p></li>)',r'&nbsp;\1\2',b) for b in S]
-Path(__file__).with_name('masters.html').write_text('\n\n'.join('<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->' if b=='MORE' else '<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n')
+Path(__file__).with_name('masters.html').write_text(add('\n\n'.join('<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->' if b=='MORE' else '<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n',U.split('utm_campaign=')[1]))

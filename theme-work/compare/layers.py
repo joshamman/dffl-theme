@@ -1,6 +1,8 @@
 """Writes layers.html, the post "What goes under a dry suit?" for the Gear comparison template: python3 compare/layers.py"""
 import re
 from pathlib import Path
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from credits import add
 from PIL import Image
 SLUG='a-comprehensive-review-of-advanced-thermal-technologies-evaluating-cold-weather-base-layers-and-drysuit-undergarments-as-alternatives-to-bares-omnired'
 U='?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign='+SLUG
@@ -50,7 +52,7 @@ S.append('<section class="c-look"><h2>Before you dive it</h2>'+steps([('Check yo
  ('Look after your feet and hands.','Thick socks only help if your boots still have room. For cold water, dry gloves with a warm liner beat wet ones.'),('Bring a spare thin layer.','A dry one feels very good before the second dive.')],' c-four')
  +f'''<p class="c-lead c-after">Still choosing the suit itself? Read {a('https://dffl.com/the-ultimate-guide-to-high-end-dry-suits-for-recreational-divers-prioritizing-warmth-and-comfort-for-couples/','choosing a cold-water dry suit')}.</p>
 <p class="c-lead c-after">Buy at your local dive shop if you can. You can feel the fabric and check the fit before you pay. We dive with {a('https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop','American Dive Zone')} in Kentwood, Michigan, and we’re big fans.</p></section>''')
-S.append(f'''<p class="c-small"><em>Updated December 29, 2026. We cut this guide down, rechecked the specs and prices, and removed footnotes that no longer led anywhere.</em> Product pictures: {a(F,'Fourth Element')}, {a('https://www.divedui.com/','DUI')}, {a('https://scubapro.johnsonoutdoors.com/us/','Scubapro')} and Santi.</p>''')
+S.append(f'''<p class="c-small"><em>Updated December 29, 2026. We cut this guide down, rechecked the specs and prices, and removed footnotes that no longer led anywhere.</em></p>''')
 S.append('<p class="dffl-signoff"><strong>DFFL:</strong> Dress For Frigid Lakes.</p>')
 S=[re.sub(r' ((?:(?!&nbsp;)[^ <>])+)(</span></td>|</p></li>)',r'&nbsp;\1\2',b) for b in S]
-Path(__file__).with_name('layers.html').write_text('\n\n'.join('<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->' if b=='MORE' else '<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n')
+Path(__file__).with_name('layers.html').write_text(add('\n\n'.join('<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->' if b=='MORE' else '<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n',SLUG))

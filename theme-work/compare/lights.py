@@ -2,6 +2,8 @@
 The reef to point a light at, above the post, is template-parts/swim-lights.php. It finds the post by its address."""
 import math,re
 from pathlib import Path
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from credits import add
 from PIL import Image
 SLUG='the-divers-guide-to-high-lumen-illumination-a-comprehensive-analysis-of-premium-handheld-dive-lights'
 U='?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign='+SLUG
@@ -69,7 +71,7 @@ S.append('<section class="c-look c-dark"><h2>Look after it</h2>'+'''<ul class="c
 <li><p>Charge it the night before, then turn it on once before you leave home.</p></li>
 <li><p>Carry a small backup on any dive where you need a light. 200 to 500 lumens is common.</p></li>
 </ul>'''+f'''<p class="c-lead">Buy at your local dive shop if you can. You can hold the light first, and you’ll have someone to ask if it acts up. We dive with {a('https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop','American Dive Zone')} in Kentwood, Michigan. Tell them we said hi.</p></section>''')
-S.append(f'''<p class="c-small"><em>Updated December 29, 2026. We cut this guide to a fifth of its old length, rechecked the numbers and removed footnotes that no longer led anywhere.</em> Product pictures: {a('https://diverite.com/','Dive Rite')}, {a('https://www.orcatorch.com/','OrcaTorch')}, {a('https://tovatec.com/','Tovatec')}, {a('https://bigbluedivelights.com/','Bigblue')} and {a('https://krakensports.ca/','Kraken Sports')}.</p>''')
+S.append(f'''<p class="c-small"><em>Updated December 29, 2026. We cut this guide to a fifth of its old length, rechecked the numbers and removed footnotes that no longer led anywhere.</em></p>''')
 S.append('<p class="dffl-signoff"><strong>DFFL:</strong> Dim Flashlights Find Little.</p>')
 S=[re.sub(r' ((?:(?!&nbsp;)[^ <>])+)(</span></td>|</p></li>)',r'&nbsp;\1\2',b) for b in S]
-Path(__file__).with_name('lights.html').write_text('\n\n'.join('<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n')
+Path(__file__).with_name('lights.html').write_text(add('\n\n'.join('<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n',SLUG))

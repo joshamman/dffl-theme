@@ -1,6 +1,8 @@
 """Writes suits.html, the post "Choosing a cold-water dry suit" for the Gear comparison template: python3 compare/suits.py"""
 import re
 from pathlib import Path
+import sys;sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from credits import add
 from PIL import Image
 SLUG='the-ultimate-guide-to-high-end-dry-suits-for-recreational-divers-prioritizing-warmth-and-comfort-for-couples'
 U='?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign='+SLUG
@@ -61,7 +63,7 @@ S.append('<section class="c-look c-dark"><h2>Before you spend the money</h2>'+st
  ('Take a class.',f'The air in the suit changes how you float, and it can rush to your feet if you tip head-down. An instructor teaches you to vent, fix that and set your weights. {a("https://www.padi.com/us/en/blog/6-things-you-dont-know-about-dry-suit-diving","PADI’s course")} is often one day: one pool session and two <span class="s-nb">open-water dives.</span>'),
  ('Do your first dives somewhere easy.','Pick a shallow, calm site you know.'),('Plan for upkeep.','Rinse and dry the suit, look after the zipper as the maker says, and expect to replace seals.')],' c-four')
  +f'''<p class="c-lead">Start at your local dive shop, and try suits on in person if you can. Fit matters more than the brand, and it helps to have someone nearby when a seal needs replacing. In West Michigan, we dive with {a('https://americandivezone.com/?utm_source=dffl.com&amp;utm_medium=referral&amp;utm_campaign=local-dive-shop','American Dive Zone')} in Kentwood. Its site lists Scubapro, BARE, Hollis and Fourth Element among its brands. Call first to ask which dry suits you can try.</p></section>''')
-S.append('<p class="c-small"><em>Updated December 29, 2026. This guide used to take 40 minutes to read. We cut it down, rechecked the prices and removed footnotes that no longer led anywhere.</em> Pictures of the other suits and the undersuit: Scubapro, Hollis, DUI, Santi, Waterproof, BARE and Fourth Element.</p>')
+S.append('<p class="c-small"><em>Updated December 29, 2026. This guide used to take 40 minutes to read. We cut it down, rechecked the prices and removed footnotes that no longer led anywhere.</em></p>')
 S.append('<p class="dffl-signoff"><strong>DFFL:</strong> Dry Feet Feel Lovely.</p>')
 S=[re.sub(r' ([^ <>]+)(</span></td>|</p></li>)',r'&nbsp;\1\2',b) for b in S]
-Path(__file__).with_name('suits.html').write_text('\n\n'.join('<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->' if b=='MORE' else '<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n')
+Path(__file__).with_name('suits.html').write_text(add('\n\n'.join('<!-- wp:more -->\n<!--more-->\n<!-- /wp:more -->' if b=='MORE' else '<!-- wp:html -->\n'+b+'\n<!-- /wp:html -->' for b in S)+'\n',SLUG))
