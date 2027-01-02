@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,10 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.6.1 =
+* After a change, and every 9 hours, the site opens its own pages one at a time, so they are kept and ready before a visitor comes. Works with the Cache Enabler plugin and counts no visits.
+* "Just read it" leaves out an empty reef picture, and has room under the pictures.
 
 = 2.6.0 =
 * Two new post templates, Story and Gear comparison: big pictures, labels and a few moments that move, with ordinary scrolling. "Just read it" shows the same post as plain words and pictures, and the browser remembers the choice.
