@@ -28,6 +28,12 @@ function dffl_swim_assets() {
 	}
 	$late = array( 'strategy' => 'defer', 'in_footer' => true );
 	wp_enqueue_style( 'dffl-swim', get_theme_file_uri( 'assets/css/swim.css' ), array( 'dffl-posters' ), DFFL_VERSION );
+	if ( 'lights' === $place && is_page_template( 'compare.php' ) ) {
+		// The lights guide as a Gear comparison: finished pictures of every beam, no 3D.
+		wp_enqueue_script( 'dffl-lab', get_theme_file_uri( 'assets/js/story/lab.js' ), array( 'dffl-memory' ), DFFL_VERSION, $late );
+		wp_localize_script( 'dffl-lab', 'dfflLab', array( 'base' => get_theme_file_uri( 'assets/images/compare/lights/beams/' ) ) );
+		return;
+	}
 	wp_enqueue_script( 'dffl-gsap', get_theme_file_uri( 'assets/js/swim/gsap.min.js' ), array(), DFFL_VERSION, $late );
 	$needs = array( 'dffl-gsap', 'dffl-memory' );
 	foreach ( array( 'ScrollTrigger.min', 'Draggable.min', 'scenes', 'reef' ) as $file ) {

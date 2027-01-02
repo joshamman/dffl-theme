@@ -12,12 +12,14 @@ source=root/'dffl'
 name=re.search(r'^Version: (.+)$',(source/'style.css').read_text(),re.M).group(1)
 archive=root/('dffl-'+name+'.zip')
 assert "'"+name+"'" in (source/'functions.php').read_text() and '\nStable tag: '+name+'\n' in (source/'readme.txt').read_text()
+mamp=[p for p in ('/Applications/MAMP/bin/php/php7.4.33/bin/php','/Applications/MAMP/bin/php/php/bin/php') if Path(p).is_file()]
+phps=mamp or ['php']  # no MAMP away from Josh's Mac: the computer's own PHP checks the files
 files=sorted(p for p in source.rglob('*') if p.is_file() and not any(x.startswith('.') for x in p.relative_to(root).parts))
 for f in files:
     assert f.suffix in ['.txt','.webp','.woff2','.svg','.png','.php','.css','.js','.json','.html'] and not f.is_symlink()
     if f.suffix=='.php':
-        for ext in ('php7.4.33','php'):
-            subprocess.run(['/Applications/MAMP/bin/php/'+ext+'/bin/php','-l',str(f)],stdout=subprocess.DEVNULL,check=True)
+        for php in phps:
+            subprocess.run([php,'-l',str(f)],stdout=subprocess.DEVNULL,check=True)
     if f.suffix=='.js':
         subprocess.run(['node','--check',str(f)],check=True)
     if f.suffix in ('.css','.php','.js','.json'):

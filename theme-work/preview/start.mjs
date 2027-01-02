@@ -25,6 +25,8 @@ const blueprint={login:false,steps:[{step:'activateTheme',themeFolderName:'dffl'
  // ADS=1 fills the ad places with made-up ads.
  ...(process.env.ADS?[{step:'runPHP',code:"<?php require '/preview/ads.php';"}]:[])]}
 writeFileSync(cache+'/blueprint-'+port+'.json',JSON.stringify(blueprint))
-const run=spawn(process.execPath,[fileURLToPath(new URL('../node_modules/@wp-playground/cli/wp-playground.js',import.meta.url)),'server','--port='+port,'--site-url=http://127.0.0.1:'+port,'--mount='+theme+':/wordpress/wp-content/themes/dffl','--mount='+here+':/preview','--blueprint='+cache+'/blueprint-'+port+'.json'],{stdio:'inherit'})
+const run=spawn(process.execPath,[fileURLToPath(new URL('../node_modules/@wp-playground/cli/wp-playground.js',import.meta.url)),'server','--port='+port,'--site-url=http://127.0.0.1:'+port,'--mount='+theme+':/wordpress/wp-content/themes/dffl','--mount='+here+':/preview','--mount='+fileURLToPath(new URL('..',import.meta.url))+'story:/work/story','--mount='+fileURLToPath(new URL('..',import.meta.url))+'compare:/work/compare','--blueprint='+cache+'/blueprint-'+port+'.json',
+ // WP=<folder with WordPress> is for a computer that can't reach wordpress.org. The folder is written to.
+ ...(process.env.WP?['--mount-before-install='+process.env.WP+':/wordpress','--wordpress-install-mode=install-from-existing-files-if-needed']:[])],{stdio:'inherit'})
 for (const s of ['SIGINT','SIGTERM']) process.on(s,()=>run.kill(s))
 run.on('exit',c=>process.exit(c||0))
