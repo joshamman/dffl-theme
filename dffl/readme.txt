@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,6 +62,15 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.5.1 =
+* Works with the Cache Enabler plugin: the pages it keeps are cleared when an ad or Steve's settings change. With an ad network's code on the site, no page is kept.
+
+= 2.5.0 =
+* The site guesses the next page and gets it ready before it opens. Nothing is counted, and no ad loads, until the page is on the screen. Nothing extra loads on data saver or a slow connection.
+* Steve says so when a page is slow to come.
+* Posts, lists of posts and the About page load smaller photos on phones with very sharp screens. The still picture of a film in a post loads when the reader gets near it.
+* A visitor's browser may keep a page for two minutes. People who are logged in always get a fresh one.
 
 = 2.4.0 =
 * One menu on the whole site: Our Dives, Trip Stories, Gear, Dive Log, Packing List and About, with icons. /dives, /log and /pack have the same one.

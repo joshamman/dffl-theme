@@ -114,6 +114,8 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 
 The blog, /dives, /log and /pack show one menu. Its names, order, addresses and icons are in `site-menu/menu.json` in the private repo joshamman/scuba. Never edit `dffl/assets/menu/` by hand. To change a name: edit menu.json, run `python3 site-menu/build.py --theme <this repo>` there, then make a theme release here and upload /dives, /log and /pack. `inc/menu.php` prints it, marks the current page and leaves out Packing List until /pack exists. WordPress menus are not used any more.
 
+## The next page, ready early (2.5.0)
+
 ## Story and Gear comparison posts (branch story-posts, started Jan 1, 2027)
 
 - Templates `dffl/story.php` and `dffl/compare.php` (the second one loads the first). Shared code: `inc/story.php`, `assets/js/story/story.js`. Looks: `assets/css/story.css` (names start with s-) and `assets/css/compare.css` (c-). Starters with a list of the class names: `patterns/`.
@@ -136,10 +138,7 @@ The blog, /dives, /log and /pack show one menu. Its names, order, addresses and 
 
 ### The last two guides (Jan 2, 2027)
 
-- `compare/lights.py` (534) and `compare/layers.py` (527). The lights guide keeps its reef to point a light at: `story.php` shows `template-parts/swim-lights.php` as the opening when `dffl_swim()` says "lights". "Just read it" shows its title only and draws no water.
-- To pack the lights guide with `preview/export.mjs`, add `?flat` to the address, or the walk through the page takes minutes without a graphics card.
-
-## The next page, ready early (branch quick-pages, no version yet)
+- `compare/lights.py` (534) and `compare/layers.py` (527). The lights guide opens with the reef and a light to pick (`template-parts/swim-lights.php`, `assets/js/story/lab.js`). Since Jan 2 every beam is a finished picture, `assets/images/compare/lights/beams/`, drawn once by `compare/beams.mjs`: the live reef took 154 ms a frame in WebKit. In the normal template the guide still has the live reef (`swim.js`), so the live post stays as it is until it moves to the new template. After that the lights part of `swim.js` can go. `lab.js` has its own copy of the list of lights.
 
 - `dffl/assets/menu/site-menu.js` now also guesses the next page. It is `site-menu/ahead.js` in joshamman/scuba, and the rules are at the top of that file. /dives, /log and /pack run the same one. Don't edit it here.
 - WordPress' own speculation rules are off (`inc/speed.php`), because Safari 27.3 reads them and can show a blank page on iPhone and iPad. Ours go to Chrome and Edge only. Safari and Firefox fetch the page instead, which works only because `inc/speed.php` lets a visitor's browser keep a page for two minutes. Keep `FRESH` in ahead.js below that.
@@ -147,3 +146,10 @@ The blog, /dives, /log and /pack show one menu. Its names, order, addresses and 
 - `dffl_sizes()` keeps very sharp phones from taking photos twice the size they need. A film in an article gets its still picture from `data-poster` when the reader is near (`reading.js`).
 - Check: `COUNT=1 npm run preview`, then `node ahead-check.mjs`.
 - Release together with joshamman/scuba, scuba first: /log and /pack must know how to wait before the blog builds them ahead. Raise the version, or browsers keep the old files.
+
+## Page cache (2.5.1)
+
+- The plugin Cache Enabler keeps finished pages, because WordPress needs about 0.7 seconds on our server to start any page. Settings: pages expire after 12 hours; the whole cache is cleared when a post, comment, category or plugin changes; compressed copies on.
+- It knows about theme updates and widgets by itself. `inc/speed.php` tells it about ads, Steve's settings, menus, the Customizer and new WebP copies. A new setting that changes a page needs the same.
+- While an ad network's code is on the site, no page is kept: a kept page would run the ad on a page nobody opened. Before turning on such ads, make the code wait for `prerenderingchange` instead.
+- To see that it works: the second visit answers with `X-Cache-Handler: cache-enabler-engine`. To clear by hand: "Clear Site Cache" in the bar at the top of WordPress.
