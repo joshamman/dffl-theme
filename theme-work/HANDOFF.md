@@ -122,3 +122,10 @@ The blog, /dives, /log and /pack show one menu. Its names, order, addresses and 
 - `dffl_sizes()` keeps very sharp phones from taking photos twice the size they need. A film in an article gets its still picture from `data-poster` when the reader is near (`reading.js`).
 - Check: `COUNT=1 npm run preview`, then `node ahead-check.mjs`.
 - Release together with joshamman/scuba, scuba first: /log and /pack must know how to wait before the blog builds them ahead. Raise the version, or browsers keep the old files.
+
+## Page cache (2.5.1)
+
+- The plugin Cache Enabler keeps finished pages, because WordPress needs about 0.7 seconds on our server to start any page. Settings: pages expire after 12 hours; the whole cache is cleared when a post, comment, category or plugin changes; compressed copies on.
+- It knows about theme updates and widgets by itself. `inc/speed.php` tells it about ads, Steve's settings, menus, the Customizer and new WebP copies. A new setting that changes a page needs the same.
+- While an ad network's code is on the site, no page is kept: a kept page would run the ad on a page nobody opened. Before turning on such ads, make the code wait for `prerenderingchange` instead.
+- To see that it works: the second visit answers with `X-Cache-Handler: cache-enabler-engine`. To clear by hand: "Clear Site Cache" in the bar at the top of WordPress.

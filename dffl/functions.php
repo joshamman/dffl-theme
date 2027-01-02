@@ -3,7 +3,7 @@
  * DFFL Tides. It writes to the site once, to put up the privacy page. No remote libraries or required plugins. Updates come from the Update URI.
  */
 defined( 'ABSPATH' ) || exit;
-define( 'DFFL_VERSION', '2.5.0' );
+define( 'DFFL_VERSION', '2.5.1' );
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/journal.php' );
 require_once get_theme_file_path( 'inc/reading.php' );

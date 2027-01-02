@@ -73,6 +73,7 @@ add_action( 'dffl_make_webp', static function ( $id ) {
 			wp_delete_file( $made['path'] ); // No gain.
 		}
 	}
+	do_action( 'dffl_made_webp' );
 } );
 
 add_action( 'delete_attachment', static function ( $id ) {
@@ -122,6 +123,28 @@ add_action( 'template_redirect', static function () {
 		}
 	}
 }, 2 );
+
+/* ---- Finished pages kept by the Cache Enabler plugin. It clears them when a post, a comment, a widget, the theme or its look changes. These are the rest. ---- */
+
+function dffl_clear_kept_pages() {
+	do_action( 'cache_enabler_clear_complete_cache' ); // Nothing happens without the plugin.
+}
+foreach ( array( 'dffl_ads', 'dffl_ask' ) as $dffl_option ) {
+	add_action( 'update_option_' . $dffl_option, 'dffl_clear_kept_pages' );
+	add_action( 'add_option_' . $dffl_option, 'dffl_clear_kept_pages' );
+}
+foreach ( array( 'customize_save_after', 'wp_update_nav_menu', 'dffl_made_webp' ) as $dffl_hook ) {
+	add_action( $dffl_hook, 'dffl_clear_kept_pages', 10, 0 );
+}
+
+// A kept page can't tell who asks, so with an ad network's code on the site no page is kept (see 'prerender' above).
+add_action( 'template_redirect', static function () {
+	foreach ( array_keys( dffl_ad_places() ) as $place ) {
+		if ( 'code' === ( dffl_ad( $place )['use'] ?? '' ) && ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+	}
+}, 3 );
 
 /** Phones have very sharp screens. Two dots for every point is plenty for a photo; three only makes the file twice as big. */
 function dffl_sizes( $sizes, $phone ) {
