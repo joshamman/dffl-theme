@@ -97,6 +97,20 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
+<!-- wp:group {"className":"priv-part is-pack","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-part is-pack"><!-- wp:heading -->
+<h2 class="wp-block-heading">Your packing list</h2>
+<!-- /wp:heading -->
+<!-- wp:group {"className":"priv-say","layout":{"type":"default"}} -->
+<div class="wp-block-group priv-say"><!-- wp:paragraph -->
+<p>Your packing list stays in your browser. We never get it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>When you pick a place, your browser looks up the weather and the water there. It sends the rough spot, and sometimes your dates, to the Norwegian Meteorological Institute (forecast), NASA (past weather) and the University of Hawaii (NOAA’s water temperatures). They never get your name, but they do see your internet address.</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group -->
+
 <!-- wp:group {"className":"priv-part is-video","layout":{"type":"default"}} -->
 <div class="wp-block-group priv-part is-video"><!-- wp:heading -->
 <h2 class="wp-block-heading">Videos and links</h2>

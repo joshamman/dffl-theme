@@ -57,19 +57,37 @@ add_action( 'init', static function () {
 	update_option( 'dffl_privacy_page', $page );
 }, 99 );
 
-/** Sentences that changed after the page went up: our old words, then the new ones. */
+/**
+ * Words that changed after the page went up: our old words, then the new ones.
+ * Each has the version that brings it, and is tried once, so a part somebody takes off the page later stays off.
+ */
 function dffl_privacy_changes() {
 	return array(
 		'2.3.0' => array(
 			'Some things are saved in your browser and never sent to us: dark or light mode, whether you sent Steve away, the fish you’ve found, how many times you’ve poked Steve, your answer about counting, and the log pages you make.',
 			'Some things are saved in your browser: dark or light mode, whether you sent Steve away, the fish you’ve found, how many times you’ve poked Steve, your answer about counting, and the log pages you make. We never get that list. If we count your visit, Google does hear which buttons you press to change it, except pokes at Steve.',
 		),
+		// The packing list looks up weather. Its part goes between the dive logs and the videos.
+		'2.6.4' => dffl_privacy_part( 'is-pack' ),
 	);
+}
+
+/** A whole new part, from inc/privacy.txt: the first line of the part after it, then the new part and that same line. */
+function dffl_privacy_part( $class ) {
+	$words = (string) file_get_contents( get_theme_file_path( 'inc/privacy.txt' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$start = strpos( $words, '<!-- wp:group {"className":"priv-part ' . $class . '"' );
+	$next  = false === $start ? false : strpos( $words, '<!-- wp:group {"className":"priv-part ', $start + 9 );
+	if ( false === $next ) {
+		return array( '', '' );
+	}
+	$line = strtok( substr( $words, $next ), "\n" );
+	return array( $line, substr( $words, $start, $next - $start ) . $line );
 }
 
 add_action( 'init', static function () {
 	$page = (int) get_option( 'dffl_privacy_page' );
-	if ( ! $page || DFFL_VERSION === get_option( 'dffl_privacy_words' ) ) {
+	$had  = (string) get_option( 'dffl_privacy_words' );
+	if ( ! $page || DFFL_VERSION === $had ) {
 		return;
 	}
 	update_option( 'dffl_privacy_words', DFFL_VERSION );
@@ -78,7 +96,10 @@ add_action( 'init', static function () {
 		return;
 	}
 	$words = $post->post_content;
-	foreach ( dffl_privacy_changes() as $change ) {
+	foreach ( dffl_privacy_changes() as $version => $change ) {
+		if ( '' === $change[0] || ( $had && version_compare( $had, $version, '>=' ) ) || false !== strpos( $words, $change[1] ) ) {
+			continue;
+		}
 		$words = str_replace( $change[0], $change[1], $words );
 	}
 	if ( $words !== $post->post_content ) {
