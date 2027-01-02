@@ -224,6 +224,9 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
   }
 
   /* ---- Coming and going ---- */
+  // A full-screen story has the screen to itself. He isn't shown there, so he doesn't draw (or load) there either.
+  const covered = () => root.classList.contains('story-live') && !root.classList.contains('story-done');
+  addEventListener('dffl:story',()=>{if (!covered()) hand(); sync();});
   const allowed = () => !away && !reduce.matches && root.dataset.paused!=='true';
   function hide() {mode='out';box.hidden=true;p.trick='';root.dataset.steve=away?'away':'cover';sync();}
   function enter(from) {
@@ -281,7 +284,7 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
   function wake() {if (live && !frame) {prev=performance.now();frame=requestAnimationFrame(tick);}}
   function sync() {
     const ok=allowed()||mode==='leaving'; if (!ok && mode!=='out') {mode='out';box.hidden=true;}
-    live=mode!=='out' && !!painter && !document.hidden; if (allowed()) load();
+    live=mode!=='out' && !!painter && !document.hidden && !covered(); if (allowed() && !covered()) load();
     if (live) {slow=frames=0;wake();} else {cancelAnimationFrame(frame);frame=0;}
   }
   let lastY=scrollY, rest=0;
@@ -305,6 +308,6 @@ void main(){if(c.a>.5){o=vec4(c.rgb,1.);return;}
     visit(x,y) {if (mode!=='page') return;p.gx=x;p.gy=y;p.peek=false;p.busy=p.guest=clock+6;setTimeout(()=>play('hello'),900);},
     where:()=>mode==='page'||mode==='homing'?[p.x,p.y]:null};
   root.dataset.steve=away?'away':'cover'; labels(); fit();
-  if (!away) load();
+  if (!away && !covered()) load();
   setInterval(()=>{if (!document.hidden) hand();},700);
 })();

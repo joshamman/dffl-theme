@@ -7,16 +7,20 @@
   const live = () => root.classList.contains('story-live'), label = choice.querySelector('span'), off = label.textContent, url = window.dfflStory?.stage;
   const still = () => root.dataset.motion !== 'full' || root.dataset.paused === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tell = () => dispatchEvent(new Event('dffl:story'));
+  const scout = window.dfflScout, tops = new Map(), top = e => tops.get(e) ?? 0;
+  // Where everything is, measured once. Scrolling then only compares numbers.
+  function measure() { const y = scrollY; for (const e of [...parts, after]) tops.set(e, e.getBoundingClientRect().top + y); }
   const parts = [...story.querySelectorAll('[data-st],[data-photo]')], after = story.querySelector('.s-facts'), stage = story.querySelector('.s-stage');
 
   function show() {
     choice.setAttribute('aria-pressed', String(!live()));
     label.textContent = live() ? off : choice.dataset.on;
+    scout?.turn(live());
     if (live() && url && !show.asked) {
       show.asked = true;
-      const s = document.createElement('script'); s.src = url; s.onerror = plain; document.head.append(s);
+      scout?.add(story.querySelector('.s-hero'), () => new Promise(done => { addEventListener('dffl:story-ready', done, {once: true}); const s = document.createElement('script'); s.src = url; s.onerror = () => { plain(); done(); }; document.head.append(s); }), 420, stage);
     }
-    tell(); scroll();
+    tell(); measure(); scroll();
   }
   // No 3D, or the file didn't arrive: the post is still all there.
   function plain() { root.classList.remove('story-live'); choice.hidden = true; tell(); }
@@ -34,17 +38,23 @@
     return photos.get(src);
   }
   function scroll() {
+    asked = false;
     if (!live()) { root.classList.remove('story-done'); return; }
-    root.classList.toggle('story-done', after.getBoundingClientRect().top < 80);
+    const done = top(after) - scrollY < 80; if (done !== root.classList.contains('story-done')) { root.classList.toggle('story-done', done); tell(); }
     let now = -1;
-    parts.forEach((p, n) => { if (p.dataset.photo && p.getBoundingClientRect().top < innerHeight * .6) now = n; });
+    parts.forEach((p, n) => { if (p.dataset.photo && top(p) - scrollY < innerHeight * .6) now = n; });
     if (now < 0) now = parts.findIndex(p => p.dataset.photo);
     if (now < 0) return;
-    const on = photo(parts[now].dataset.photo), next = parts.slice(now + 1).find(p => p.dataset.photo);
+    const on = photo(parts[now].dataset.photo);
     photos.forEach(i => i.classList.toggle('is-on', i === on));
-    if (next) photo(next.dataset.photo);
   }
-  addEventListener('scroll', scroll, {passive: true}); addEventListener('resize', scroll);
+  // Every picture of the big version goes to the scout, who has it unpacked before it scrolls in.
+  if (scout) {
+    story.querySelectorAll('.dffl-prose img[loading=lazy]').forEach(i => { if (!i.closest('.s-still')) scout.picture(i); });
+    parts.forEach(p => { if (p.dataset.photo) scout.add(p, () => { const i = new Image(); i.src = encodeURI(decodeURI(p.dataset.photo)); return i.decode().then(() => photo(p.dataset.photo)); }, 200, stage); });
+  }
+  let asked = false; const soon = () => { if (!asked) { asked = true; requestAnimationFrame(scroll); } };
+  addEventListener('scroll', soon, {passive: true}); new ResizeObserver(() => { measure(); soon(); }).observe(story); addEventListener('resize', soon);
 
   // Words come up once. Whatever is on screen or above it is there already.
   const words = [...story.querySelectorAll('.s-in')];

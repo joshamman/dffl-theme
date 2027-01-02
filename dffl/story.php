@@ -29,9 +29,9 @@ get_header();
 		?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?> data-read="<?php echo esc_attr( get_post_field( 'post_name', get_the_ID(), 'raw' ) ); ?>" data-likes="<?php echo esc_attr( implode( ' ', dffl_likes( get_the_ID() ) ) ); ?>" data-name="<?php echo esc_attr( dffl_card_text( get_post(), 'title' ) ); ?>">
 			<div class="s-scene">
-			<div class="s-back" aria-hidden="true"><div class="s-stage"><?php if ( $stage ) : ?><canvas data-base="<?php echo esc_url( get_theme_file_uri( 'assets/images/story/' . $stage . '/' ) ); ?>"></canvas><?php endif; ?></div></div>
+			<div class="s-back" aria-hidden="true"><div class="s-stage"<?php echo $stage ? ' style="--first:url(' . esc_url( dffl_story_first( $stage )[0] ) . ')"' : ''; // phpcs:ignore ?>><?php if ( $stage ) : ?><canvas data-base="<?php echo esc_url( get_theme_file_uri( 'assets/images/story/' . $stage . '/' ) ); ?>"></canvas><?php endif; ?></div></div>
 			<?php if ( has_post_thumbnail() && dffl_setting( 'show_hero_image' ) ) : ?>
-				<figure class="s-poster"><?php the_post_thumbnail( 'full', array( 'loading' => 'lazy', 'sizes' => '100vw', 'alt' => '' ) ); ?></figure>
+				<figure class="s-poster"><?php echo str_replace( 'sizes="auto, ', 'sizes="', get_the_post_thumbnail( null, 'full', array( 'loading' => 'lazy', 'sizes' => DFFL_POSTER_SIZES, 'alt' => '' ) ) ); // phpcs:ignore -- The same size as the early fetch in inc/story.php. ?></figure>
 			<?php endif; ?>
 			<header class="s-hero" data-st="start"><div class="s-pin">
 				<div class="s-say">

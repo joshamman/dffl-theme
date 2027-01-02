@@ -84,6 +84,7 @@ function dffl_assets() {
 		if ( is_404() || is_singular( 'post' ) ) {
 			wp_enqueue_script( 'dffl-torch', get_theme_file_uri( 'assets/js/torch.js' ), array( 'dffl-sea' ), DFFL_VERSION, $late );
 		}
+		wp_enqueue_script( 'dffl-ahead', get_theme_file_uri( 'assets/js/ahead.js' ), array(), DFFL_VERSION, $late );
 		if ( dffl_has_steve() ) {
 			wp_enqueue_script( 'dffl-steve', get_theme_file_uri( 'assets/js/steve.js' ), array( 'dffl-sea' ), DFFL_VERSION, $late );
 		}

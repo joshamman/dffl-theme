@@ -20,10 +20,36 @@ function dffl_story_stage() {
 	return preg_match( '/\bdata-stage="([a-z0-9-]+)"/', $text, $m ) && is_file( get_theme_file_path( 'assets/js/story/' . $m[1] . '.js' ) ) ? $m[1] : '';
 }
 
+/** How wide the poster is drawn: a phone gets the middle size, not the largest. */
+const DFFL_POSTER_SIZES = '(max-width: 700px) 68vw, 1100px';
+
+/** What a 3D scene needs first, a small still first and its script last. */
+function dffl_story_first( $stage ) {
+	$first = array( 'gopro' => array( 'reef-s', 'reef', 'fish', 'reef-d', 'fish-h' ) );
+	$files = array();
+	foreach ( $first[ $stage ] ?? array() as $name ) {
+		$files[] = get_theme_file_uri( "assets/images/story/$stage/$name.webp" );
+	}
+	$files[] = get_theme_file_uri( "assets/js/story/$stage.js" ) . '?ver=' . DFFL_VERSION;
+	return $files;
+}
+
 // Before the first paint, so nobody sees one version turn into the other. The choice is the one the front page uses too.
 add_action( 'wp_head', static function () {
 	if ( dffl_is_story() && 'off' !== dffl_setting( 'motion' ) && ! post_password_required( get_queried_object_id() ) ) {
 		echo "<script>try{if(localStorage.getItem('dffl-facts')!=='yes')throw 0}catch(e){document.documentElement.classList.add('story-live')}</script>\n";
+		$poster = dffl_setting( 'show_hero_image' ) ? get_post_thumbnail_id( get_queried_object_id() ) : 0;
+		if ( $poster ) {
+			// "Just read it" opens with the poster. The story version hides it and never asks for it.
+			printf( '<meta name="dffl-poster" content="%s" data-set="%s">' . "\n", esc_url( wp_get_attachment_image_url( $poster, 'full' ) ), esc_attr( wp_get_attachment_image_srcset( $poster, 'full' ) ) );
+			echo "<script>if(!document.documentElement.classList.contains('story-live')){const m=document.querySelector('meta[name=dffl-poster]'),l=document.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';l.imageSrcset=m.dataset.set;l.imageSizes='" . esc_js( DFFL_POSTER_SIZES ) . "';l.href=m.content;document.head.append(l)}</script>\n";
+		}
+		$stage = dffl_story_stage();
+		if ( $stage ) {
+			// Fetched side by side from the start, in place of one after the other. Nothing of this for "Just read it".
+			printf( '<meta name="dffl-first" content="%s">' . "\n", esc_attr( implode( ' ', dffl_story_first( $stage ) ) ) );
+			echo "<script>document.documentElement.classList.contains('story-live')&&document.querySelector('meta[name=dffl-first]').content.split(' ').forEach(u=>{const l=document.createElement('link'),s=/\\.js/.test(u);l.rel='preload';l.as=s?'script':'image';l.fetchPriority=s?'low':/-s\\.webp/.test(u)?'high':'auto';l.href=u;document.head.append(l)})</script>\n";
+		}
 	}
 }, 2 );
 

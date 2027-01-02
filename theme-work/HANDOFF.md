@@ -123,3 +123,12 @@ The blog, /dives, /log and /pack show one menu. Its names, order, addresses and 
 - To swap a maker's picture for Josh's own: change the picture's address in the post, or replace the file of the same name.
 - Checks: `node story/check.mjs <address of the post on the preview> [file with the old words]`.
 - `press.js` got four new part names. Copy them to the same file in `joshamman/scuba` the next time it changes.
+
+### Speed of the posts (Jan 2, 2027)
+
+- `story/scout.src.js` (built into `assets/js/story/story.js`) is the one loader for everything in a post: `dfflScout.add`, `.later`, `.picture`. It learns how fast the reader scrolls and how fast files arrive, and starts each thing in time. Steve swims in the corner only when the reader gets somewhere first. New scenes must load through it, never on their own.
+- `assets/js/ahead.js`: gets the next post ready on a finger down, a resting mouse or a card that stays in view. Three at most; never on data saver or 3G.
+- `inc/story.php`: what a scene needs first is asked for in the page's head, a small still (`reef-s.webp`) before the rest. "Just read it" asks for the poster first and for nothing of the scene.
+- The reef is worked out once (which way each bit faces), lit small, then painted large. Parts of the rig go to the graphics chip one at a time. Drawing gets less sharp before it gets slow.
+- Never tie big pictures to the scroll position by script: an iPad scrolls ahead of the page's sums and they shake. Start a CSS transition instead (`.s-pair.is-in`).
+- Measure: `node story/bench.mjs <address> [smooth|load|plain] [phone|pad]`. Compare runs with each other, not with a real device.

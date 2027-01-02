@@ -3,7 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 $img = get_theme_file_uri( 'assets/images/story/gopro/' );
 ?>
-<div class="s-over" aria-hidden="true"><svg class="s-lines" aria-hidden="true"></svg>
+<div class="s-over" aria-hidden="true">
 <a class="s-tag" data-at="fish" data-in="fish" data-o="60,190" href="<?php echo esc_url( dffl_dives_url( '#wild/squirrelfish' ) ); ?>" target="_blank" rel="noopener" tabindex="-1">Squirrelfish</a>
 <span class="s-tag" data-at="gopro" data-in="p1" data-o="0,-120">Camera</span>
 <span class="s-tag" data-at="lampL" data-in="p2" data-o="-120,-110">Light</span><span class="s-tag" data-at="lampR" data-in="p2" data-o="120,-110">Light</span>
