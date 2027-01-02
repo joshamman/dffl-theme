@@ -37,7 +37,7 @@ foreach ( json_decode( file_get_contents( '/preview/.cache/posts.json' ), true )
 	}
 }
 // Posts waiting to go live in a post template of their own: story/<name>.html, or compare/<name>.html.
-foreach ( array( 599 => array( 'story/gopro.html', 'story.php' ), 544 => array( 'compare/masters.html', 'compare.php' ), 529 => array( 'compare/suits.html', 'compare.php' ) ) as $id => $new ) {
+foreach ( array( 599 => array( 'story/gopro.html', 'story.php' ), 544 => array( 'compare/masters.html', 'compare.php' ), 529 => array( 'compare/suits.html', 'compare.php' ), 534 => array( 'compare/lights.html', 'compare.php' ), 527 => array( 'compare/layers.html', 'compare.php' ) ) as $id => $new ) {
 	if ( get_post( $id ) && is_file( '/work/' . $new[0] ) ) {
 		wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => file_get_contents( '/work/' . $new[0] ) ) ) );
 		update_post_meta( $id, '_wp_page_template', $new[1] );

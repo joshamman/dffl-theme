@@ -132,3 +132,8 @@ The blog, /dives, /log and /pack show one menu. Its names, order, addresses and 
 - The reef is worked out once (which way each bit faces), lit small, then painted large. Parts of the rig go to the graphics chip one at a time. Drawing gets less sharp before it gets slow.
 - Never tie big pictures to the scroll position by script: an iPad scrolls ahead of the page's sums and they shake. Start a CSS transition instead (`.s-pair.is-in`).
 - Measure: `node story/bench.mjs <address> [smooth|load|plain] [phone|pad]`. Compare runs with each other, not with a real device.
+
+### The last two guides (Jan 2, 2027)
+
+- `compare/lights.py` (534) and `compare/layers.py` (527). The lights guide keeps its reef to point a light at: `story.php` shows `template-parts/swim-lights.php` as the opening when `dffl_swim()` says "lights". "Just read it" shows its title only and draws no water.
+- To pack the lights guide with `preview/export.mjs`, add `?flat` to the address, or the walk through the page takes minutes without a graphics card.

@@ -9,6 +9,10 @@
 defined( 'ABSPATH' ) || exit;
 $kind = dffl_story_kind();
 get_header();
+$lab = 'lights' === dffl_swim();
+if ( $lab ) {
+	dffl_swim_canvas();
+}
 ?>
 <main id="main" class="dffl-reading <?php echo esc_attr( $kind ); ?>" tabindex="-1">
 	<?php
@@ -33,18 +37,20 @@ get_header();
 			<?php if ( has_post_thumbnail() && dffl_setting( 'show_hero_image' ) ) : ?>
 				<figure class="s-poster"><?php echo str_replace( 'sizes="auto, ', 'sizes="', get_the_post_thumbnail( null, 'full', array( 'loading' => 'lazy', 'sizes' => DFFL_POSTER_SIZES, 'alt' => '' ) ) ); // phpcs:ignore -- The same size as the early fetch in inc/story.php. ?></figure>
 			<?php endif; ?>
+			<?php if ( $lab ) : ?>
+				<header class="s-lab"><?php get_template_part( 'template-parts/swim-lights', null, array( 'deck' => $deck ) ); ?></header>
+			<?php else : ?>
 			<header class="s-hero" data-st="start"><div class="s-pin">
 				<div class="s-say">
 					<h1 class="entry-title"><?php echo wp_kses_post( preg_replace( '~[^\s<>]+-[^\s<>]+~u', '<span class="s-nb">$0</span>', get_the_title() ) ); ?></h1>
 					<?php if ( $deck ) : ?>
 						<p class="s-deck"><?php echo esc_html( $deck ); ?></p>
 					<?php endif; ?>
-					<?php if ( 'off' !== dffl_setting( 'motion' ) ) : ?>
-						<button type="button" class="s-plain js-only" id="facts" aria-pressed="false" data-on="<?php 'compare' === $kind ? esc_attr_e( 'Show the big version', 'dffl' ) : esc_attr_e( 'Show the full story', 'dffl' ); ?>"><?php echo dffl_icon( 'list' ); ?><span><?php esc_html_e( 'Just read it', 'dffl' ); ?></span></button>
-					<?php endif; ?>
+					<?php dffl_story_choice(); ?>
 				</div>
 				<?php echo $open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div></header>
+			<?php endif; ?>
 			<div class="entry-content dffl-prose">
 				<?php echo $rest; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>

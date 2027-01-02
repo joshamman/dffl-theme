@@ -10,7 +10,7 @@
   const scout = window.dfflScout, tops = new Map(), top = e => tops.get(e) ?? 0;
   // Where everything is, measured once. Scrolling then only compares numbers.
   function measure() { const y = scrollY; for (const e of [...parts, after]) tops.set(e, e.getBoundingClientRect().top + y); }
-  const parts = [...story.querySelectorAll('[data-st],[data-photo]')], after = story.querySelector('.s-facts'), stage = story.querySelector('.s-stage');
+  const parts = [...story.querySelectorAll('[data-st],[data-photo]:not(.window)')], after = story.querySelector('.s-facts'), stage = story.querySelector('.s-stage');
 
   function show() {
     choice.setAttribute('aria-pressed', String(!live()));
@@ -28,6 +28,8 @@
   choice.addEventListener('click', () => {
     root.classList.toggle('story-live');
     try { localStorage.setItem('dffl-facts', live() ? 'no' : 'yes'); } catch {}
+    // The reef at the top of the lights guide only starts with the page.
+    if (live() && story.querySelector('.lab') && !root.classList.contains('has-water')) { location.reload(); return; }
     show(); scrollTo(0, 0); choice.focus({preventScroll: true});
   });
 

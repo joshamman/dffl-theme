@@ -10,6 +10,13 @@ function dffl_story_kind() {
 	return is_singular( 'post' ) ? ( is_page_template( 'story.php' ) ? 'story' : ( is_page_template( 'compare.php' ) ? 'compare' : '' ) ) : '';
 }
 
+/** The button between the two ways to read a post. */
+function dffl_story_choice() {
+	if ( dffl_is_story() && 'off' !== dffl_setting( 'motion' ) ) {
+		printf( '<button type="button" class="s-plain js-only" id="facts" aria-pressed="false" data-on="%s">%s<span>%s</span></button>', 'compare' === dffl_story_kind() ? esc_attr__( 'Show the big version', 'dffl' ) : esc_attr__( 'Show the full story', 'dffl' ), dffl_icon( 'list' ), esc_html__( 'Just read it', 'dffl' ) ); // phpcs:ignore
+	}
+}
+
 function dffl_is_story() {
 	return '' !== dffl_story_kind();
 }
@@ -38,7 +45,7 @@ function dffl_story_first( $stage ) {
 add_action( 'wp_head', static function () {
 	if ( dffl_is_story() && 'off' !== dffl_setting( 'motion' ) && ! post_password_required( get_queried_object_id() ) ) {
 		echo "<script>try{if(localStorage.getItem('dffl-facts')!=='yes')throw 0}catch(e){document.documentElement.classList.add('story-live')}</script>\n";
-		$poster = dffl_setting( 'show_hero_image' ) ? get_post_thumbnail_id( get_queried_object_id() ) : 0;
+		$poster = 'story' === dffl_story_kind() && dffl_setting( 'show_hero_image' ) ? get_post_thumbnail_id( get_queried_object_id() ) : 0;
 		if ( $poster ) {
 			// "Just read it" opens with the poster. The story version hides it and never asks for it.
 			printf( '<meta name="dffl-poster" content="%s" data-set="%s">' . "\n", esc_url( wp_get_attachment_image_url( $poster, 'full' ) ), esc_attr( wp_get_attachment_image_srcset( $poster, 'full' ) ) );
