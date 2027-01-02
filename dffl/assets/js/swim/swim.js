@@ -17,12 +17,14 @@ if (route === 'home') {try {if (localStorage.getItem('dffl-facts') === 'yes') ro
 
 /* ---- The water ---- */
 let R = null; const flat = () => {root.classList.remove('has-water'); root.classList.add('no-water'); R = null;};
-if (root.dataset.motion !== 'off' && !new URLSearchParams(location.search).has('flat')) try {R = Reef(sea, SCENES, {small, base, models: sea.dataset.models, fixed: window.FIXED, lost: flat});} catch (e) {console.info('The reef photos stand still here.', e.message);}
+const plain = $('.compare') && !root.classList.contains('story-live');
+if (!plain && root.dataset.motion !== 'off' && !new URLSearchParams(location.search).has('flat')) try {R = Reef(sea, SCENES, {small, base, models: sea.dataset.models, fixed: window.FIXED, lost: flat});} catch (e) {console.info('The reef photos stand still here.', e.message);}
 if (R) root.classList.add('has-water'); else flat();
 try {JSON.parse(sea.dataset.lines).forEach((t, i) => {if (t) SCENES[7847].words[i].t = t;});} catch {}
 const flight = $('.flight'), stops = $$('.stop'), ORDER = stops.map(s => s.dataset.photo), spots = $$('.window,.profile'); let tops = [];
 const measure = () => {tops = stops.map(s => s.getBoundingClientRect().top + scrollY - sea.offsetTop);}; measure(); addEventListener('resize', measure);
 const here = () => {if (route !== 'home') return spots[0].dataset.photo; let i = 0; while (i < tops.length - 1 && scrollY >= tops[i + 1]) i++; return ORDER[i];};
+
 
 /* The numbers on the last stop come from the live dive log when this page is on the same site. */
 async function count() {

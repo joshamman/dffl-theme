@@ -116,6 +116,30 @@ The blog, /dives, /log and /pack show one menu. Its names, order, addresses and 
 
 ## The next page, ready early (2.5.0)
 
+## Story and Gear comparison posts (branch story-posts, started Jan 1, 2027)
+
+- Templates `dffl/story.php` and `dffl/compare.php` (the second one loads the first). Shared code: `inc/story.php`, `assets/js/story/story.js`. Looks: `assets/css/story.css` (names start with s-) and `assets/css/compare.css` (c-). Starters with a list of the class names: `patterns/`.
+- The plain post is the page itself. The class `story-live` on `<html>` adds the big version, before the first paint. No scripts, or "Just read it": plain.
+- A story is a row of ordinary sections, each with its own finished picture. `patterns/story.php` lists the building blocks. Josh tried a live 3D version on an iPad on Jan 1, 2027: "Cut off. Still slow, and stalled. Jitter, was hard to scroll past. Simplify, speed, usability, fun. That order." Don't bring back live 3D, pinned screens or anything tied to the scroll.
+- Post texts: `theme-work/story/gopro.html` (post 599) and `theme-work/compare/masters.html` (post 544, written by `masters.py`). `npm run preview` shows them in place of the live ones. Going live: release the theme first, then paste the text into the post's code editor and pick its template. Nothing changes for visitors until that second step.
+- To swap a maker's picture for Josh's own: change the picture's address in the post, or replace the file of the same name.
+- Checks: `node story/check.mjs <address of the post on the preview> [file with the old words]`.
+- `press.js` got four new part names. Copy them to the same file in `joshamman/scuba` the next time it changes.
+
+### Speed of the posts (rewritten Jan 2, 2027)
+
+- Ordinary scrolling only. Nothing pinned, nothing fixed, nothing that holds or moves the scroll. No blurs, filters or blend modes over big pictures.
+- Three moments at most, each `s-play`: it plays once, by itself, when half of it is in view and its pictures are ready, and it moves only `transform` and `opacity`. In the GoPro post: the lights come on, the two Krakens swing in, the rig comes together.
+- Wide screens (900 px and up) get a 2:1 picture with the words on it. Everything else gets a picture from `<name>-t.webp` (upright screens) with the words below. A picture is never cropped, apart from the opening.
+- WordPress strips `<picture>` from posts saved by anybody but an administrator or editor.
+- The GoPro pictures are drawn from the 3D rig once, on our side: `node story/stills.mjs /tmp/stills`, then `python3 story/layers.py /tmp/stills`. Change a camera or a lamp in `story/stills.src.js`. The second script prints where the parts go; copy that into the `.p-` lines in `story.css`.
+- `story/scout.src.js` fetches and unpacks each picture before it scrolls in. Steve swims in the corner only when the reader gets somewhere first.
+- Before Josh tests: `story/webkit.py` scrolls the page in WebKit, the engine of every iPad browser, and takes a picture at every step. Look at every one for cut edges. In that engine the old 3D version took 89 ms a frame, the new one 17 to 19 (Jan 2, no graphics card). Chrome on a slowed computer did not show Josh's trouble.
+
+### The last two guides (Jan 2, 2027)
+
+- `compare/lights.py` (534) and `compare/layers.py` (527). The lights guide opens with the reef and a light to pick (`template-parts/swim-lights.php`, `assets/js/story/lab.js`). Since Jan 2 every beam is a finished picture, `assets/images/compare/lights/beams/`, drawn once by `compare/beams.mjs`: the live reef took 154 ms a frame in WebKit. In the normal template the guide still has the live reef (`swim.js`), so the live post stays as it is until it moves to the new template. After that the lights part of `swim.js` can go. `lab.js` has its own copy of the list of lights.
+
 - `dffl/assets/menu/site-menu.js` now also guesses the next page. It is `site-menu/ahead.js` in joshamman/scuba, and the rules are at the top of that file. /dives, /log and /pack run the same one. Don't edit it here.
 - WordPress' own speculation rules are off (`inc/speed.php`), because Safari 27.3 reads them and can show a blank page on iPhone and iPad. Ours go to Chrome and Edge only. Safari and Firefox fetch the page instead, which works only because `inc/speed.php` lets a visitor's browser keep a page for two minutes. Keep `FRESH` in ahead.js below that.
 - Chrome can run a page nobody has opened yet. Whatever counts, remembers or loads an ad must wait for `prerenderingchange` while `document.prerendering` is true: see `count.js` and `opened()` in `memory.js`. With an ad network's code in an ad place, the server refuses to build pages ahead.
