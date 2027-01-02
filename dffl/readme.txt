@@ -2,7 +2,7 @@
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,9 @@ Movement on scroll uses GSAP with ScrollTrigger and Draggable by GreenSock, unde
 Fonts are distributed under their respective SIL Open Font Licenses in assets/fonts. See barlow-condensed-LICENSE.txt, ibm-plex-mono-LICENSE.txt and inter-LICENSE.txt.
 
 == Changelog ==
+
+= 2.5.2 =
+* After a change, and every 9 hours, the site opens its own pages one at a time, so they are kept and ready before a visitor comes. Works with the Cache Enabler plugin and counts no visits.
 
 = 2.5.1 =
 * Works with the Cache Enabler plugin: the pages it keeps are cleared when an ad or Steve's settings change. With an ad network's code on the site, no page is kept.
