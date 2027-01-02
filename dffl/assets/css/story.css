@@ -1,4 +1,5 @@
 /* The Story post template (story.php). Names start with s-. What each one does, with a starter: patterns/story.php. */
+.s-nb{white-space:nowrap}
 .dffl-reading.story{padding-block:0}
 .s-facts .dffl-byline{margin:0}.s-facts .dffl-tags{margin:1rem 0 0;max-width:none;width:auto}
 .after-story{padding-top:1px;padding-bottom:clamp(3rem,7vw,6rem)}

@@ -35,7 +35,7 @@ get_header();
 			<?php endif; ?>
 			<header class="s-hero" data-st="start"><div class="s-pin">
 				<div class="s-say">
-					<h1 class="entry-title"><?php the_title(); ?></h1>
+					<h1 class="entry-title"><?php echo wp_kses_post( preg_replace( '~[^\s<>]+-[^\s<>]+~u', '<span class="s-nb">$0</span>', get_the_title() ) ); ?></h1>
 					<?php if ( $deck ) : ?>
 						<p class="s-deck"><?php echo esc_html( $deck ); ?></p>
 					<?php endif; ?>
