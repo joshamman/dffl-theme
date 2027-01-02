@@ -2,7 +2,7 @@
  * A story with a 3D scene loads it from here, and only when somebody reads the full-screen version. */
 (() => {
   'use strict';
-  const root = document.documentElement, story = document.querySelector('.story > article'), choice = document.getElementById('facts');
+  const root = document.documentElement, story = document.querySelector(':is(.story,.compare) > article'), choice = document.getElementById('facts');
   if (!story || !choice) return;
   const live = () => root.classList.contains('story-live'), label = choice.querySelector('span'), off = label.textContent, url = window.dfflStory?.stage;
   const still = () => root.dataset.motion !== 'full' || root.dataset.paused === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;

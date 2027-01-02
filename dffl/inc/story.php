@@ -1,12 +1,17 @@
 <?php
 /**
- * The Story post template (story.php): which scene a post has, and its files.
+ * The Story and Gear comparison post templates (story.php, compare.php): which scene a post has, and its files.
  * Plain is what the page is without scripts or 3D. The full-screen story goes on top of it when the visitor wants it.
  */
 defined( 'ABSPATH' ) || exit;
 
+/** story, compare, or nothing: the two templates with a plain version. */
+function dffl_story_kind() {
+	return is_singular( 'post' ) ? ( is_page_template( 'story.php' ) ? 'story' : ( is_page_template( 'compare.php' ) ? 'compare' : '' ) ) : '';
+}
+
 function dffl_is_story() {
-	return is_singular( 'post' ) && is_page_template( 'story.php' );
+	return '' !== dffl_story_kind();
 }
 
 /** A story with a 3D scene of its own names it in the post: data-stage="gopro". */
@@ -26,7 +31,7 @@ add_action( 'wp_enqueue_scripts', static function () {
 	if ( ! dffl_is_story() ) {
 		return;
 	}
-	wp_enqueue_style( 'dffl-story', get_theme_file_uri( 'assets/css/story.css' ), array( 'dffl-reading', 'dffl-posters' ), DFFL_VERSION );
+	wp_enqueue_style( 'dffl-story', get_theme_file_uri( 'assets/css/' . dffl_story_kind() . '.css' ), array( 'dffl-reading', 'dffl-posters' ), DFFL_VERSION );
 	if ( 'off' === dffl_setting( 'motion' ) ) {
 		return;
 	}

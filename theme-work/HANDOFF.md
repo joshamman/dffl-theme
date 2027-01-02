@@ -113,3 +113,13 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 ## The shared menu (2.4.0)
 
 The blog, /dives, /log and /pack show one menu. Its names, order, addresses and icons are in `site-menu/menu.json` in the private repo joshamman/scuba. Never edit `dffl/assets/menu/` by hand. To change a name: edit menu.json, run `python3 site-menu/build.py --theme <this repo>` there, then make a theme release here and upload /dives, /log and /pack. `inc/menu.php` prints it, marks the current page and leaves out Packing List until /pack exists. WordPress menus are not used any more.
+
+## Story and Gear comparison posts (branch story-posts, started Jan 1, 2027)
+
+- Templates `dffl/story.php` and `dffl/compare.php` (the second one loads the first). Shared code: `inc/story.php`, `assets/js/story/story.js`. Looks: `assets/css/story.css` (names start with s-) and `assets/css/compare.css` (c-). Starters with a list of the class names: `patterns/`.
+- The plain post is the page itself. The class `story-live` on `<html>` adds the big version, before the first paint. No scripts, no 3D, or "Just read it": plain.
+- A story with a 3D scene says `data-stage="<name>"` in the post. Its script is `theme-work/story/<name>.src.js`, its labels are `template-parts/story-<name>.php`, its pictures `assets/images/story/<name>/`. Other stories put `data-photo` on a section.
+- Post texts: `theme-work/story/gopro.html` (post 599) and `theme-work/compare/masters.html` (post 544, written by `masters.py`). `npm run preview` shows them in place of the live ones. Going live: release the theme first, then paste the text into the post's code editor and pick its template. Nothing changes for visitors until that second step.
+- To swap a maker's picture for Josh's own: change the picture's address in the post, or replace the file of the same name.
+- Checks: `node story/check.mjs <address of the post on the preview> [file with the old words]`.
+- `press.js` got four new part names. Copy them to the same file in `joshamman/scuba` the next time it changes.

@@ -7,9 +7,10 @@
  * The words and pictures are in the post itself. Everything above the "Read more" block opens the story, next to the title.
  */
 defined( 'ABSPATH' ) || exit;
+$kind = dffl_story_kind();
 get_header();
 ?>
-<main id="main" class="dffl-reading story" tabindex="-1">
+<main id="main" class="dffl-reading <?php echo esc_attr( $kind ); ?>" tabindex="-1">
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -39,7 +40,7 @@ get_header();
 						<p class="s-deck"><?php echo esc_html( $deck ); ?></p>
 					<?php endif; ?>
 					<?php if ( 'off' !== dffl_setting( 'motion' ) ) : ?>
-						<button type="button" class="s-plain js-only" id="facts" aria-pressed="false" data-on="<?php esc_attr_e( 'Show the full story', 'dffl' ); ?>"><?php echo dffl_icon( 'list' ); ?><span><?php esc_html_e( 'Just read it', 'dffl' ); ?></span></button>
+						<button type="button" class="s-plain js-only" id="facts" aria-pressed="false" data-on="<?php 'compare' === $kind ? esc_attr_e( 'Show the big version', 'dffl' ) : esc_attr_e( 'Show the full story', 'dffl' ); ?>"><?php echo dffl_icon( 'list' ); ?><span><?php esc_html_e( 'Just read it', 'dffl' ); ?></span></button>
 					<?php endif; ?>
 				</div>
 				<?php echo $open; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
