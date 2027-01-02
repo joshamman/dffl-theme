@@ -20,6 +20,13 @@ html:not(.story-live) .story .s-two{display:grid;grid-template-columns:1fr 1fr;g
 html:not(.story-live) .story .s-credit{font:var(--dffl-type-small);color:var(--dffl-muted)}
 html:not(.story-live) .story .s-facts{margin-top:clamp(1.5rem,3vw,2.5rem)}
 html:not(.story-live) .story .s-facts .wrap{width:min(90%,46rem)}
+/* Black gear on a dark page needs a light card. */
+html[data-theme=dark]:not(.story-live) .story :is(.s-pair figure,.s-over-pic .s-block>img,.s-shot){background:#F7F7ED;box-sizing:border-box;padding:1.2rem}
+html[data-theme=dark]:not(.story-live) .story :is(.s-over-pic .s-block>img,.s-shot){border-radius:4px}html[data-theme=dark]:not(.story-live) .story .s-pair .s-kl{border-radius:4px 0 0 4px}html[data-theme=dark]:not(.story-live) .story .s-pair .s-kr{border-radius:0 4px 4px 0}
+html[data-theme=dark]:not(.story-live) .story .s-pair .s-hold{align-items:stretch}html[data-theme=dark]:not(.story-live) .story .s-pair figure{display:grid;align-items:center}html[data-theme=dark]:not(.story-live) .story .s-pair .s-chips{margin-top:1rem}
+html[data-theme=dark]:not(.story-live) .story .s-shot{margin-bottom:1.25em}html[data-theme=dark]:not(.story-live) .story .s-shot img{margin-bottom:0}html[data-theme=dark]:not(.story-live) .story .s-over-pic .s-block>img{width:100%;max-height:26rem;object-fit:contain}
+/* This cut-out has empty space above and to the left, for the words in the big version. */
+html:not(.story-live) .story .s-over-pic .s-block>img[src*="remotef"]{object-view-box:inset(21% 0 0 21%)}
 /* The full-screen story */
 @media screen{
 .story-live .story {--g:clamp(20px,5vw,84px);--top:calc(var(--dffl-header-height,0px) + var(--wp-admin--admin-bar--height,0px));--dffl-focus:#FF8C49;padding:0;color:#F7F7ED}
