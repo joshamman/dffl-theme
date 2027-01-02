@@ -6,13 +6,16 @@
   const still = () => root.dataset.motion !== 'full' || root.dataset.paused === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const KEY = 'dffl-log', fresh = () => ({visits: 0, seen: {}, like: {}, found: {}, last: ''});
-  let log;
-  try { log = {...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch { log = fresh(); }
+  const kept = () => { try { return {...fresh(), ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch { return fresh(); } };
+  let log = kept();
+  // Chrome can build this page before anybody opens it (site-menu.js). Nothing counts as read, and no clock starts, until it is on the screen.
+  const opened = f => document.prerendering ? document.addEventListener('prerenderingchange', f, {once: true}) : f();
+  opened(() => Object.assign(log, kept())); // The page before this one may have added to it since.
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(log)); } catch {} };
   const like = (tag, n = 1) => { log.like[tag] = Math.min(60, (log.like[tag] || 0) + n); };
   const back = log.visits > 0 && Object.keys(log.seen).length > 0;
   // A new visit starts when the tab does, not on every page.
-  try { if (!sessionStorage.getItem('dffl-here')) { sessionStorage.setItem('dffl-here', '1'); log.visits++; save(); } } catch { log.visits++; }
+  opened(() => { try { if (!sessionStorage.getItem('dffl-here')) { sessionStorage.setItem('dffl-here', '1'); log.visits++; save(); } } catch { log.visits++; } });
 
   const note = text => {
     let n = $('.steve-note');
@@ -63,11 +66,13 @@
   const article = $('[data-read]');
   if (article) {
     const tags = article.dataset.likes.split(' ').filter(Boolean), slug = article.dataset.read;
-    log.seen[slug] = Date.now(); log.last = article.dataset.name; tags.forEach(t => like(t, 4)); save();
-    setInterval(() => { if (!document.hidden) { tags.forEach(t => like(t, .25)); save(); } }, 5000);
-    if (slug === 'roatan-fish-and-luna') setTimeout(() => find('roatan'), 6000);
+    opened(() => {
+      log.seen[slug] = Date.now(); log.last = article.dataset.name; tags.forEach(t => like(t, 4)); save();
+      setInterval(() => { if (!document.hidden) { tags.forEach(t => like(t, .25)); save(); } }, 5000);
+      if (slug === 'roatan-fish-and-luna') setTimeout(() => find('roatan'), 6000);
+    });
   }
-  if (document.body.classList.contains('category-gear')) setTimeout(() => find('gear'), 6000);
+  if (document.body.classList.contains('category-gear')) opened(() => setTimeout(() => find('gear'), 6000));
 
   /* Start here: unread first, closest to what you like. */
   const box = $('#picks'), stock = $$('.tide-feed .tide-card');
@@ -99,5 +104,5 @@
   const more = $('.dffl-related .dffl-grid');
   if (more) [...more.children].filter(c => log.seen[c.dataset.slug]).forEach(c => more.append(c));
   shared.log = {data: log, save, like, find, back, suggest, still, note};
-  picks(); marks(); tank();
+  picks(); marks(); tank(); if (document.prerendering) opened(() => { picks(); marks(); tank(); pokes(); });
 })();

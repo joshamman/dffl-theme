@@ -113,3 +113,12 @@ Raise the version in `dffl/style.css`, `dffl/functions.php` and `dffl/readme.txt
 ## The shared menu (2.4.0)
 
 The blog, /dives, /log and /pack show one menu. Its names, order, addresses and icons are in `site-menu/menu.json` in the private repo joshamman/scuba. Never edit `dffl/assets/menu/` by hand. To change a name: edit menu.json, run `python3 site-menu/build.py --theme <this repo>` there, then make a theme release here and upload /dives, /log and /pack. `inc/menu.php` prints it, marks the current page and leaves out Packing List until /pack exists. WordPress menus are not used any more.
+
+## The next page, ready early (branch quick-pages, no version yet)
+
+- `dffl/assets/menu/site-menu.js` now also guesses the next page. It is `site-menu/ahead.js` in joshamman/scuba, and the rules are at the top of that file. /dives, /log and /pack run the same one. Don't edit it here.
+- WordPress' own speculation rules are off (`inc/speed.php`), because Safari 27.3 reads them and can show a blank page on iPhone and iPad. Ours go to Chrome and Edge only. Safari and Firefox fetch the page instead, which works only because `inc/speed.php` lets a visitor's browser keep a page for two minutes. Keep `FRESH` in ahead.js below that.
+- Chrome can run a page nobody has opened yet. Whatever counts, remembers or loads an ad must wait for `prerenderingchange` while `document.prerendering` is true: see `count.js` and `opened()` in `memory.js`. With an ad network's code in an ad place, the server refuses to build pages ahead.
+- `dffl_sizes()` keeps very sharp phones from taking photos twice the size they need. A film in an article gets its still picture from `data-poster` when the reader is near (`reading.js`).
+- Check: `COUNT=1 npm run preview`, then `node ahead-check.mjs`.
+- Release together with joshamman/scuba, scuba first: /log and /pack must know how to wait before the blog builds them ahead. Raise the version, or browsers keep the old files.

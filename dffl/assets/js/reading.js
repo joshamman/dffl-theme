@@ -5,6 +5,13 @@
 	const article = document.querySelector('.dffl-reading > article');
 	if (!article) return;
 
+	// A film's still picture can weigh more than the article. It comes when the reader is a screen and a half away.
+	const films = article.querySelectorAll('video[data-poster]'), still = v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+	if (window.IntersectionObserver) {
+		const near = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { still(e.target); near.unobserve(e.target); } }), {rootMargin: '150% 0px'});
+		films.forEach(v => near.observe(v));
+	} else films.forEach(still);
+
 	const sharing = article.querySelector('.dffl-share');
 	if (sharing) {
 		const copy = sharing.querySelector('[data-copy]');

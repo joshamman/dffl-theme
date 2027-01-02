@@ -83,6 +83,75 @@ add_action( 'delete_attachment', static function ( $id ) {
 	}
 } );
 
+/* ---- The next page, ready before it opens. The guessing is in assets/menu/site-menu.js (site-menu/ahead.js in joshamman/scuba). ---- */
+
+// Ours replaces WordPress' own rules. Theirs also reach Safari 27.3, which can show a blank page after them on iPhone and iPad.
+add_filter( 'wp_speculation_rules_configuration', '__return_null' );
+
+/**
+ * A visitor's own browser may keep a page for two minutes, so a page fetched ahead of time is the page that opens.
+ * Two minutes is also the longest anybody can see an old page after a change. People who are logged in, or who left a comment, always get a fresh one.
+ */
+add_filter( 'wp_headers', static function ( $headers, $wp ) {
+	$method = $_SERVER['REQUEST_METHOD'] ?? 'GET'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	if ( isset( $headers['Cache-Control'] ) || ! in_array( $method, array( 'GET', 'HEAD' ), true ) || is_user_logged_in() || $_GET || ! empty( $wp->query_vars['error'] ) || ! empty( $wp->query_vars['feed'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return $headers;
+	}
+	foreach ( array_keys( $_COOKIE ) as $name ) {
+		if ( preg_match( '/^(comment_author|wp-postpass|wordpress_logged_in)_/', (string) $name ) ) {
+			return $headers;
+		}
+	}
+	$headers['Cache-Control'] = 'private, max-age=120';
+	return $headers;
+}, 10, 2 );
+
+// A page that turns out to be missing or locked is never kept.
+add_action( 'template_redirect', static function () {
+	if ( is_404() || ( is_singular() && post_password_required() ) ) {
+		nocache_headers();
+	}
+	// An ad network's code must not run on a page nobody has opened. Chrome drops the hidden copy, and opens the page the normal way.
+	if ( false !== strpos( $_SERVER['HTTP_SEC_PURPOSE'] ?? '', 'prerender' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		foreach ( array_keys( dffl_ad_places() ) as $place ) {
+			if ( 'code' === ( dffl_ad( $place )['use'] ?? '' ) ) {
+				nocache_headers();
+				status_header( 503 );
+				exit;
+			}
+		}
+	}
+}, 2 );
+
+/** Phones have very sharp screens. Two dots for every point is plenty for a photo; three only makes the file twice as big. */
+function dffl_sizes( $sizes, $phone ) {
+	return '(max-width: 640px) and (min-resolution: 2.5dppx) ' . $phone . ', ' . $sizes;
+}
+
+/** The still picture of a film in an article loads when the reader gets near it (reading.js), at the right size from the start. */
+add_filter( 'the_content', static function ( $html ) {
+	if ( ! is_singular() || is_feed() || false === strpos( $html, '<video' ) ) {
+		return $html;
+	}
+	return preg_replace_callback( '~<video\b[^>]*\bposter="([^"]+)"[^>]*>~i', static function ( $m ) {
+		if ( preg_match( '~\b(autoplay|data-poster)\b~i', $m[0] ) ) {
+			return $m[0];
+		}
+		$tag  = preg_replace( '~\sposter=~i', ' data-poster=', $m[0], 1 );
+		$more = preg_match( '~\spreload=~i', $tag ) ? '' : ' preload="none"';
+		$path = (string) wp_parse_url( $m[1], PHP_URL_PATH );
+		$file = in_array( wp_parse_url( $m[1], PHP_URL_HOST ), array( wp_parse_url( home_url(), PHP_URL_HOST ), 'dffl.com' ), true ) && preg_match( '~^/(dives|wp-content/uploads)/[\w/.-]+\.(jpe?g|png|webp)$~i', $path ) && false === strpos( $path, '..' ) ? ABSPATH . ltrim( $path, '/' ) : '';
+		if ( ! preg_match( '~\swidth=~i', $tag ) ) {
+			$size = $file && is_file( $file ) ? getimagesize( $file ) : false;
+			if ( ! $size ) {
+				return $m[0]; // Without its size the page would jump.
+			}
+			$more .= sprintf( ' width="%d" height="%d"', $size[0], $size[1] );
+		}
+		return substr( $tag, 0, -1 ) . $more . '>';
+	}, $html );
+}, 30 );
+
 /** Google still lists the old dry suit topic. Its posts are in Gear now. */
 add_action( 'template_redirect', static function () {
 	if ( is_404() && preg_match( '~/category/dry-suits(?:/|$)~', (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ) && dffl_gear_url() ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput

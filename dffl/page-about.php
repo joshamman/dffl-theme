@@ -14,7 +14,7 @@ $img   = static function ( $name ) {
 };
 $photo = static function ( $name, $alt, $first = false ) use ( $img ) {
 	printf(
-		'<img class="deep-photo" src="%1$s" srcset="%2$s 1000w, %1$s 2000w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" width="2000" height="1333" alt="%3$s" %4$s>',
+		'<img class="deep-photo" src="%1$s" srcset="%2$s 1000w, %1$s 2000w" sizes="(max-width: 640px) and (min-resolution: 2.5dppx) 62vw, (max-aspect-ratio: 3/2) 150vh, 100vw" width="2000" height="1333" alt="%3$s" %4$s>',
 		$img( $name ), // phpcs:ignore WordPress.Security.EscapeOutput
 		$img( $name . '-s' ), // phpcs:ignore WordPress.Security.EscapeOutput
 		esc_attr( $alt ),
