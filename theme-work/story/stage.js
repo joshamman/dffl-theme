@@ -88,18 +88,23 @@ export function makeStage(canvas,o={}){
     o.onframe&&o.onframe(cur,t,dt);if(dry||!ready)return;if(baked!==fs)bakeAll(fs);
     const reefOn=cur.reef>.003&&cur.veil<.99;
     if(rig&&rig.parts.gopro.visible&&((tick.n=(tick.n||0)+1)%3===0||sn)){const m=U.map.value.clone(),sv=[U.reefK.value,U.scrimA.value,U.flash.value,U.veil.value];U.map.value.set(1.15,.694,fs>.5?hx-.02:1.1,Math.min(.653,hy-.05));U.reefK.value=1;U.scrimA.value=0;U.flash.value=sv[2]*.9;U.veil.value=0;pass(light,LS);U.light.value=LS.texture;pass(paint,live);U.light.value=LT.texture;U.map.value.copy(m);[U.reefK.value,U.scrimA.value,U.flash.value,U.veil.value]=sv}
-    if(reefOn)pass(light,LT);if(cold.length&&(hurry||!o.busy()))warmOne();
+    if(reefOn)pass(light,LT);if(cold.length&&(hurry||!o.busy()||!(tick.w=((tick.w||0)+1)%12)))warmOne();
     R.clear();pass(paint,null);if(rig&&(want.parts.length||rigOn()))R.render(scene,cam);if(!shown){shown=true;o.onready&&o.onready()}}
   // The 3D rig is built, compiled and sent to the graphics chip one small piece at a time, long before the part that shows it.
-  let hurry=false,shown=false,begun=false;
+  let hurry=false,shown=false,begun=false,built=null;
   function begin(){begun=true;wake();go();o.later&&o.later(prepare())}
-  function*prepare(){const pm=new T.PMREMGenerator(R);yield;scene.environment=pm.fromScene(new RoomEnvironment(),.03).texture;yield;
+  function*prepare(){yield;// The little camera screen is drawn into a picture of its own, and the chip sets itself up anew for that: once now, not when it comes into view.
+    pass(light,LS);U.light.value=LS.texture;pass(paint,live);U.light.value=LT.texture;yield;const pm=new T.PMREMGenerator(R);yield;scene.environment=pm.fromScene(new RoomEnvironment(),.03).texture;yield;
     const r=yield*buildRig(live.texture);r.root.position.y=-1.05;scene.add(r.root);yield;r.step({spread:.55,toe:1,parts:[],on:false,power:1,pulse:0},.016,true);
-    yield R.compileAsync(scene,cam);cold=Object.values(r.parts).filter(p=>p.userData.from).concat(r.cables);rig=r;wake();o.onrig&&o.onrig()}
-  function warmOne(){const p=cold.shift(),on=p.visible;const all=rig.root.children.map(c=>[c,c.visible]);all.forEach(([c])=>c.visible=false);p.visible=true;R.setScissorTest(true);R.setScissor(0,0,1,1);R.render(scene,cam);R.setScissorTest(false);all.forEach(([c,v])=>c.visible=v);p.visible=on}
+    for(const c of[...r.root.children])yield R.compileAsync(c,cam,scene);cold=Object.values(r.parts).filter(p=>p.userData.from).concat(r.cables);built=r;wake()}
+  // One part, drawn in a corner of 32 dots that the reef covers in the same frame. It has to fill real dots: a part that is out of view prepares nothing.
+  const eye=new T.PerspectiveCamera(40,1,.01,100),boxed=new T.Box3(),ball=new T.Sphere();
+  function warmOne(){const p=cold.shift(),on=p.visible,all=built.root.children.map(c=>[c,c.visible]);all.forEach(([c])=>c.visible=false);p.visible=true;p.updateWorldMatrix(true,true);boxed.setFromObject(p).getBoundingSphere(ball);
+    if(ball.radius>0){eye.position.copy(ball.center).add(V3(.35,.3,1).multiplyScalar(ball.radius*2.4));eye.lookAt(ball.center);eye.updateMatrixWorld();const v=R.getViewport(new T.Vector4());R.setViewport(0,0,32,32);R.setScissor(0,0,32,32);R.setScissorTest(true);R.clear();R.render(scene,eye);R.setScissorTest(false);R.setViewport(v)}
+    all.forEach(([c,v])=>c.visible=v);p.visible=on;if(!cold.length){rig=built;o.onrig&&o.onrig()}}
   const rigOn=()=>Object.values(rig.parts).some(p=>p.userData.t>.01);
   let px=0,py=0,tx=0,ty=0;if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-  function wake(){if(still()&&ready){clearTimeout(wake.t);wake.t=setTimeout(()=>{for(let i=0;i<2;i++)tick(.016)},30)}}
+  function wake(){if(still()&&ready){clearTimeout(wake.t);wake.t=setTimeout(()=>{const more=cold.length;for(let i=0;i<2;i++)tick(.016);if(more)wake()},30)}}
   function start(){size();new ResizeObserver(size).observe(canvas.parentElement);began=true;setInterval(()=>{if(run){px+=(tx-px)*.12;py+=(ty-py)*.12}},33);go()}
   document.addEventListener('visibilitychange',()=>{hidden=document.hidden;go()});
   // Draws only while somebody can see it, and never after "Pause motion".

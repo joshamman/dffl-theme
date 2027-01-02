@@ -44,14 +44,15 @@ window.dfflScout = (() => {
   addEventListener('scroll', () => { moved = performance.now(); if (!asked) { asked = true; requestAnimationFrame(look); } }, {passive: true});
   setInterval(() => { if (document.hidden) return; if (!busy()) speed = 0; if (list.some(i => i.state < 2)) { measure(); plan(); } }, 700);
 
-  // Quiet work. Each step gets a gap between two frames; a scroll makes it wait, unless it is needed now.
-  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 300}) : f => setTimeout(() => requestAnimationFrame(() => setTimeout(f, 0)), 24);
+  // Quiet work. Each step gets a gap between two frames. During a scroll it goes slower, one small step at a time, so that a reader who never stops still finds everything ready.
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, {timeout: 100}) : f => setTimeout(() => requestAnimationFrame(() => setTimeout(f, 0)), 24);
   let working = false;
   async function work() {
     if (working) return; working = true;
+    let stood = 0;
     while (jobs.length) {
       await new Promise(idle); const j = jobs[0];
-      if (busy() && !j.hurry) { await new Promise(r => setTimeout(r, 90)); continue; }
+      if (busy() && !j.hurry && stood < 1) { stood++; await new Promise(r => setTimeout(r, 90)); continue; } stood = 0;
       try { const s = j.steps.next(); if (s.value?.then) await s.value; if (s.done) { jobs.shift(); j.done(); } } catch (e) { jobs.shift(); j.done(); console.error(e); }
     }
     working = false;
