@@ -63,3 +63,15 @@ body>a[href^="#"]:focus{z-index:1001!important}
 @media(prefers-reduced-motion:no-preference){.dm .dm-sheet:popover-open{animation:dm-in .28s cubic-bezier(.2,.9,.3,1)}@keyframes dm-in{from{transform:translateY(-14px);opacity:0}}}
 @media(forced-colors:active){.dm .dm-item[aria-current]{outline:2px solid Highlight;outline-offset:-4px}.dm .dm-logo{forced-color-adjust:none}}
 @media print{.dm{display:none!important}}
+
+/* Steve, while the next page is on its way (ahead.js) */
+.dm-wait{position:fixed;z-index:1003;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:10px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);padding:8px 20px 8px 12px;background:#071f30;color:#fff;border:1px solid #16a0b0;font:700 16px/1.3 Inter,system-ui,sans-serif;animation:dm-wait .25s both}
+.dm-wait:not(:has(i)){padding:14px 20px}
+.dm-wait i{flex:none;width:90px;height:58px;background:0 0/1080px 58px no-repeat;animation:dm-swim .9s steps(12) infinite}
+body:has(>.dm-wait) .steve-note{visibility:hidden}
+body:has(.dffl-cookies:not([hidden])) .dm-wait{top:80px;bottom:auto}
+@keyframes dm-swim{to{background-position-x:-1080px}}
+@keyframes dm-wait{from{opacity:0;transform:translate(-50%,10px)}}
+.dm-wait.is-still,.dm-wait.is-still i{animation:none}
+@media (prefers-reduced-motion:reduce){.dm-wait,.dm-wait i{animation:none}}
+@media print{.dm-wait{display:none}}

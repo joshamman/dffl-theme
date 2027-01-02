@@ -69,5 +69,6 @@
 
   document.addEventListener('click', e => {const b = e.target.closest?.('[data-count-ask]'); if (b) {e.preventDefault(); ask(b);}});
   const start = () => {for (const b of document.querySelectorAll('[data-count-ask][hidden]')) b.hidden = false; if (!src || window.mi_track_user === false) return; if (signal || answer() === 'no') stop(); else if (counted()) load(); else ask();};
-  document.body ? start() : addEventListener('DOMContentLoaded', start);
+  const ready = () => document.body ? start() : addEventListener('DOMContentLoaded', start);
+  document.prerendering ? document.addEventListener('prerenderingchange', ready, {once: true}) : ready(); // A page made ready ahead of time (site-menu.js) is not a visit until somebody opens it.
 })();

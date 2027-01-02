@@ -311,7 +311,7 @@ function dffl_reading_header( $editorial, $comparison = false, $deck = '' ) {
 			<figure class="dffl-story-art">
 				<?php
 				if ( $featured ) {
-					the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '100vw' ) );
+					the_post_thumbnail( 'full', array( 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => dffl_sizes( '100vw', '62vw' ) ) );
 					if ( get_the_post_thumbnail_caption() ) {
 						echo '<figcaption>';
 						the_post_thumbnail_caption();
