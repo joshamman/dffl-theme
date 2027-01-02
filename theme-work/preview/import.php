@@ -36,5 +36,12 @@ foreach ( json_decode( file_get_contents( '/preview/.cache/posts.json' ), true )
 		set_post_thumbnail( $id, $at );
 	}
 }
+// Posts waiting to go live in a post template of their own: story/<name>.html, or compare/<name>.html.
+foreach ( array( 599 => array( 'story/gopro.html', 'story.php' ) ) as $id => $new ) {
+	if ( get_post( $id ) && is_file( '/work/' . $new[0] ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $id, 'post_content' => file_get_contents( '/work/' . $new[0] ) ) ) );
+		update_post_meta( $id, '_wp_page_template', $new[1] );
+	}
+}
 wp_insert_post( array( 'post_type' => 'page', 'post_title' => 'About', 'post_name' => 'about', 'post_status' => 'publish', 'post_author' => 1, 'post_content' => '' ) );
 flush_rewrite_rules();

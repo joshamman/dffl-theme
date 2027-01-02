@@ -17,6 +17,7 @@ require_once get_theme_file_path( 'inc/count.php' );
 require_once get_theme_file_path( 'inc/menu.php' );
 require_once get_theme_file_path( 'inc/privacy.php' );
 require_once get_theme_file_path( 'inc/log.php' );
+require_once get_theme_file_path( 'inc/story.php' );
 
 function dffl_setup() {
 	load_theme_textdomain( 'dffl', get_template_directory() . '/languages' );
